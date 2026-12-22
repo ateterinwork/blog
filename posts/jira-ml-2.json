@@ -1,7 +1,7 @@
 {
   "id": "jira-ml-2",
   "date": "2026-11-22",
-  "cover": "clean",
+  "image": "posts/img/1795352324875.jpg",
   "tags": ["TPM", "MLOps", "Jira", "ML", "FinTech"],
   "series": {"ru": "Jira + ML · часть 2", "en": "Jira + ML · part 2"},
   "telegram": "https://t.me/multiverse_pm",
