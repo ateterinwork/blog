@@ -1,0 +1,42 @@
+{
+  "id": "jira-ml-3",
+  "date": "2026-11-23",
+  "cover": "signals",
+  "tags": ["TPM", "MLOps", "Jira", "ML", "FinTech"],
+  "series": {"ru": "Jira + ML · часть 3", "en": "Jira + ML · part 3"},
+  "telegram": "https://t.me/multiverse_pm",
+  "ru": {
+    "title": "Не размер, а паттерны: какие сигналы в Jira реально предсказывают срыв",
+    "body": [
+      {"t":"p","x":"Часть 3 серии «Jira + ML» 🤖"},
+      {"t":"p","x":"В части 1 — эксперимент, в части 2 — чистка выгрузки. Теперь главное: что модель реально слушает. Спойлер: story points — далеко не первый признак."},
+      {"t":"p","x":"🔁 Возвраты и зависания. Задача, вернувшаяся из тестирования, — уже другой риск. Время в статусе говорит больше размера: «висит в ревью 4 дня» — сигнал сильнее, чем «8 SP». Блокеры важны не только фактом, но и тем, сколько задача провела заблокированной."},
+      {"t":"p","x":"📏 Оценка vs факт. Не «сколько оценили», а «как команда обычно ошибается на таких задачах». История ошибок команды — один из самых сильных признаков."},
+      {"t":"p","x":"⏱ leadTime и cycleTime. Lead — от запроса до прода, cycle — от старта работы до готово. Оба тащу в данные как признаки и как таргеты регрессии. Расхождение между ними — отдельный сигнал: задача «готова», но лежит в очереди на релиз."},
+      {"t":"p","x":"👥 Команда — это контекст. Одна и та же задача у разных команд — разный опыт: одни сильны в бэкенде, другие тонут в интеграциях. Модель учится не «задаче вообще», а «задаче в руках этой команды»."},
+      {"t":"p","x":"🧩 Эпик ≠ сумма сабтасок. Меряю и эпик целиком, и сабтаски внутри: аналитик → бэкенд → фронтенд → QA, и тестировщик возвращается на каждом стыке. У каждого специалиста свой цикл и свои зависания. Эпик может зеленеть по сабтаскам и краснеть по стыкам между ними."},
+      {"t":"p","x":"🤖 ML меняет маршрут. Если в эпике есть ML-разработка — путь другой: данные, обучение, валидация, деплой, дополнительные специалисты. Сравнивать такой эпик с обычным нельзя — это другой класс задач со своим жизненным циклом."},
+      {"t":"p","x":"📝 Требования плывут. Бизнес меняет требования на ходу — это реальность, а не нарушение. Фиксирую изменение scope отдельным признаком: задача с пересогласованием в середине спринта — уже не та задача, что на планировании. Иначе модель будет «срывать» то, что просто изменилось."},
+      {"t":"p","x":"Размер задачи — то, что видно на планировании. Паттерны жизни — то, что видно только в истории. Модель слушает второе. И да: бейзлайн из части 1 всё ещё крепок — часть этих сигналов ловится простыми правилами. ML нужен там, где сигналы комбинируются."},
+      {"t":"p","x":"Дальше — бейзлайн: почему медиана по типу задачи оказалась крепче, чем хотелось."},
+      {"t":"p","x":"А какие сигналы срыва вы замечаете раньше статус-митинга?"}
+    ]
+  },
+  "en": {
+    "title": "Not Size but Patterns: Which Jira Signals Actually Predict a Slip",
+    "body": [
+      {"t":"p","x":"Part 3 of the 'Jira + ML' series 🤖"},
+      {"t":"p","x":"Part 1 — the experiment, part 2 — cleaning the export. Now the main thing: what the model actually listens to. Spoiler: story points are far from the top feature."},
+      {"t":"p","x":"🔁 Returns and stalls. A task that came back from testing is already a different risk. Time in status says more than size: 'sitting in review for 4 days' is a stronger signal than '8 SP'. Blockers matter not just as a fact but by how long the task stayed blocked."},
+      {"t":"p","x":"📏 Estimate vs actual. Not 'what was estimated' but 'how this team usually errs on such tasks'. The team's error history is one of the strongest features."},
+      {"t":"p","x":"⏱ leadTime and cycleTime. Lead — from request to production, cycle — from work start to done. I pull both as features and as regression targets. The gap between them is a separate signal: the task is 'done' but sits in the release queue."},
+      {"t":"p","x":"👥 The team is context. The same task in different teams is a different experience: some are strong in backend, others drown in integrations. The model learns not 'a task in general' but 'a task in this team's hands'."},
+      {"t":"p","x":"🧩 An epic ≠ the sum of its subtasks. I measure both the whole epic and the subtasks inside: analyst → backend → frontend → QA, and the tester returns at every junction. Each specialist has their own cycle and stalls. An epic can be green on subtasks and red on the seams between them."},
+      {"t":"p","x":"🤖 ML changes the route. If an epic contains ML development, the path is different: data, training, validation, deployment, extra specialists. You can't compare such an epic with a regular one — it's a different class of tasks with its own lifecycle."},
+      {"t":"p","x":"📝 Requirements drift. The business changes requirements on the fly — that's reality, not a violation. I record scope changes as a separate feature: a task re-negotiated mid-sprint is no longer the task from planning. Otherwise the model will 'slip' what simply changed."},
+      {"t":"p","x":"Task size is what you see at planning. Life patterns are what only the history shows. The model listens to the latter. And yes — the baseline from part 1 is still strong: some of these signals are caught by simple rules. ML is needed where signals combine."},
+      {"t":"p","x":"Next — the baseline: why the median by task type turned out stronger than I wanted."},
+      {"t":"p","x":"Which slip signals do you notice before the status meeting?"}
+    ]
+  }
+}

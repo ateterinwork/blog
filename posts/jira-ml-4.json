@@ -1,0 +1,42 @@
+{
+  "id": "jira-ml-4",
+  "date": "2026-11-24",
+  "cover": "baseline",
+  "tags": ["TPM", "MLOps", "Jira", "ML", "FinTech"],
+  "series": {"ru": "Jira + ML · часть 4", "en": "Jira + ML · part 4"},
+  "telegram": "https://t.me/multiverse_pm",
+  "ru": {
+    "title": "Бейзлайн, который я чуть не похоронил: почему медиана по типу задачи — ваш первый ML-инженер",
+    "body": [
+      {"t":"p","x":"Часть 4 серии «Jira + ML» 🤖"},
+      {"t":"p","x":"В части 3 разобрали сигналы. Теперь о том, кого я едва не выбросил из эксперимента — и кто оказался самым честным его участником."},
+      {"t":"p","x":"📏 Что такое бейзлайн. В ML это простейшее разумное решение, которое модель обязана побить, чтобы считаться полезной. Не «случайное угадывание», а сильный простой вариант: медиана по типу задачи, среднее по команде, правило «был возврат из тестирования — значит риск». В трейдинге я сравниваю стратегию с «купи и держи». Здесь — с медианой. Без этого сравнения любая метрика модели — просто красивое число без смысла."},
+      {"t":"p","x":"🪦 Как я чуть не похоронил его. Обучил модель, увидел MAE ≈ 2.7 дня — обрадовался. Потом по привычке посчитал медиану по типу задачи из истории: ≈ 4.3 дня. Модель выигрывает. Но когда разложил по типам — на багах медиана почти догоняет. А в классификации разрыв вообще составил пару пунктов AUC (0.75 против 0.70). Модель не «размазала» простое решение — она скромно его обошла. И это нормально."},
+      {"t":"p","x":"⚖️ Что показал бейзлайн:"},
+      {"t":"ul","x":["на стабильных типах задач простая статистика почти не уступает модели;","выигрыш ML — там, где сигналы комбинируются: возвраты + блокеры + смена scope;","часть «предсказательной силы» модели была просто знанием типа задачи."]},
+      {"t":"p","x":"🎯 Когда ML не нужен:"},
+      {"t":"ul","x":["бейзлайн в пределах шума — вы платите за сложность ни за что;","мало истории — модель выучит шум, а не закономерность;","процесс меняется каждый квартал — дрейф съест весь выигрыш;","модель некому поддерживать — она тихо деградирует."]},
+      {"t":"p","x":"🧠 Как не обмануться красивой метрикой:"},
+      {"t":"ul","x":["сравнивайте на одном и том же будущем сплите, а не «как получилось»;","одна метрика для модели и бейзлайна, без подмены;","смотрите разрыв по сегментам, а не только среднее;","не можете объяснить, откуда выигрыш — скорее всего, его нет."]},
+      {"t":"quote","x":"Бейзлайн — ваш первый ML-инженер. Он задаёт единственный неудобный вопрос: «что твоя модель даёт сверх медианы?» Я чуть не услышал этот вопрос слишком поздно. Теперь начинаю с него любой эксперимент."},
+      {"t":"p","x":"А у ваших моделей есть бейзлайн — или они соревнуются с «ничем»?"}
+    ]
+  },
+  "en": {
+    "title": "The Baseline I Almost Buried: Why the Median by Task Type Is Your First ML Engineer",
+    "body": [
+      {"t":"p","x":"Part 4 of the 'Jira + ML' series 🤖"},
+      {"t":"p","x":"In part 3 we covered the signals. Now — about the participant I nearly threw out of the experiment, who turned out to be its most honest member."},
+      {"t":"p","x":"📏 What a baseline is. In ML it's the simplest sensible solution a model must beat to be considered useful. Not 'random guessing' but a strong simple option: median by task type, team average, the rule 'returned from testing — so it's a risk'. In trading I compare a strategy with buy-and-hold. Here — with the median. Without that comparison any model metric is just a pretty number without meaning."},
+      {"t":"p","x":"🪦 How I almost buried it. Trained the model, saw MAE ≈ 2.7 days — celebrated. Then out of habit computed the median by task type from history: ≈ 4.3 days. The model wins. But broken down by type — on bugs the median almost catches up. And in classification the gap was just a couple of AUC points (0.75 vs 0.70). The model didn't crush the simple solution — it modestly outpaced it. And that's fine."},
+      {"t":"p","x":"⚖️ What the baseline showed:"},
+      {"t":"ul","x":["on stable task types simple statistics nearly match the model;","ML's win is where signals combine: returns + blockers + scope changes;","part of the model's 'predictive power' was just knowing the task type."]},
+      {"t":"p","x":"🎯 When ML isn't needed:"},
+      {"t":"ul","x":["the baseline is within noise — you're paying for complexity for nothing;","little history — the model will learn noise, not patterns;","the process changes every quarter — drift will eat the whole gain;","no one to maintain the model — it will quietly degrade."]},
+      {"t":"p","x":"🧠 How not to be fooled by a pretty metric:"},
+      {"t":"ul","x":["compare on the same future split, not 'however it turned out';","one metric for model and baseline, no substitutions;","look at the gap by segment, not just the average;","if you can't explain where the gain comes from — it probably isn't there."]},
+      {"t":"quote","x":"The baseline is your first ML engineer. It asks the only uncomfortable question: 'what does your model give beyond the median?' I almost heard that question too late. Now I start every experiment with it."},
+      {"t":"p","x":"Do your models have a baseline — or are they competing with 'nothing'?"}
+    ]
+  }
+}

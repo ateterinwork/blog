@@ -1,0 +1,36 @@
+{
+  "id": "jira-ml-2",
+  "date": "2026-11-22",
+  "cover": "clean",
+  "tags": ["TPM", "MLOps", "Jira", "ML", "FinTech"],
+  "series": {"ru": "Jira + ML · часть 2", "en": "Jira + ML · part 2"},
+  "telegram": "https://t.me/multiverse_pm",
+  "ru": {
+    "title": "Грязная история Jira: как я готовил выгрузку, чтобы модель не училась на мусоре",
+    "body": [
+      {"t":"p","x":"Часть 2 серии «Jira + ML» 🤖"},
+      {"t":"p","x":"В прошлой части рассказывал, как прогнал Jira через логику торгового бота: классификация — «рискует ли задача не войти в срок», регрессия — «сколько реально займёт». Продолжаю. Но между «выгрузил историю» и «обучил модель» лежит то, о чём писать не принято: подготовка данных. Честно — она заняла ~80% всего эксперимента. ⏳"},
+      {"t":"p","x":"Что всплыло при разборе выгрузки:"},
+      {"t":"ul","x":["📥 Снапшот вместо истории. Обычная выгрузка — текущее состояние: финальный статус, последняя оценка. А жизнь задачи — в переходах. Пришлось тянуть changelog и восстанавливать заново: вход, время в каждом статусе, возвраты.","🕰️ Ретро-даты. Дата «Готово» — это не когда доделали, а когда кто-то нажал кнопку в пятницу вечером. Оценки тихо пересохраняются посреди спринта. История врёт о прошлом — и это надо либо принять как шум, либо вырезать.","👯 Дубли. Задачу склонировали, старую бросили. Выгрузка видит две, команда знает одну. Модель этого не понимает.","👻 Задачи-призраки. Созданные «на всякий случай», шаблоны, вечные жители бэклога без единого перехода. В классификации — шум, в регрессии — кривой таргет.","🪦 Удалённые задачи. Их в выгрузке просто нет. Модель учится на выживших — про этот перекос напишу отдельно."]},
+      {"t":"p","x":"Что я с этим сделал:"},
+      {"t":"ul","x":["🧹 отбросил задачи без переходов — истории у них нет;","✂️ обрезал зависания на аномальных значениях: праздники и забытые статусы не должны выглядеть как работа;","🔗 схлопнул дубли по ссылкам клонирования и одинаковым саммари;","🚩 подозрительные записи не удалял молча, а помечал флагом «грязные» — иначе потом не поймёшь, на чём модель училась."]},
+      {"t":"p","x":"Главный вывод — тот же, что в торговом боте: модель учится только на том, что ей скормили. Разница лишь в цене ошибки. На рынке мусор в данных — это убыточная сделка. Здесь — управленческое решение о команде, принятое по кривому сигналу. Поэтому чистка важнее красивой метрики. 📉"},
+      {"t":"p","x":"В следующей части — сами сигналы: какие признаки реально двигают прогноз и почему размера задачи среди них нет. И тот самый перекос «выживших», который в выгрузке не видно. 🔮"},
+      {"t":"p","x":"А вы доверяете выгрузке из Jira как есть — или сверяете руками? Что вычищали? 💬"}
+    ]
+  },
+  "en": {
+    "title": "Jira's Dirty History: How I Prepared the Export So the Model Wouldn't Learn on Garbage",
+    "body": [
+      {"t":"p","x":"Part 2 of the 'Jira + ML' series 🤖"},
+      {"t":"p","x":"Last time I ran Jira through trading-bot logic: classification — 'is the task at risk', regression — 'how long will it really take'. Continuing. But between 'exported the history' and 'trained the model' lies the part nobody writes about: data preparation. Honestly — it took ~80% of the whole experiment. ⏳"},
+      {"t":"p","x":"What surfaced when I dug into the export:"},
+      {"t":"ul","x":["📥 A snapshot instead of history. A regular export is the current state: final status, latest estimate. A task's life is in the transitions. I had to pull the changelog and rebuild: entry, time in each status, returns.","🕰️ Retro dates. The 'Done' date is not when the work finished — it's when someone clicked the button on Friday evening. Estimates get quietly re-saved mid-sprint. The history lies about the past — accept it as noise or cut it out.","👯 Duplicates. A task was cloned, the old one abandoned. The export sees two, the team knows one. The model doesn't understand that.","👻 Ghost tasks. Created 'just in case', templates, permanent backlog residents without a single transition. Noise for classification, a crooked target for regression.","🪦 Deleted tasks. They're simply absent from the export. The model learns on survivors — I'll write about that bias separately."]},
+      {"t":"p","x":"What I did about it:"},
+      {"t":"ul","x":["🧹 dropped tasks without transitions — they have no history;","✂️ capped stalls at anomalous values: holidays and forgotten statuses shouldn't look like work;","🔗 merged duplicates by clone links and identical summaries;","🚩 didn't silently delete suspicious records — flagged them 'dirty', otherwise you can't tell later what the model trained on."]},
+      {"t":"p","x":"The main takeaway is the same as in the trading bot: a model only learns what you feed it. The only difference is the price of a mistake. In the market, garbage data is a losing trade. Here it's a management decision about a team made on a crooked signal. That's why cleaning matters more than a pretty metric. 📉"},
+      {"t":"p","x":"Next — the signals themselves: which features actually move the forecast and why task size isn't among them. And that survivorship bias you can't see in the export. 🔮"},
+      {"t":"p","x":"Do you trust a Jira export as is — or verify by hand? What did you clean out? 💬"}
+    ]
+  }
+}

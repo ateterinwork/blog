@@ -1,0 +1,39 @@
+{
+  "id": "survivorship",
+  "date": "2026-12-16",
+  "cover": "survivorship",
+  "tags": ["TPM", "Flow Metrics", "Jira", "ML", "FinTech"],
+  "telegram": "https://t.me/multiverse_pm",
+  "ru": {
+    "title": "Ошибка выжившего в Jira: почему ваш cycle time врёт",
+    "body": [
+      {"t":"p","x":"Открываю дашборд. Cycle time 4 дня. Красиво, зелено, менеджмент доволен. Только это число собрано из тех, кто дошёл до финиша. А те, кто не дошёл, в нём просто отсутствуют. 📊"},
+      {"t":"p","x":"Вот в чём фокус. Cycle time считается по закрытым задачам. Задача, которая висит «в работе» шестую неделю, в выборку не попадает, пока не закроется. Отменённая не попадает вообще. Удалённая тем более. Метрика видит только выживших. Это как отзыв о ресторане, оставленный только теми, кто доел и остался доволен. Те, кто ушёл голодным, молчат."},
+      {"t":"p","x":"Я поймал это на своём же эксперименте. Когда считал «сколько занимает задача», медиана выглядела бодро. Потом добавил в выгрузку всё, что зависло и было отменено, и картина поехала. Хвост справа оказался толще, чем показывал дашборд. Про толстые хвосты я уже писал. Здесь то же, только хвост прячет не природа, а фильтр выборки."},
+      {"t":"p","x":"🧪 В трейдинге это называется ловушкой бэктестинга. Стратегия показывает гладкую эквити, потому что убыточные сделки выкинуты из истории как «нерелевантные». На бумаге грааль. В бою счёт обнуляется. Jira делает то же самое автоматически, без злого умысла. Просто так устроен экспорт."},
+      {"t":"p","x":"Что с этим делать. Я перестал верить среднему по закрытым и смотрю на три вещи отдельно:"},
+      {"t":"ul","x":["Сколько задач сейчас висит дольше порога и как давно. Это живой риск. Он не в метрике, он в доске.","Сколько отменено и почему. Отмена после трёх недель работы — это тоже потраченное время, просто его не видно в cycle time.","И доля «выживших» от всех стартовавших. Если до финиша доходит половина, ваш красивый cycle time описывает половину реальности."]},
+      {"t":"p","x":"🧹 Но есть условие, без которого всё это не работает. Данные должны быть живыми. Я видел команды, где статусы двигают раз в две недели, пачкой, перед демо. Такая история бесполезна для любой аналитики, время в статусе там фиктивное. Я требую простого. Статус обновляется в день, когда произошло изменение, а не когда вспомнили. Задача получает флаги сразу (блокер, возврат из тестирования, смена scope, ожидание смежников), не задним числом. Иначе и модель, и просто отчёт учатся на мусоре, про который я писал в части про чистку выгрузки."},
+      {"t":"quote","x":"🚩 Разметка — это не бюрократия, это память команды. Флаг «вернулась из тестирования», поставленный сегодня, — это сигнал для модели завтра. Без него вы потом не восстановите, почему задача ехала месяц. Я скорее приму лишний флаг, чем потерянный факт."},
+      {"t":"p","x":"И да, это снова Гудхарт, только вывернутый. Если хвалить за короткий cycle time, команда начнёт закрывать задачи быстрее и дробить их, а зависшие просто не будет закрывать. Метрика станет ещё красивее и ещё лживее."},
+      {"t":"quote","x":"Метрика по закрытым задачам — это фотография победителей. А управлять надо всей толпой, включая тех, кто ещё в пути, и тех, кто сошёл."},
+      {"t":"p","x":"А ваш cycle time считается по всем стартовавшим, или только по тем, кто добежал? 🏁"}
+    ]
+  },
+  "en": {
+    "title": "Survivorship Bias in Jira: Why Your Cycle Time Lies",
+    "body": [
+      {"t":"p","x":"I open the dashboard. Cycle time: 4 days. Beautiful, green, management is happy. Except that number is assembled from those who reached the finish. Those who didn't are simply absent from it. 📊"},
+      {"t":"p","x":"Here's the trick. Cycle time is computed on closed tasks. A task hanging 'in progress' for a sixth week doesn't enter the sample until it closes. A cancelled one never enters. A deleted one even less so. The metric sees only survivors. It's like a restaurant review left only by those who finished the meal and stayed happy. Those who left hungry are silent."},
+      {"t":"p","x":"I caught this in my own experiment. When I computed 'how long a task takes', the median looked brisk. Then I added everything that stalled and got cancelled to the export — and the picture shifted. The right tail turned out fatter than the dashboard showed. I've written about fat tails before. Same here, except the tail is hidden not by nature but by the sample filter."},
+      {"t":"p","x":"🧪 In trading this is called the backtesting trap. A strategy shows a smooth equity because losing trades were dropped from history as 'irrelevant'. A grail on paper. In live trading the account goes to zero. Jira does the same automatically, with no malice. That's just how the export works."},
+      {"t":"p","x":"What to do about it. I stopped trusting the average over closed tasks and look at three things separately:"},
+      {"t":"ul","x":["How many tasks are now hanging past a threshold, and for how long. That's live risk. It's not in the metric, it's on the board.","How many were cancelled and why. Cancellation after three weeks of work is also spent time — it's just invisible in cycle time.","The share of 'survivors' among everyone who started. If half reach the finish, your beautiful cycle time describes half of reality."]},
+      {"t":"p","x":"🧹 But there's a condition without which none of this works: the data must be alive. I've seen teams where statuses move once every two weeks, in a batch, before the demo. Such history is useless for any analytics — time in status is fictional there. I require something simple: a status is updated on the day the change happened, not when someone remembered. Tasks get flags immediately (blocker, return from testing, scope change, waiting on another team), not retroactively. Otherwise both the model and a plain report learn on garbage — which I wrote about in the cleaning part."},
+      {"t":"quote","x":"🚩 Labeling isn't bureaucracy — it's the team's memory. A 'returned from testing' flag set today is a signal for the model tomorrow. Without it you won't reconstruct later why the task took a month. I'd rather accept an extra flag than a lost fact."},
+      {"t":"p","x":"And yes, it's Goodhart again, inverted. Praise a short cycle time and the team will close tasks faster and split them — and simply won't close the stalled ones. The metric gets even prettier and even more false."},
+      {"t":"quote","x":"A metric over closed tasks is a photograph of the winners. But you must manage the whole crowd — including those still on the way and those who dropped out."},
+      {"t":"p","x":"Is your cycle time computed over everyone who started — or only those who finished? 🏁"}
+    ]
+  }
+}

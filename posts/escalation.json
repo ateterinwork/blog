@@ -1,0 +1,33 @@
+{
+  "id": "escalation",
+  "date": "2026-12-18",
+  "cover": "escalation",
+  "tags": ["TPM", "Escalation", "Process", "Leadership", "FinTech"],
+  "telegram": "https://t.me/multiverse_pm",
+  "ru": {
+    "title": "Эскалация это не жалоба. Это датчик зрелости компании",
+    "body": [
+      {"t":"p","x":"Раньше я считал эскалацию признанием поражения. Не справился сам, понёс наверх, стыдно. Сейчас считаю наоборот. Там, где эскалация это ЧП и скандал, риски просто прячут до пожара. 🚨"},
+      {"t":"p","x":"🧭 Маршрут, а не крик. У взрослой эскалации есть триггер, адресат и варианты решения. Триггер у меня простой, например блокер висит три дня и у него нет владельца решения. Адресат не «начальство», а конкретный человек с полномочиями. И обязательно варианты: урезать scope, сдвинуть дату, дать ресурс. Эскалация без вариантов это жалоба. С вариантами это запрос на решение, как в статусе для C-level, про который я писал."},
+      {"t":"p","x":"📊 История эскалаций это бесплатная диагностика. Я выгрузил 10 эскалаций за квартал. 8 оказались про один и тот же стык между сервисом и клиентским приложением. Это не «люди плохие». Это узкое место, которое видно только если смотреть на эскалации как на данные, а не как на неприятности. Я уже писал, что история Jira врёт, если смотреть только на выживших. С эскалациями то же, они кластеризуются в хвост, и этот хвост показывает, где чинить процесс."},
+      {"t":"p","x":"🎭 И снова Гудхарт. Если наказывать за эскалацию, люди перестают эскалировать. Риски уходят в чаты и в «потом разберёмся». Дашборд зеленеет, а в проде горит. Наказываете за эскалацию, получаете тишину и инцидент. Я предпочитаю шумный датчик тихому пожару."},
+      {"t":"p","x":"🪜 Зрелость видна по лестнице. На нулевом уровне эскалация это скандал. На первом есть маршрут и адресаты. На втором историю эскалаций читают как метрику и чинят процесс, а не людей. Большинство компаний застревает между нулём и первым, потому что путают сигнал с виновником."},
+      {"t":"p","x":"📉 На языке трейдинга эскалация это стоп-лосс организации. Сработал лимит, позиция закрывается решением, а не эмоцией. Трейдер не стыдится стоп-лосса. Он стыдится его отсутствия. Компания без эскалационного маршрута это трейдер без стоп-лосса, который держит убыток до маржин-колла."},
+      {"t":"quote","x":"Организационная зрелость компании видна не по тому, что у неё нет эскалаций. А по тому, что она с ними делает."},
+      {"t":"p","x":"А у вас эскалация это маршрут или скандал? 🔥"}
+    ]
+  },
+  "en": {
+    "title": "Escalation Isn't a Complaint. It's a Maturity Sensor of the Company",
+    "body": [
+      {"t":"p","x":"I used to consider escalation an admission of defeat. Couldn't handle it myself, took it upstairs, shameful. Now I think the opposite. Where escalation is an emergency and a scandal, risks are simply hidden until the fire. 🚨"},
+      {"t":"p","x":"🧭 A route, not a shout. A mature escalation has a trigger, an addressee and solution options. My trigger is simple: a blocker hangs for three days with no owner of the decision. The addressee isn't 'management' but a specific person with authority. And options are mandatory: cut scope, move the date, add a resource. Escalation without options is a complaint. With options it's a decision request — like the C-level status I wrote about."},
+      {"t":"p","x":"📊 Escalation history is free diagnostics. I exported 10 escalations for a quarter. 8 turned out to be about the same seam between a service and the client app. That's not 'bad people'. That's a bottleneck visible only if you treat escalations as data, not as a nuisance. I've written that Jira history lies if you look only at survivors. Same with escalations: they cluster in the tail, and that tail shows where to fix the process."},
+      {"t":"p","x":"🎭 And Goodhart again. Punish escalation and people stop escalating. Risks move to chats and 'we'll deal with it later'. The dashboard greens while production burns. Punish escalation — get silence and an incident. I prefer a noisy sensor to a quiet fire."},
+      {"t":"p","x":"🪜 Maturity is visible on the ladder. Level zero: escalation is a scandal. Level one: there's a route and addressees. Level two: escalation history is read as a metric and the process gets fixed, not the people. Most companies stall between zero and one because they confuse the signal with the culprit."},
+      {"t":"p","x":"📉 In trading terms, escalation is the organization's stop-loss. The limit triggers, the position is closed by a decision, not an emotion. A trader isn't ashamed of a stop-loss. A trader is ashamed of not having one. A company without an escalation route is a trader without a stop-loss, holding a loss until the margin call."},
+      {"t":"quote","x":"A company's organizational maturity is visible not in having no escalations — but in what it does with them."},
+      {"t":"p","x":"In your company, is escalation a route or a scandal? 🔥"}
+    ]
+  }
+}

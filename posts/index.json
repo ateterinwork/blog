@@ -1,0 +1,12 @@
+{
+  "posts": [
+    "ai-pms.json",
+    "jira-ml-1.json",
+    "jira-ml-2.json",
+    "jira-ml-3.json",
+    "jira-ml-4.json",
+    "jira-ml-5.json",
+    "survivorship.json",
+    "escalation.json"
+  ]
+}

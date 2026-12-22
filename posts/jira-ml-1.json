@@ -1,0 +1,44 @@
+{
+  "id": "jira-ml-1",
+  "date": "2026-11-21",
+  "cover": "orderbook",
+  "tags": ["TPM", "MLOps", "Jira", "ML", "FinTech"],
+  "series": {"ru": "Jira + ML · часть 1", "en": "Jira + ML · part 1"},
+  "telegram": "https://t.me/multiverse_pm",
+  "ru": {
+    "title": "Вместо стакана — бэклог: как торговая логика предсказывает срывы в Jira",
+    "body": [
+      {"t":"p","x":"В трейдинге я учу модель классификации на направление тренда и модель регрессии — на уровень заявки 📈."},
+      {"t":"p","x":"В какой-то момент поймал себя на мысли: а что, если прогнать через ту же логику не стакан, а Jira? По сути это тоже поток событий: вместо сделок — переходы статусов, вместо стакана — бэклог 🔄."},
+      {"t":"p","x":"Выгрузил историю задач по своим командам и решил провести эксперимент. Гипотеза простая: можно ли по тому, как задача живёт, предсказать, что она поедет по сроку, — раньше, чем это станет очевидно на статус-митинге ⏳."},
+      {"t":"p","x":"Что взял из выгрузки:"},
+      {"t":"ul","x":["оценки и факт: story points, плановые и реальные даты;","жизненный цикл: переходы статусов, сколько висела в каждом, возвраты из тестирования, блокеры;","контекст спринта: WIP, состав;","по возможности — инженерные сигналы: размер PR, время ревью, падения сборок 🛠."]},
+      {"t":"p","x":"Модели — та же пара, что в боте:"},
+      {"t":"ul","x":["классификация: «рискует ли задача не войти в срок»;","регрессия: «сколько реально займёт» вместо интуитивной оценки."]},
+      {"t":"p","x":"Валидировал по-честному: обучение на прошлых спринтах, проверка на будущих, чтобы не подглядывать в будущее. И сначала бейзлайн — медиана по типу задачи и простые правила. Без него легко обмануться красивой метрикой 📊."},
+      {"t":"p","x":"Что оказалось интересным:"},
+      {"t":"ul","x":["сильные сигналы — не в размере задачи, а в паттернах жизни: возвраты, зависание в статусах, блокеры, история «оценка vs факт»;","часть рисков модель подсвечивала заранее — до того, как они становились красными на статусе;","ложные срабатывания есть, и для первого прогона это нормально;","простой бейзлайн оказался неожиданно крепким — уважение к нему."]},
+      {"t":"p","x":"Ценность не в «ИИ управляет проектом». А в раннем сигнале: PM идёт к исключениям, а не обходит все задачи руками. Цель — плюс несколько пунктов к предсказуемости и меньше ручного сбора статусов 🎯."},
+      {"t":"p","x":"Оговорки. Модель — не судья людям: как только прогноз становится инструментом наказания, данные начинают рисовать. Дальше — чистые данные, мониторинг дрейфа, переобучение."},
+      {"t":"p","x":"А вы пробовали предсказывать срывы задач по истории Jira? Что взлетело, что нет?"}
+    ]
+  },
+  "en": {
+    "title": "Instead of an Order Book — a Backlog: How Trading Logic Predicts Deadline Slips in Jira",
+    "body": [
+      {"t":"p","x":"In trading I train a classification model for trend direction and a regression model for the order level 📈."},
+      {"t":"p","x":"At some point I caught myself thinking: what if I run the same logic not on the order book but on Jira? It's also a stream of events: status transitions instead of trades, a backlog instead of the book 🔄."},
+      {"t":"p","x":"I exported my teams' task history and ran an experiment. The hypothesis is simple: can the way a task lives predict that it will slip — before it becomes obvious at the status meeting ⏳."},
+      {"t":"p","x":"What I took from the export:"},
+      {"t":"ul","x":["estimates vs actuals: story points, planned and real dates;","lifecycle: status transitions, time in each status, returns from testing, blockers;","sprint context: WIP, composition;","where available — engineering signals: PR size, review time, build failures 🛠."]},
+      {"t":"p","x":"The models — the same pair as in the bot:"},
+      {"t":"ul","x":["classification: 'is this task at risk of missing the deadline';","regression: 'how long will it really take' instead of a gut estimate."]},
+      {"t":"p","x":"Validated honestly: train on past sprints, test on future ones, no peeking ahead. And a baseline first — median by task type plus simple rules. Without it, a pretty metric is easy to fool yourself with 📊."},
+      {"t":"p","x":"What turned out interesting:"},
+      {"t":"ul","x":["the strong signals are not in task size but in life patterns: returns, stalling in statuses, blockers, the 'estimate vs actual' history;","the model flagged some risks early — before they turned red at the status;","there are false positives, and for a first run that's normal;","the simple baseline turned out surprisingly strong — respect to it."]},
+      {"t":"p","x":"The value isn't 'AI runs the project'. It's the early signal: the PM goes to exceptions instead of walking every task by hand. The goal — a few points of predictability and less manual status collection 🎯."},
+      {"t":"p","x":"Caveats. The model is not a judge of people: once a forecast becomes a punishment tool, the data starts getting painted. Next — clean data, drift monitoring, retraining."},
+      {"t":"p","x":"Have you tried predicting task slips from Jira history? What worked, what didn't?"}
+    ]
+  }
+}

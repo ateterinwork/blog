@@ -1,0 +1,44 @@
+{
+  "id": "jira-ml-5",
+  "date": "2026-11-25",
+  "cover": "goodhart",
+  "tags": ["TPM", "MLOps", "Jira", "ML", "FinTech"],
+  "series": {"ru": "Jira + ML · часть 5", "en": "Jira + ML · part 5"},
+  "telegram": "https://t.me/multiverse_pm",
+  "ru": {
+    "title": "Закон Гудхарта в спринте: что будет, если сделать прогноз модели KPI команды",
+    "body": [
+      {"t":"p","x":"Часть 5 серии «Jira + ML» 🤖"},
+      {"t":"p","x":"В части 1 я обещал: модель — не судья людям. В части 4 уважали бейзлайн. Теперь — о том, как убить весь эксперимент одним управленческим решением."},
+      {"t":"quote","x":"🎯 Закон Гудхарта: «когда метрика становится целью, она перестаёт быть хорошей метрикой». Прогноз «рискует не войти в срок» — это измерение. Как только он становится KPI команды или основанием для премии — измерение заканчивается."},
+      {"t":"p","x":"🎭 Как данные начинают «рисовать»:"},
+      {"t":"ul","x":["задачи дробятся на мелкие — модель не подсвечивает «трёхчасовые»;","статусы двигаются пачкой в пятницу вечером — время в статусах выглядит чистым;","возврат из тестирования оформляется новым багом — «возвратов» нет;","блокеры уезжают в чаты — в Jira их нет;","оценки раздуваются заранее — «оценка vs факт» зеленеет."]},
+      {"t":"p","x":"Команда не плохая. Система сама попросила нарисовать — и получила."},
+      {"t":"p","x":"🔄 ML-специфика: модель учится на данных, которые изменило её собственное предсказание. Петля: прогноз → поведение → данные → прогноз. Через квартал модель видит идеальный зелёный спринт и уверенно говорит «рисков нет». Риски просто ушли туда, где их не измеряют. Это дрейф, который создаёт сама модель — самый коварный вид."},
+      {"t":"p","x":"📉 В трейдинге то же: платишь за гладкую эквити — получаешь проданные хвосты. Красиво до первого margin call."},
+      {"t":"p","x":"🔐 Как я это лечу:"},
+      {"t":"ul","x":["прогноз не входит в KPI и performance review — никогда;","сигнал идёт мне и тимлиду, а не «наверх» как оценка команды;","обсуждаем задачу, а не человека: «что мешает?» вместо «почему красный?»;","смотрю агрегаты по стриму, а не рейтинг людей;","ложные срабатывания — норма, разбор без виноватых."]},
+      {"t":"quote","x":"Модель — радар, а не приговор. Радар не наказывают за то, что он показал шторм. Иначе следующий шторм вы узнаете уже по волне в проде."},
+      {"t":"p","x":"Дальше — MLOps для проектного офиса: как поддерживать модель, когда процессы и данные плывут. Гудхарт, как выяснилось, частный случай дрейфа."},
+      {"t":"p","x":"А вы сталкивались с «рисованием» метрик, когда их делали целью? Что спасало?"}
+    ]
+  },
+  "en": {
+    "title": "Goodhart's Law in a Sprint: What Happens If You Make the Model's Forecast a Team KPI",
+    "body": [
+      {"t":"p","x":"Part 5 of the 'Jira + ML' series 🤖"},
+      {"t":"p","x":"In part 1 I promised: the model is not a judge of people. In part 4 we respected the baseline. Now — how to kill the whole experiment with one management decision."},
+      {"t":"quote","x":"🎯 Goodhart's law: 'when a measure becomes a target, it ceases to be a good measure'. The forecast 'at risk of missing the deadline' is a measurement. Once it becomes a team KPI or a bonus basis — the measurement ends."},
+      {"t":"p","x":"🎭 How the data starts getting 'painted':"},
+      {"t":"ul","x":["tasks get split into tiny ones — the model doesn't flag 'three-hour' items;","statuses move in a batch on Friday evening — time in status looks clean;","a return from testing is filed as a new bug — there are no 'returns';","blockers move to chats — they're not in Jira;","estimates get inflated in advance — 'estimate vs actual' goes green."]},
+      {"t":"p","x":"The team isn't bad. The system itself asked for a painting — and got one."},
+      {"t":"p","x":"🔄 The ML specifics: the model learns on data that its own prediction has changed. The loop: forecast → behavior → data → forecast. A quarter later the model sees a perfect green sprint and confidently says 'no risks'. The risks just moved where they aren't measured. This is drift created by the model itself — the most insidious kind."},
+      {"t":"p","x":"📉 Same in trading: you pay for a smooth equity curve — you get sold tails. Beautiful until the first margin call."},
+      {"t":"p","x":"🔐 How I treat it:"},
+      {"t":"ul","x":["the forecast never enters KPIs or performance reviews — never;","the signal goes to me and the team lead, not 'upstairs' as a team rating;","we discuss the task, not the person: 'what's in the way?' instead of 'why is it red?';","I look at stream-level aggregates, not a ranking of people;","false positives are normal — review without blame."]},
+      {"t":"quote","x":"The model is a radar, not a verdict. You don't punish a radar for showing a storm. Otherwise you'll learn about the next storm from the wave in production."},
+      {"t":"p","x":"Next — MLOps for the project office: keeping the model alive when processes and data drift. Goodhart, it turns out, is a special case of drift."},
+      {"t":"p","x":"Have you seen metrics get 'painted' once they became a target? What saved you?"}
+    ]
+  }
+}

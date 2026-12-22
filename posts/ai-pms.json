@@ -1,0 +1,43 @@
+{
+  "id": "ai-pms",
+  "date": "2026-11-20",
+  "cover": "ai",
+  "tags": ["TPM", "Delivery", "AI", "ML", "FinTech"],
+  "telegram": "https://t.me/multiverse_pm",
+  "ru": {
+    "title": "ИИ заменит проектных менеджеров",
+    "body": [
+      {"t":"p","x":"Слышу это всё чаще — и от работодателей, которые уже сократили эту роль."},
+      {"t":"p","x":"Согласен наполовину. ИИ действительно забирает рутину: протоколы, статусы, черновики планов, разбор метрик, поиск аномалий. Если PM занимался только этим — роль правда не нужна."},
+      {"t":"p","x":"В ИТ это не первый цикл: когда-то «оптимизировали» тестирование, потом аналитику. Возвращалось. 🔁"},
+      {"t":"p","x":"На бумаге логика стройная: зачем отдельная роль, если ИИ пишет статусы? Сокращаем, обязанности распределяем между продактами, лидами и аналитиками."},
+      {"t":"p","x":"Через квартал-два, а у самых терпеливых, кто верит в ИИ и оптимизацию, займёт и год ⏳:"},
+      {"t":"ul","x":["бизнес исправно генерит идеи, бэклог растёт;","делать их некому: команды и специалистов тоже оптимизировали;","руководитель продукта вместо продукта разбирается с зависимостями, сроками и эскалациями;","проработка падает: в спринт уходит «сделайте, как поняли»;","растут переделки, техдолг и инциденты. 📈"]},
+      {"t":"p","x":"Потом приходит CJO с простым вопросом: почему из сотни инициатив до прода доезжают единицы? И почему у соседнего банка те же фичи выходят быстрее?"},
+      {"t":"p","x":"Ответ неприятный: сократили не работу, а функцию. Работа осталась — просто её теперь делают десять человек по остаточному принципу вместо одного, кто отвечал за результат."},
+      {"t":"p","x":"Потому что не автоматизируется главное: ответственность за решение, переговоры о зависимостях, trade-off «scope — срок — качество», разговор со сложным заказчиком и умение увидеть риск за два квартала до пожара. 🧠"},
+      {"t":"p","x":"И начинается обратный найм. Только ищут уже не «человека со статусами», а тех, кто умеет встраивать процессы и находить точки роста в ML — внутри проектного управления: предиктивные сигналы о срыве сроков, узкие места по процессным метрикам, автоматизация отчётности."},
+      {"t":"p","x":"Вижу это и в delivery, и в своём ML-проекте: модель даёт сигнал — решение и ответственность остаются на человеке."},
+      {"t":"quote","x":"ИИ не заменяет того, кто отвечает. Он усиливает того, кто умеет строить процессы. 💪"},
+      {"t":"p","x":"А у вас ИИ уже забрал рутину — или пока только роль?"}
+    ]
+  },
+  "en": {
+    "title": "AI Will Replace Project Managers",
+    "body": [
+      {"t":"p","x":"I hear this more and more — including from employers who have already cut the role."},
+      {"t":"p","x":"I half agree. AI really does take the routine: meeting notes, status reports, draft plans, metric reviews, anomaly hunting. If that was all a PM did — the role truly isn't needed."},
+      {"t":"p","x":"This isn't the first such cycle in IT: once they 'optimized' testing, then analytics. It came back. 🔁"},
+      {"t":"p","x":"On paper the logic is neat: why a separate role if AI writes the statuses? Cut it, spread the duties across product managers, leads and analysts."},
+      {"t":"p","x":"A quarter or two later — a year for the most patient believers in AI and optimization ⏳:"},
+      {"t":"ul","x":["the business keeps generating ideas, the backlog grows;","there's no one to build them: teams and specialists were 'optimized' too;","the product lead debugs dependencies, deadlines and escalations instead of the product;","refinement drops: sprints get 'build it as you understood it';","rework, tech debt and incidents grow. 📈"]},
+      {"t":"p","x":"Then the CJO asks a simple question: why do only a handful of a hundred initiatives reach production? And why does the bank next door ship the same features faster?"},
+      {"t":"p","x":"The uncomfortable answer: they cut the function, not the work. The work remains — now done by ten people on a leftover basis instead of one person accountable for the outcome."},
+      {"t":"p","x":"Because the core doesn't automate: ownership of decisions, dependency negotiations, the scope–deadline–quality trade-off, the hard client conversation, and seeing a risk two quarters before the fire. 🧠"},
+      {"t":"p","x":"Then reverse hiring begins. But they no longer look for 'the person with statuses' — they want people who can build processes and find ML growth points inside project management: predictive signals of deadline slips, bottlenecks from flow metrics, reporting automation."},
+      {"t":"p","x":"I see it in delivery and in my own ML project: the model gives a signal — the decision and the responsibility stay with the human."},
+      {"t":"quote","x":"AI doesn't replace the one who is accountable. It amplifies the one who can build processes. 💪"},
+      {"t":"p","x":"Has AI taken your routine yet — or just the role?"}
+    ]
+  }
+}
