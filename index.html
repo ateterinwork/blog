@@ -24,7 +24,8 @@ html[data-theme="terminal"]{
   --bg:#0a0f0c; --bg-elev:#0f1512; --bg-inset:#0c110e;
   --text:#d9e4dc; --muted:#8ba295; --faint:#5f7368;
   --accent:#41e08b; --accent-soft:rgba(65,224,139,.12);
-  --accent-2:#ffb454; --accent-3:#59c2ff; --ok:#41e08b; --danger:#ff5f56;
+  --accent-2:#ffb454; --accent-2-soft:rgba(255,180,84,.12);
+  --accent-3:#59c2ff; --ok:#41e08b; --danger:#ff5f56;
   --border:#1c2b22; --border-strong:#2c4434;
   --header-bg:rgba(10,15,12,.85); --header-shadow:0 8px 28px rgba(0,0,0,.45);
   --font-body:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
@@ -41,7 +42,8 @@ html[data-theme="dark"]{
   --bg:#0e131b; --bg-elev:#141b26; --bg-inset:#101722;
   --text:#e7edf5; --muted:#98a6ba; --faint:#5d6b80;
   --accent:#6ba7ff; --accent-soft:rgba(107,167,255,.13);
-  --accent-2:#f2b64c; --accent-3:#43d69a; --ok:#43d69a; --danger:#ff6b6b;
+  --accent-2:#f2b64c; --accent-2-soft:rgba(242,182,76,.13);
+  --accent-3:#43d69a; --ok:#43d69a; --danger:#ff6b6b;
   --border:#223042; --border-strong:#31445e;
   --header-bg:rgba(14,19,27,.85); --header-shadow:0 8px 28px rgba(0,0,0,.4);
   --font-body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -58,7 +60,8 @@ html[data-theme="light"]{
   --bg:#f6f5f1; --bg-elev:#ffffff; --bg-inset:#efede8;
   --text:#1b2430; --muted:#5a6675; --faint:#8b95a3;
   --accent:#1a56db; --accent-soft:rgba(26,86,219,.09);
-  --accent-2:#9c6d0e; --accent-3:#0d7a55; --ok:#0d7a55; --danger:#c43d3d;
+  --accent-2:#9c6d0e; --accent-2-soft:rgba(156,109,14,.10);
+  --accent-3:#0d7a55; --ok:#0d7a55; --danger:#c43d3d;
   --border:#e2dfd8; --border-strong:#c9c5bb;
   --header-bg:rgba(246,245,241,.88); --header-shadow:0 8px 24px rgba(27,36,48,.08);
   --font-body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -187,7 +190,11 @@ html[data-theme="terminal"] .sec h2::before{content:"❯ ";color:var(--accent)}
 .trade-head{display:flex;align-items:center;gap:8px;margin-bottom:4px;color:var(--accent-3);font:600 12px var(--font-mono);text-transform:uppercase;letter-spacing:.05em}
 .stack{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
 .stack-l{font:500 12px var(--font-mono);color:var(--faint)}
-.tag{padding:5px 11px;border:1px solid var(--border);border-radius:var(--pill-r);background:var(--bg-inset);font:600 12px var(--font-mono);color:var(--accent-3)}
+.tag{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border:1px solid var(--border);border-radius:var(--pill-r);background:var(--bg-inset);font:600 12px var(--font-mono);color:var(--accent-3)}
+.tag .n{font-weight:500;opacity:.65}
+.tag-btn{cursor:pointer;transition:border-color .2s,color .2s,background-color .2s,transform .18s}
+.tag-btn:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+.tag-btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
 .duo{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
 .info-card{padding:18px 20px}
 .card-title{display:flex;align-items:center;gap:8px;font:600 12px var(--font-mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:12px}
@@ -197,11 +204,17 @@ html[data-theme="terminal"] .sec h2::before{content:"❯ ";color:var(--accent)}
 .lang-name{font-weight:600;font-size:.94rem}
 .lang-level{font:500 12.5px var(--font-mono);color:var(--muted)}
 /* ============ POSTS ============ */
-.tag-filter{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+.tag-filter{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px;align-items:center}
 .tag-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--bg-elev);color:var(--muted);border-radius:var(--pill-r);padding:5px 11px;font:600 11.5px var(--font-mono);cursor:pointer;transition:border-color .2s,color .2s,background-color .2s,transform .18s}
 .tag-chip:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
 .tag-chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
 .tag-chip .n{font-weight:500;opacity:.7}
+.tag-toggle{display:inline-flex;align-items:center;gap:6px;border:1px dashed var(--accent-2);background:var(--accent-2-soft);color:var(--accent-2);border-radius:var(--pill-r);padding:5px 11px;font:700 11.5px var(--font-mono);cursor:pointer;transition:filter .2s,transform .18s,border-color .2s,background-color .2s}
+.tag-toggle:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.tag-toggle .ic{width:13px;height:13px;transition:transform .25s cubic-bezier(.2,.7,.3,1)}
+.tag-toggle[aria-expanded="true"] .ic{transform:rotate(180deg)}
+.tag-chip.extra,.tag.extra{animation:chipIn .3s cubic-bezier(.2,.7,.3,1) both;animation-delay:calc(var(--i,0)*24ms)}
+@keyframes chipIn{from{opacity:0;transform:translateY(-5px) scale(.94)}to{opacity:1;transform:none}}
 .posts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
 .post-card{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:var(--card-r);background:var(--bg-elev);overflow:hidden;transition:border-color .2s,transform .18s,box-shadow .25s,background-color .3s}
 .post-card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:var(--lift)}
@@ -304,7 +317,7 @@ html[data-theme="terminal"] .sec h2::before{content:"❯ ";color:var(--accent)}
 /* ============ PRINT ============ */
 @media print{
   html[data-theme]{--bg:#fff;--bg-elev:#fff;--bg-inset:#fff;--text:#111;--muted:#333;--faint:#555;--accent:#1a4fd6;--accent-2:#8a5f0a;--accent-3:#0d6b4c;--ok:#0d6b4c;--border:#bbb;--border-strong:#999;--header-bg:#fff;--grain:0;--li:"•";--fs:12px;--font-body:"Inter",system-ui,sans-serif;--font-head:var(--font-body);--pill-r:4px;--card-r:6px}
-  body::before,body::after,.progress,.controls,.nav,.cursor,.top-btn,.foot-links a,.dots,.modal,.pager,.hero-art,.post-cover,.skel,.contact-primary,.tag-filter{display:none!important}
+  body::before,body::after,.progress,.controls,.nav,.cursor,.top-btn,.foot-links a,.dots,.modal,.pager,.hero-art,.post-cover,.skel,.contact-primary,.tag-filter,.tag-toggle{display:none!important}
   .site-header{position:static;border:none;backdrop-filter:none;box-shadow:none}
   .brand-path,.m-cli{display:none!important}
   .brand-name,.m-at{display:inline!important}
@@ -383,6 +396,7 @@ html[data-theme="terminal"] .sec h2::before{content:"❯ ";color:var(--accent)}
 /* ---------- constants ---------- */
 const CHANNEL = 'https://t.me/multiverse_pm';
 const PAGE_SIZE = 8;
+const TOP_TAGS = 8;
 const svg = p => '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
 const I = {
   send: svg('<line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>'),
@@ -394,12 +408,14 @@ const I = {
   up: svg('<line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/>'),
   left: svg('<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>'),
   right: svg('<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>'),
+  chevron: svg('<polyline points="6 9 12 15 18 9"/>'),
   copy: svg('<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>'),
   check: svg('<polyline points="20 6 9 17 4 12"/>'),
   target: svg('<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>'),
   user: svg('<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>'),
   list: svg('<line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>'),
-  filter: svg('<polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>')
+  filter: svg('<polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>'),
+  hash: svg('<line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/>')
 };
 /* ---------- UI strings ---------- */
 const UI = {
@@ -421,7 +437,9 @@ const UI = {
     footer:"© 2026 Multiverse PM · Andrew Teterin",author:"Andrew Teterin",noImg:"image not found",
     orderNote:"Display order follows",orderFile:"posts/index.json",
     allTags:"All",filterEmpty:"No posts with this tag.",resetFilter:"Reset filter",
-    skipped:"Skipped (file missing or invalid):",position:"position"},
+    skipped:"Skipped (file missing or invalid):",position:"position",
+    moreTpl:"+{n} more",collapse:"Collapse",showAllTags:"Show all tags",collapseTags:"Collapse tag list",
+    topTags:"top 8 by usage",tagsTotal:"tags total"},
   ru:{nav:{posts:"Посты",about:"О канале",subscribe:"Подписка"},
     subscribe:"Подписаться",subscribeT:"Подписаться на Telegram-канал",readPosts:"Читать посты",printT:"Распечатать или сохранить в PDF",
     themeT:{terminal:"Тема Terminal",dark:"Тёмная тема",light:"Светлая тема"},
@@ -440,7 +458,9 @@ const UI = {
     footer:"© 2026 Multiverse PM · Андрей Тетерин",author:"Андрей Тетерин",noImg:"изображение не найдено",
     orderNote:"Порядок вывода — как в",orderFile:"posts/index.json",
     allTags:"Все",filterEmpty:"Нет постов с этим тегом.",resetFilter:"Сбросить фильтр",
-    skipped:"Пропущены (файл не найден или повреждён):",position:"позиция"}
+    skipped:"Пропущены (файл не найден или повреждён):",position:"позиция",
+    moreTpl:"Ещё {n}",collapse:"Свернуть",showAllTags:"Показать все теги",collapseTags:"Свернуть список тегов",
+    topTags:"топ-8 по частоте",tagsTotal:"тегов всего"}
 };
 /* ---------- state ---------- */
 const store = {
@@ -450,7 +470,8 @@ const store = {
 const state = {
   lang: store.get('cv-lang')==='ru' ? 'ru' : 'en',
   theme: ['terminal','dark','light'].includes(store.get('cv-theme')) ? store.get('cv-theme') : 'terminal',
-  page: 1, postsStatus: 'loading', modalId: null, tag: '', skipped: [], errMsg: ''
+  page: 1, postsStatus: 'loading', modalId: null, tag: '', skipped: [], errMsg: '',
+  tagsExpanded: false, aboutTagsExpanded: false
 };
 let POSTS = [];            /* порядок строго = порядок массива posts в index.json */
 let lastFocus = null;
@@ -480,6 +501,29 @@ const pad2 = n => String(n).padStart(2,'0');
 function escHTML(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function escAttr(s){return escHTML(s);}
 function escXML(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+/* ---------- tags ---------- */
+function tagsOf(p){return Array.isArray(p.tags)?p.tags:[];}
+function tagStats(){
+  const m = new Map();
+  POSTS.forEach(p=>tagsOf(p).forEach(t=>m.set(t,(m.get(t)||0)+1)));
+  return Array.from(m.entries()).sort((a,b)=> b[1]-a[1] || a[0].localeCompare(b[0]));
+}
+function visibleTags(stats, expanded){
+  if(expanded || stats.length<=TOP_TAGS) return stats.map((s,i)=>({t:s[0],n:s[1],extra:false,i}));
+  const out = stats.slice(0,TOP_TAGS).map((s,i)=>({t:s[0],n:s[1],extra:false,i}));
+  if(state.tag && !out.some(x=>x.t===state.tag)){
+    const idx = stats.findIndex(s=>s[0]===state.tag);
+    if(idx>-1) out.push({t:stats[idx][0],n:stats[idx][1],extra:true,i:TOP_TAGS});
+  }
+  return out;
+}
+function toggleBtnHTML(block, expanded, hidden){
+  const u = ui();
+  const label = expanded ? u.collapse : u.moreTpl.replace('{n}', hidden);
+  const aria = expanded ? u.collapseTags : u.showAllTags;
+  return '<button type="button" class="tag-toggle" data-tags-toggle="'+block+'" aria-expanded="'+(expanded?'true':'false')+'" aria-controls="'+(block==='filter'?'tagFilter':'aboutTags')+'" title="'+escAttr(aria)+'" aria-label="'+escAttr(aria)+'">'
+    +'<span>'+escHTML(label)+'</span>'+I.chevron+'</button>';
+}
 /* ---------- article images ---------- */
 const IMG_EXTS = ['.png','.jpg','.jpeg','.svg','.webp','.PNG','.JPG','.JPEG','.SVG','.WEBP'];
 function placeholderSVG(src){
@@ -538,7 +582,6 @@ function blockHTML(b){
   if(b.t==='quote') return '<p class="target">'+I.target+'<span>'+escHTML(b.x)+'</span></p>';
   return '<p class="post-p">'+escHTML(b.x)+'</p>';
 }
-function tagsOf(p){return Array.isArray(p.tags)?p.tags:[];}
 function filtered(){return state.tag ? POSTS.filter(p=>tagsOf(p).indexOf(state.tag)!==-1) : POSTS.slice();}
 /* ---------- render ---------- */
 function heroHTML(){
@@ -569,19 +612,37 @@ function secHTML(id,idx,title,body){
 function postsSectionBody(){
   const u = ui();
   return '<p class="order-note">'+I.list+'<span>'+escHTML(u.orderNote)+' <b>'+escHTML(u.orderFile)+'</b></span></p>'
-    +'<div class="tag-filter" id="tagFilter"></div><div id="postsZone"></div>';
+    +'<div class="tag-filter" id="tagFilter" role="group" aria-label="'+escAttr(u.topics)+'"></div><div id="postsZone"></div>';
 }
+/* --- блок хештегов ПЕРЕД списком статей: топ-8 + раскрытие --- */
 function renderTagFilter(){
   const box = document.getElementById('tagFilter');
   if(!box) return;
   const u = ui();
   if(!POSTS.length){box.innerHTML='';return;}
-  const counts = new Map();
-  POSTS.forEach(p=>tagsOf(p).forEach(t=>counts.set(t,(counts.get(t)||0)+1)));
-  const list = Array.from(counts.entries()).sort((a,b)=> b[1]-a[1] || a[0].localeCompare(b[0]));
+  const stats = tagStats();
+  const vis = visibleTags(stats, state.tagsExpanded);
   let html = '<button type="button" class="tag-chip" data-tag="" aria-pressed="'+(state.tag?'false':'true')+'">'+I.filter+'<span>'+escHTML(u.allTags)+'</span><span class="n">'+POSTS.length+'</span></button>';
-  html += list.map(([t,n])=>'<button type="button" class="tag-chip" data-tag="'+escAttr(t)+'" aria-pressed="'+(state.tag===t?'true':'false')+'"><span>#'+escHTML(t)+'</span><span class="n">'+n+'</span></button>').join('');
+  html += vis.map((x,k)=>'<button type="button" class="tag-chip'+(x.extra?' extra':'')+'" style="--i:'+k+'" data-tag="'+escAttr(x.t)+'" aria-pressed="'+(state.tag===x.t?'true':'false')+'"><span>#'+escHTML(x.t)+'</span><span class="n">'+x.n+'</span></button>').join('');
+  if(stats.length>TOP_TAGS){
+    const hidden = state.tagsExpanded ? 0 : Math.max(0, stats.length - TOP_TAGS);
+    html += toggleBtnHTML('filter', state.tagsExpanded, hidden);
+  }
   box.innerHTML = html;
+}
+/* --- блок хештегов ПОСЛЕ списка статей (в «О канале»): топ-8 + раскрытие --- */
+function aboutTagsHTML(){
+  const u = ui(), stats = tagStats();
+  if(!stats.length) return '<div class="stack" id="aboutTags"><span class="stack-l">'+escHTML(u.topics)+':</span><span class="tag">…</span></div>';
+  const vis = visibleTags(stats, state.aboutTagsExpanded);
+  let html = '<div class="stack" id="aboutTags" role="group" aria-label="'+escAttr(u.topics)+'">'
+    +'<span class="stack-l">'+escHTML(u.topics)+' · '+stats.length+'</span>';
+  html += vis.map((x,k)=>'<button type="button" class="tag tag-btn'+(x.extra?' extra':'')+'" style="--i:'+k+'" data-tag="'+escAttr(x.t)+'" aria-pressed="'+(state.tag===x.t?'true':'false')+'"><span>#'+escHTML(x.t)+'</span><span class="n">'+x.n+'</span></button>').join('');
+  if(stats.length>TOP_TAGS){
+    const hidden = state.aboutTagsExpanded ? 0 : Math.max(0, stats.length - TOP_TAGS);
+    html += toggleBtnHTML('about', state.aboutTagsExpanded, hidden);
+  }
+  return html+'</div>';
 }
 function cardHTML(p,k){
   const L = loc(p), u = ui(), pos = POSTS.indexOf(p)+1;
@@ -626,15 +687,15 @@ function renderPosts(){
 }
 function aboutHTML(){
   const u = ui();
-  const topics = Array.from(new Set(POSTS.flatMap(p=>tagsOf(p))));
+  const topics = tagStats();
   const metrics = '<div class="metrics reveal" style="--d:80ms">'
     +'<div class="metric" style="--mc:var(--accent)"><div class="metric-v">'+(POSTS.length||'…')+'</div><div class="metric-l">'+escHTML(u.mPosts)+'</div></div>'
     +'<div class="metric" style="--mc:var(--accent-3)"><div class="metric-v">'+(topics.length||'…')+'</div><div class="metric-l">'+escHTML(u.mTopics)+'</div></div>'
     +'<div class="metric" style="--mc:var(--accent-2)"><div class="metric-v">RU·EN</div><div class="metric-l">'+escHTML(u.mLangs)+'</div></div></div>';
   return '<div class="duo reveal">'
-    +'<div class="info-card card"><div class="card-title">'+I.send+'<span>'+escHTML(u.chanCard)+'</span></div>'
+    +'<div class="info-card card"><div class="card-title">'+I.hash+'<span>'+escHTML(u.chanCard)+'</span></div>'
     +'<p class="summary">'+escHTML(u.tagline)+'</p><p class="summary" style="margin-top:10px;color:var(--muted)">'+escHTML(u.archNote)+'</p>'
-    +'<div class="stack"><span class="stack-l">'+escHTML(u.topics)+':</span>'+(topics.length?topics.map(t=>'<span class="tag">#'+escHTML(t)+'</span>').join(''):'<span class="tag">…</span>')+'</div></div>'
+    +aboutTagsHTML()+'</div>'
     +'<div class="info-card card"><div class="card-title">'+I.user+'<span>'+escHTML(u.authorCard)+'</span></div>'
     +'<div class="lang-row"><span class="lang-name">'+escHTML(u.author)+'</span><span class="lang-level">'+escHTML(u.role)+'</span></div>'
     +'<div class="lang-row"><span class="lang-name">'+escHTML(u.itExp)+'</span><span class="lang-level">20+ '+escHTML(u.years)+'</span></div>'
@@ -644,6 +705,13 @@ function aboutHTML(){
     +'<a href="https://www.linkedin.com/in/andrew-teterin-tpm" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">'+I.linkedin+'</a>'
     +'<a href="mailto:ateterin.work@gmail.com" aria-label="Email" title="Email">'+I.mail+'</a>'
     +'</div></div></div>'+metrics;
+}
+function renderAbout(instant){
+  const about = document.getElementById('about');
+  if(!about) return;
+  about.outerHTML = secHTML('about','02',ui().secAbout,aboutHTML());
+  if(instant) document.querySelectorAll('#about .reveal').forEach(el=>el.classList.add('in'));
+  initReveal();
 }
 function subscribeHTML(){
   const u = ui();
@@ -683,6 +751,23 @@ function applyChrome(){
   document.querySelectorAll('[data-i18n-title]').forEach(el=>{el.title=get(u,el.dataset.i18nTitle)});
   document.querySelectorAll('[data-i18n-aria]').forEach(el=>{el.setAttribute('aria-label',get(u,el.dataset.i18nAria))});
   langBtns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.setLang===state.lang)));
+}
+function syncTagChips(){
+  document.querySelectorAll('[data-tag]').forEach(b=>{
+    if(b.classList.contains('btn')) return;
+    b.setAttribute('aria-pressed', String((b.dataset.tag||'')===state.tag));
+  });
+}
+function focusTagChip(val){
+  const box=document.getElementById('tagFilter'); if(!box) return;
+  const el=Array.from(box.querySelectorAll('[data-tag]')).find(b=>(b.dataset.tag||'')===val);
+  if(el) el.focus();
+}
+function focusToggle(block){
+  const scope = block==='filter' ? document.getElementById('tagFilter') : document.getElementById('about');
+  if(!scope) return;
+  const el=scope.querySelector('[data-tags-toggle="'+block+'"]');
+  if(el) el.focus();
 }
 /* ---------- loading: порядок берётся из index.json и НЕ меняется ---------- */
 async function fetchJSON(url){
@@ -745,9 +830,7 @@ async function loadPosts(){
     state.skipped = failed;
     state.postsStatus = 'ready';
     if(state.tag && !POSTS.some(p=>tagsOf(p).indexOf(state.tag)!==-1)) state.tag='';
-    renderTagFilter(); renderPosts();
-    const about = document.getElementById('about');
-    if(about){about.outerHTML = secHTML('about','02',ui().secAbout,aboutHTML()); initReveal();}
+    renderTagFilter(); renderPosts(); renderAbout();
     onScroll();
     syncHash();
   }catch(e){
@@ -819,11 +902,27 @@ document.addEventListener('keydown',e=>{
 });
 /* ---------- delegated clicks ---------- */
 document.addEventListener('click',async e=>{
+  const tog = e.target.closest('[data-tags-toggle]');
+  if(tog){
+    const block = tog.dataset.tagsToggle;
+    if(block==='filter'){
+      state.tagsExpanded = !state.tagsExpanded;
+      renderTagFilter(); syncTagChips(); focusToggle('filter');
+    }else{
+      state.aboutTagsExpanded = !state.aboutTagsExpanded;
+      renderAbout(true); syncTagChips(); focusToggle('about');
+    }
+    live.textContent = (block==='filter'?state.tagsExpanded:state.aboutTagsExpanded) ? ui().showAllTags : ui().collapseTags;
+    return;
+  }
   const tagBtn = e.target.closest('[data-tag]');
   if(tagBtn){
-    state.tag = tagBtn.dataset.tag || '';
+    const fromAbout = !!tagBtn.closest('#about');
+    const val = tagBtn.dataset.tag || '';
+    state.tag = val;
     state.page = 1;
-    renderTagFilter(); renderPosts();
+    renderTagFilter(); renderPosts(); syncTagChips();
+    if(!fromAbout) focusTagChip(val);
     const sec = document.getElementById('posts');
     if(sec) sec.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});
     return;
