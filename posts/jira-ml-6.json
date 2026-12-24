@@ -1,5 +1,5 @@
 {
-  "id": "jira-ml-6",
+  "id": "mlops-dlya-proektnogo-ofisa-kak-podderzhivat",
   "date": "2026-11-27",
   "image": "posts/img/1795798450531.jpg",
   "tags": [
@@ -8,7 +8,7 @@
     "MLOps",
     "ProjectManagement",
     "FinTech",
-    "achineLearning",
+    "MachineLearning",
     "ML",
     "python",
     "jira",
@@ -16,8 +16,8 @@
     "mlflow"
   ],
   "series": {
-    "ru": "jira + ML часть 6",
-    "en": "jira + ML part 6"
+    "ru": "Jira + ML · Часть 6",
+    "en": "Jira + ML · Part 6"
   },
   "telegram": "https://t.me/multiverse_pm",
   "ru": {
@@ -66,18 +66,8 @@
       {
         "t": "ul",
         "x": [
-          "дрейф признаков — процесс изменился: новые статусы, WIP, состав команд;"
-        ]
-      },
-      {
-        "t": "ul",
-        "x": [
-          "дрейф предсказаний — доля «красных» скакнула без видимых причин;"
-        ]
-      },
-      {
-        "t": "ul",
-        "x": [
+          "дрейф признаков — процесс изменился: новые статусы, WIP, состав команд;",
+          "дрейф предсказаний — доля «красных» скакнула без видимых причин;",
           "качество по факту — задачи закрылись: сверяю прогноз с реальностью."
         ]
       },
@@ -104,85 +94,75 @@
     ]
   },
   "en": {
-    "title": "MLOps для проектного офиса: как поддерживать модель предсказания сроков без DS-команды",
+    "title": "MLOps for the project office: how to keep a deadline prediction model alive without a data science team",
     "body": [
       {
         "t": "p",
-        "x": "Часть 6 серии «Jira + ML»"
+        "x": "Part 6 of the \"Jira + ML\" series"
       },
       {
         "t": "p",
-        "x": "В части 5 разобрали Гудхарта: данные рисуют, если прогноз сделать KPI. Теперь — как поддерживать модель живой, когда рядом нет DS-команды. В трейдинге я давно усвоил: бот — не «написал один раз», а процесс. Рынок меняется — стратегия деградирует. Здесь так же: процессы меняются — модель деградирует. Молча и уверенно."
+        "x": "In part 5 we talked about Goodhart's law. If the prediction becomes a KPI, people start to \"paint\" the data. Now the question is how to keep the model alive when there is no data science team next to you. I learned this in trading: a bot is not \"write once and forget\". It is a process. The market changes, the strategy degrades. Same here: processes change, the model degrades. Silently and confidently."
       },
       {
         "t": "p",
-        "x": "🏗️ Архитектура — простая, из готовых деталей:"
+        "x": "🏗️ The architecture is simple and built from ready-made parts:"
       },
       {
         "t": "p",
-        "x": "Jira → 📥 CSV (задачи + changelog) → 🧹 нормализация → ⚙️ Airflow (обучение) → 📊 MLflow (challenger vs champion vs бейзлайн) → 🖥️ дашборд («норма» / «риск срыва») → 🔁 мониторинг дрейфа → переобучение или ⏪ откат"
+        "x": "Jira → 📥 CSV (tasks + changelog) → 🧹 normalization → ️ Airflow (training) → 📊 MLflow (challenger vs champion vs baseline) → 🖥️ dashboard (\"on track\" / \"at risk\") → 🔁 drift monitoring → retrain or ⏪ rollback"
       },
       {
         "t": "p",
-        "x": "📥 Выгрузка. Раз в неделю — CSV-экспорт из Jira: задачи и история переходов. Интеграции для старта не нужно: хватит файла. Главное — регулярность и одна схема."
+        "x": "📥 Export. Once a week I export a CSV from Jira: tasks and the history of status changes. You do not need an integration to start. A file is enough. The important things are regularity and one fixed schema."
       },
       {
         "t": "p",
-        "x": "🧹 Нормализация. Всё из части 2: жизненный цикл из changelog, ретро-даты, дубли, задачи-призраки, флаг «грязные». Важно: один и тот же код чистки для обучения и скоринга. Иначе модель учится на одном, а в проде видит другое."
+        "x": "🧹 Normalization. Everything from part 2: rebuild the life cycle from the changelog, fix retro dates, remove duplicates and ghost tasks, mark \"dirty\" rows. One rule matters most: use the same cleaning code for training and for scoring. Otherwise the model learns on one data shape and sees another in production."
       },
       {
         "t": "p",
-        "x": "⚙️ Airflow. Один DAG: выгрузка → чистка → обучение → оценка → регистрация. Расписание, ретраи, логи. Если пайплайн упал — я вижу это утром, а не «модель молча не обновлялась месяц»."
+        "x": "⚙️ Airflow. One DAG: export → clean → train → evaluate → register. Schedule, retries, logs. If the pipeline fails, I see it in the morning. Not \"the model silently did not update for a month\"."
       },
       {
         "t": "p",
-        "x": "📊 MLflow. Каждый запуск — метрики, параметры, версия модели. Новая модель (challenger) сравнивается с текущей (champion) и бейзлайном из части 4 на одном будущем сплите. Не побила обоих — не идёт в прод. Бейзлайн — постоянный участник реестра, а не формальность."
+        "x": "📊 MLflow. Every run stores metrics, parameters and the model version. The new model (challenger) is compared with the current one (champion) and with the baseline from part 4, on the same future split. If it does not beat both, it does not go to production. The baseline is a permanent member of the registry, not a formality."
       },
       {
         "t": "p",
-        "x": "🖥️ Дашборд. Ежедневный батч-скоринг активных задач. Рядом с каждой — её статус в Jira и вердикт модели: «оценка в норме» или «риск срыва срока». Я не смотрю все задачи — я иду к красным."
+        "x": "🖥️ Dashboard. Every day the model scores all active tasks in a batch. Next to each task you see its Jira status and the model verdict: \"estimate is on track\" or \"risk of missing the deadline\". I do not review every task. I go to the red ones."
       },
       {
         "t": "p",
-        "x": "🔁 Мониторинг. Слежу за тремя вещами:"
+        "x": "🔁 Monitoring. I watch three things."
       },
       {
         "t": "ul",
         "x": [
-          "дрейф признаков — процесс изменился: новые статусы, WIP, состав команд;"
-        ]
-      },
-      {
-        "t": "ul",
-        "x": [
-          "дрейф предсказаний — доля «красных» скакнула без видимых причин;"
-        ]
-      },
-      {
-        "t": "ul",
-        "x": [
-          "качество по факту — задачи закрылись: сверяю прогноз с реальностью."
+          "Feature drift: the process changed (new statuses, WIP, team composition).",
+          "Prediction drift: the share of \"red\" tasks jumped with no visible reason.",
+          "Quality against facts: when tasks close, I compare the prediction with reality."
         ]
       },
       {
         "t": "p",
-        "x": "Триггеры переобучения: расписание, алерт по дрейфу, смена процесса. Реорг, новый workflow — переобучаю вне очереди, не жду деградации."
+        "x": "Retrain triggers are schedule, drift alert and process change. A reorg or a new workflow means I retrain out of schedule. I do not wait for degradation."
       },
       {
         "t": "p",
-        "x": "⏪ Откат. Новая модель хуже — возвращаю предыдущего чемпиона из реестра одним действием. Как откат торгового бота: старая рабочая лучше новой сломанной."
+        "x": "⏪ Rollback. If the new model is worse, I bring back the previous champion from the registry with one action. Like rolling back a trading bot: an old working model is better than a new broken one."
       },
       {
         "t": "p",
-        "x": "Главная мысль: MLOps без DS-команды — это не магия, а дисциплина. Расписание, версии, честное сравнение, откат. Инструменты готовые — нужен процесс вокруг них. Главный враг — дрейф: после любой смены процесса модель врёт уверенно. Гудхарт из части 5, кстати, частный случай дрейфа, который создаёт сама модель."
+        "x": "The main idea: MLOps without a data science team is not magic. It is discipline. Schedule, versions, honest comparison, rollback. The tools already exist. You need a process around them. The main enemy is drift: after any process change the model lies confidently. Goodhart from part 5 is, by the way, a special case of drift that the model creates itself."
       },
       {
         "t": "p",
-        "x": "Дальше — финал сезона 1: управление по исключениям. Что сломалось первым, когда я перестал обходить руками двести задач."
+        "x": "Next is the season 1 finale: management by exception. What broke first when I stopped checking two hundred tasks by hand."
       },
       {
         "t": "p",
-        "x": "А у вас есть триггеры переобучения — или модель «обучили один раз и навсегда»?"
+        "x": "Do you have retrain triggers, or is your model \"trained once and forever\"?"
       }
     ]
   }
