@@ -162,12 +162,15 @@ html[data-theme="terminal"] .cursor{display:inline-block}
 /* ============ SECTIONS ============ */
 .sec,#top{scroll-margin-top:96px}
 .sec{margin-top:56px}
-.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:18px}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:10px}
 .sec-head::after{content:"";flex:1;height:1px;background:var(--border);align-self:center}
 .sec-idx{font:600 12px var(--font-mono);color:var(--accent-2)}
 .sec h2{font-family:var(--font-head);font-size:1.02rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
 html[data-theme="terminal"] .sec h2{font-size:.95rem}
 html[data-theme="terminal"] .sec h2::before{content:"❯ ";color:var(--accent)}
+.order-note{display:flex;align-items:center;gap:7px;margin-bottom:14px;font:500 11.5px var(--font-mono);color:var(--faint)}
+.order-note .ic{width:13px;height:13px;color:var(--accent-3)}
+.order-note b{color:var(--muted);font-weight:600}
 .summary{max-width:72ch;line-height:1.7}
 .target{display:flex;gap:10px;align-items:flex-start;margin-top:16px;padding:12px 16px;background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:var(--card-r);font-weight:600;font-size:.95rem;line-height:1.55}
 .target .ic{color:var(--accent);margin-top:3px}
@@ -176,15 +179,10 @@ html[data-theme="terminal"] .sec h2::before{content:"❯ ";color:var(--accent)}
 .metric:hover{border-color:var(--border-strong);transform:translateY(-2px)}
 .metric-v{font:700 1.35rem var(--font-mono);color:var(--mc,var(--accent));line-height:1.2}
 .metric-l{margin-top:5px;font-size:12px;color:var(--muted);line-height:1.4}
-.skills{display:flex;flex-wrap:wrap;gap:8px}
-.pill{padding:7px 13px;border:1px solid var(--border);border-radius:var(--pill-r);background:var(--bg-elev);font:500 13px var(--font-body);color:var(--text);transition:border-color .2s,color .2s,background-color .2s,transform .18s}
-html[data-theme="terminal"] .pill{font-family:var(--font-mono);font-size:12.5px}
-.pill:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);transform:translateY(-1px)}
 .card{border:1px solid var(--border);border-radius:var(--card-r);background:var(--bg-elev);box-shadow:none;transition:background-color .3s,border-color .3s}
 .bullets{margin-top:10px;display:grid;gap:7px}
 .bullets li{position:relative;padding-left:20px;font-size:.94rem;line-height:1.55}
 .bullets li::before{content:var(--li);position:absolute;left:2px;color:var(--accent);font-weight:700}
-.early-title{font:600 13px var(--font-mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:4px}
 .trade-card{padding:18px 20px;border-left:3px solid var(--accent-3)}
 .trade-head{display:flex;align-items:center;gap:8px;margin-bottom:4px;color:var(--accent-3);font:600 12px var(--font-mono);text-transform:uppercase;letter-spacing:.05em}
 .stack{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
@@ -199,13 +197,19 @@ html[data-theme="terminal"] .pill{font-family:var(--font-mono);font-size:12.5px}
 .lang-name{font-weight:600;font-size:.94rem}
 .lang-level{font:500 12.5px var(--font-mono);color:var(--muted)}
 /* ============ POSTS ============ */
+.tag-filter{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+.tag-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--bg-elev);color:var(--muted);border-radius:var(--pill-r);padding:5px 11px;font:600 11.5px var(--font-mono);cursor:pointer;transition:border-color .2s,color .2s,background-color .2s,transform .18s}
+.tag-chip:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+.tag-chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.tag-chip .n{font-weight:500;opacity:.7}
 .posts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
 .post-card{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:var(--card-r);background:var(--bg-elev);overflow:hidden;transition:border-color .2s,transform .18s,box-shadow .25s,background-color .3s}
 .post-card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:var(--lift)}
-.post-cover{aspect-ratio:16/9;background:var(--bg-inset);border-bottom:1px solid var(--border);overflow:hidden}
+.post-cover{position:relative;aspect-ratio:16/9;background:var(--bg-inset);border-bottom:1px solid var(--border);overflow:hidden}
 .post-cover svg,.post-cover img{display:block;width:100%;height:100%;object-fit:cover}
 .post-cover img{transition:transform .4s cubic-bezier(.2,.7,.3,1)}
 .post-card:hover .post-cover img{transform:scale(1.03)}
+.post-num{position:absolute;top:9px;left:10px;z-index:2;padding:3px 9px;border-radius:var(--pill-r);border:1px solid var(--border-strong);background:var(--header-bg);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font:700 11px var(--font-mono);color:var(--accent);letter-spacing:.04em}
 .post-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
 .post-meta{display:flex;gap:10px;align-items:center;font:500 11.5px var(--font-mono);color:var(--faint);flex-wrap:wrap}
 .post-series{color:var(--accent-2);border:1px solid var(--border);padding:2px 8px;border-radius:var(--pill-r);font:600 10.5px var(--font-mono);background:var(--bg-inset)}
@@ -225,16 +229,20 @@ html[data-theme="terminal"] .pill{font-family:var(--font-mono);font-size:12.5px}
 .skel .sh-line{height:12px;border-radius:6px;margin:12px 16px}
 .skel .sh-line.w60{width:60%}
 @keyframes sh{to{background-position:-200% 0}}
-.load-note{margin-top:14px;font:500 12px var(--font-mono);color:var(--faint)}
+.load-note{margin-top:14px;font:500 12px var(--font-mono);color:var(--faint);line-height:1.6}
+.load-note.warn{color:var(--accent-2)}
 .err-card{padding:20px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
 .err-card h3{font:700 1rem var(--font-head);color:var(--danger)}
 .err-card p{font-size:13.5px;color:var(--muted);max-width:64ch}
+.empty-state{padding:24px 20px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.empty-state p{color:var(--muted);font-size:13.5px}
 /* ============ MODAL ============ */
 .modal{position:fixed;inset:0;z-index:100;display:none;align-items:flex-start;justify-content:center;padding:4vh 16px;background:rgba(4,8,6,.66);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .modal.open{display:flex}
 .modal-box{width:min(760px,100%);max-height:92vh;overflow:auto;background:var(--bg-elev);border:1px solid var(--border-strong);border-radius:var(--card-r);box-shadow:0 30px 80px rgba(0,0,0,.5);animation:rise .3s cubic-bezier(.2,.7,.3,1) both}
 .modal-head{position:sticky;top:0;background:var(--bg-elev);border-bottom:1px solid var(--border);padding:12px 16px;display:flex;gap:10px;align-items:center;z-index:2}
 .mh-title{font:600 12px var(--font-mono);color:var(--faint);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.mh-pos{font:700 11.5px var(--font-mono);color:var(--accent);border:1px solid var(--border);border-radius:var(--pill-r);padding:3px 9px;background:var(--bg-inset);flex:none}
 .modal-in{padding:20px 24px 24px}
 .modal-title{font:800 1.35rem var(--font-head);line-height:1.3;margin-top:8px}
 .modal-meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px;font:500 12px var(--font-mono);color:var(--faint)}
@@ -296,7 +304,7 @@ html[data-theme="terminal"] .pill{font-family:var(--font-mono);font-size:12.5px}
 /* ============ PRINT ============ */
 @media print{
   html[data-theme]{--bg:#fff;--bg-elev:#fff;--bg-inset:#fff;--text:#111;--muted:#333;--faint:#555;--accent:#1a4fd6;--accent-2:#8a5f0a;--accent-3:#0d6b4c;--ok:#0d6b4c;--border:#bbb;--border-strong:#999;--header-bg:#fff;--grain:0;--li:"•";--fs:12px;--font-body:"Inter",system-ui,sans-serif;--font-head:var(--font-body);--pill-r:4px;--card-r:6px}
-  body::before,body::after,.progress,.controls,.nav,.cursor,.top-btn,.foot-links a,.dots,.modal,.pager,.hero-art,.post-cover,.skel,.contact-primary{display:none!important}
+  body::before,body::after,.progress,.controls,.nav,.cursor,.top-btn,.foot-links a,.dots,.modal,.pager,.hero-art,.post-cover,.skel,.contact-primary,.tag-filter{display:none!important}
   .site-header{position:static;border:none;backdrop-filter:none;box-shadow:none}
   .brand-path,.m-cli{display:none!important}
   .brand-name,.m-at{display:inline!important}
@@ -361,6 +369,7 @@ html[data-theme="terminal"] .pill{font-family:var(--font-mono);font-size:12.5px}
   <div class="modal-box" id="modalBox">
     <div class="modal-head">
       <span class="mh-title" id="mhTitle"></span>
+      <span class="mh-pos" id="mhPos"></span>
       <button type="button" class="btn" id="modalClose" title="Close" aria-label="Close" data-i18n-title="close" data-i18n-aria="close"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     </div>
     <div class="modal-in" id="modalIn"></div>
@@ -373,7 +382,7 @@ html[data-theme="terminal"] .pill{font-family:var(--font-mono);font-size:12.5px}
 "use strict";
 /* ---------- constants ---------- */
 const CHANNEL = 'https://t.me/multiverse_pm';
-const PAGE_SIZE = 8;
+const PAGE_SIZE = 4;
 const svg = p => '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
 const I = {
   send: svg('<line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>'),
@@ -389,8 +398,8 @@ const I = {
   check: svg('<polyline points="20 6 9 17 4 12"/>'),
   target: svg('<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>'),
   user: svg('<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>'),
-  clock: svg('<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>'),
-  file: svg('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>')
+  list: svg('<line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>'),
+  filter: svg('<polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>')
 };
 /* ---------- UI strings ---------- */
 const UI = {
@@ -409,7 +418,10 @@ const UI = {
     role:"TPM / Delivery Manager",itExp:"In IT",pmExp:"Managing projects",years:"years",
     docTitle:"Multiverse PM in Fintech — delivery, engineering & business",
     tagline:"At the intersection of engineering and business. How to manage technical projects, understand developers and talk to business.",
-    footer:"© 2026 Multiverse PM · Andrew Teterin",author:"Andrew Teterin",noImg:"image not found"},
+    footer:"© 2026 Multiverse PM · Andrew Teterin",author:"Andrew Teterin",noImg:"image not found",
+    orderNote:"Display order follows",orderFile:"posts/index.json",
+    allTags:"All",filterEmpty:"No posts with this tag.",resetFilter:"Reset filter",
+    skipped:"Skipped (file missing or invalid):",position:"position"},
   ru:{nav:{posts:"Посты",about:"О канале",subscribe:"Подписка"},
     subscribe:"Подписаться",subscribeT:"Подписаться на Telegram-канал",readPosts:"Читать посты",printT:"Распечатать или сохранить в PDF",
     themeT:{terminal:"Тема Terminal",dark:"Тёмная тема",light:"Светлая тема"},
@@ -425,7 +437,10 @@ const UI = {
     role:"TPM / Delivery Manager",itExp:"В ИТ",pmExp:"Управление проектами",years:"лет",
     docTitle:"Multiverse PM in Fintech — блог о delivery в финтехе",
     tagline:"На стыке инженерии и бизнеса. Как управлять техническими проектами, понимать разработчиков и говорить с бизнесом.",
-    footer:"© 2026 Multiverse PM · Андрей Тетерин",author:"Андрей Тетерин",noImg:"изображение не найдено"}
+    footer:"© 2026 Multiverse PM · Андрей Тетерин",author:"Андрей Тетерин",noImg:"изображение не найдено",
+    orderNote:"Порядок вывода — как в",orderFile:"posts/index.json",
+    allTags:"Все",filterEmpty:"Нет постов с этим тегом.",resetFilter:"Сбросить фильтр",
+    skipped:"Пропущены (файл не найден или повреждён):",position:"позиция"}
 };
 /* ---------- state ---------- */
 const store = {
@@ -435,9 +450,9 @@ const store = {
 const state = {
   lang: store.get('cv-lang')==='ru' ? 'ru' : 'en',
   theme: ['terminal','dark','light'].includes(store.get('cv-theme')) ? store.get('cv-theme') : 'terminal',
-  page: 1, postsStatus: 'loading', modalId: null
+  page: 1, postsStatus: 'loading', modalId: null, tag: '', skipped: [], errMsg: ''
 };
-let POSTS = [];
+let POSTS = [];            /* порядок строго = порядок массива posts в index.json */
 let lastFocus = null;
 const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const THEME_COLOR = {terminal:'#0a0f0c',dark:'#0e131b',light:'#f6f5f1'};
@@ -452,6 +467,7 @@ const modal = document.getElementById('modal');
 const modalIn = document.getElementById('modalIn');
 const modalBox = document.getElementById('modalBox');
 const mhTitle = document.getElementById('mhTitle');
+const mhPos = document.getElementById('mhPos');
 const modalClose = document.getElementById('modalClose');
 const navLinks = Array.from(document.querySelectorAll('.nav a'));
 const themeBtns = Array.from(document.querySelectorAll('[data-set-theme]'));
@@ -460,16 +476,19 @@ const SEC_IDS = ['posts','about','subscribe'];
 const get = (o,p) => p.split('.').reduce((a,k)=>a[k],o);
 const ui = () => UI[state.lang];
 const loc = p => p[state.lang];
-/* ---------- article images (PNG / JPG / SVG / WEBP files from post JSON) ---------- */
+const pad2 = n => String(n).padStart(2,'0');
+function escHTML(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function escAttr(s){return escHTML(s);}
+function escXML(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+/* ---------- article images ---------- */
 const IMG_EXTS = ['.png','.jpg','.jpeg','.svg','.webp','.PNG','.JPG','.JPEG','.SVG','.WEBP'];
-function escXML(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function placeholderSVG(src){
   const line2 = src ? '<text x="200" y="186" text-anchor="middle" style="font:500 9.5px var(--font-mono)" fill="var(--faint)">'+escXML(src)+'</text>' : '';
   return '<svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
     +'<rect width="400" height="225" fill="var(--bg-inset)"/>'
     +'<circle cx="200" cy="96" r="44" stroke="var(--border-strong)" stroke-width="2.5" fill="none"/>'
     +'<text x="200" y="108" text-anchor="middle" style="font:700 26px var(--font-mono)" fill="var(--faint)">&gt;_</text>'
-    +'<text x="200" y="170" text-anchor="middle" style="font:600 10px var(--font-mono)" fill="var(--faint)">$ '+ui().noImg+'</text>'
+    +'<text x="200" y="170" text-anchor="middle" style="font:600 10px var(--font-mono)" fill="var(--faint)">$ '+escXML(ui().noImg)+'</text>'
     +line2+'</svg>';
 }
 window.__imgFail = function(img){
@@ -492,46 +511,50 @@ window.__imgFail = function(img){
 };
 function coverHTML(p, isModal){
   if(p.image){
-    return '<img src="'+p.image+'" data-base="'+p.image.replace(/\.[^./]+$/,'')+'" data-tried="'+p.image+'"'
-      +' alt="'+(isModal?loc(p).title:'')+'"'+(isModal?'':' loading="lazy"')
+    return '<img src="'+escAttr(p.image)+'" data-base="'+escAttr(p.image.replace(/\.[^./]+$/,''))+'" data-tried="'+escAttr(p.image)+'"'
+      +' alt="'+(isModal?escAttr(loc(p).title):'')+'"'+(isModal?'':' loading="lazy"')
       +' onerror="window.__imgFail(this)">';
   }
   return placeholderSVG('');
 }
 /* ---------- helpers ---------- */
 function fmtDate(d){
-  return new Intl.DateTimeFormat(state.lang==='ru'?'ru-RU':'en-US',{day:'numeric',month:'short',year:'numeric'}).format(new Date(d+'T00:00:00'));
+  const dt = new Date(d+'T00:00:00');
+  if(isNaN(dt)) return d;
+  return new Intl.DateTimeFormat(state.lang==='ru'?'ru-RU':'en-US',{day:'numeric',month:'short',year:'numeric'}).format(dt);
 }
 function readMin(p){
-  const words = loc(p).body.map(b=>Array.isArray(b.x)?b.x.join(' '):b.x).join(' ').split(/\s+/).length;
+  const words = loc(p).body.map(b=>Array.isArray(b.x)?b.x.join(' '):b.x).join(' ').split(/\s+/).filter(Boolean).length;
   return Math.max(1,Math.round(words/180));
 }
 function excerpt(p){
   const first = loc(p).body.find(b=>b.t==='p');
-  const t = first ? first.x : '';
+  const t = first ? String(first.x) : '';
   return t.length>150 ? t.slice(0,150).trimEnd()+'…' : t;
 }
 function blockHTML(b){
-  if(b.t==='ul') return '<ul class="bullets">'+b.x.map(li=>'<li>'+li+'</li>').join('')+'</ul>';
-  if(b.t==='h') return '<h3 class="post-h">'+b.x+'</h3>';
-  if(b.t==='quote') return '<p class="target">'+I.target+'<span>'+b.x+'</span></p>';
-  return '<p class="post-p">'+b.x+'</p>';
+  if(b.t==='ul') return '<ul class="bullets">'+b.x.map(li=>'<li>'+escHTML(li)+'</li>').join('')+'</ul>';
+  if(b.t==='h') return '<h3 class="post-h">'+escHTML(b.x)+'</h3>';
+  if(b.t==='quote') return '<p class="target">'+I.target+'<span>'+escHTML(b.x)+'</span></p>';
+  return '<p class="post-p">'+escHTML(b.x)+'</p>';
 }
+function tagsOf(p){return Array.isArray(p.tags)?p.tags:[];}
+function filtered(){return state.tag ? POSTS.filter(p=>tagsOf(p).indexOf(state.tag)!==-1) : POSTS.slice();}
 /* ---------- render ---------- */
 function heroHTML(){
   const u = ui();
   return '<section class="hero" id="top"><div class="hero-grid">'
     +'<div class="hero-main">'
     +'<h1 class="hero-name">Multiverse PM in Fintech<span class="cursor" aria-hidden="true"></span></h1>'
-    +'<p class="hero-roles">'+u.tagline+'</p>'
+    +'<p class="hero-roles">'+escHTML(u.tagline)+'</p>'
     +'<ul class="meta">'
     +'<li class="chip">'+I.send+'<span>t.me/multiverse_pm</span></li>'
-    +'<li class="chip">'+I.briefcase+'<span>'+u.heroChip2+'</span></li>'
-    +'<li class="chip">'+I.globe+'<span>'+u.heroChip3+'</span></li>'
+    +'<li class="chip">'+I.briefcase+'<span>'+escHTML(u.heroChip2)+'</span></li>'
+    +'<li class="chip">'+I.globe+'<span>'+escHTML(u.heroChip3)+'</span></li>'
     +'</ul>'
     +'<div class="contacts">'
-    +'<a class="contact contact-primary" href="'+CHANNEL+'" target="_blank" rel="noopener noreferrer">'+I.send+'<span>'+u.subscribe+'</span></a>'
-    +'<a class="contact" href="#posts">'+I.down+'<span>'+u.readPosts+'</span></a>'
+    +'<a class="contact contact-primary" href="'+CHANNEL+'" target="_blank" rel="noopener noreferrer">'+I.send+'<span>'+escHTML(u.subscribe)+'</span></a>'
+    +'<a class="contact" href="#posts">'+I.down+'<span>'+escHTML(u.readPosts)+'</span></a>'
     +'<a class="contact" href="https://www.linkedin.com/in/andrew-teterin-tpm" target="_blank" rel="noopener noreferrer">'+I.linkedin+'<span>in/andrew-teterin-tpm</span></a>'
     +'</div></div>'
     +'<figure class="hero-art"><div class="hero-art-bar"><i></i><i></i><i></i><span>~/multiverse_pm/hero.png</span></div>'
@@ -541,18 +564,35 @@ function heroHTML(){
 }
 window.__heroFallback = () => '<div class="hero-fallback"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="82" stroke="var(--accent)" stroke-width="4" fill="none"/><circle cx="100" cy="100" r="62" stroke="var(--accent)" stroke-width="2" fill="none" opacity=".5"/><text x="100" y="112" text-anchor="middle" style="font:700 40px var(--font-mono)" fill="var(--accent)">&gt;_</text><text x="100" y="150" text-anchor="middle" style="font:600 11px var(--font-mono)" fill="var(--muted)">MULTIVERSE PM</text></svg></div>';
 function secHTML(id,idx,title,body){
-  return '<section class="sec" id="'+id+'"><div class="sec-head"><span class="sec-idx">'+idx+'</span><h2>'+title+'</h2></div>'+body+'</section>';
+  return '<section class="sec" id="'+id+'"><div class="sec-head"><span class="sec-idx">'+idx+'</span><h2>'+escHTML(title)+'</h2></div>'+body+'</section>';
 }
-function cardHTML(p){
-  const i = POSTS.indexOf(p), L = loc(p), u = ui();
-  return '<a class="post-card reveal" href="#post-'+p.id+'" style="--d:'+Math.min((i%PAGE_SIZE)*70,280)+'ms">'
-    +'<div class="post-cover">'+coverHTML(p,false)+'</div>'
+function postsSectionBody(){
+  const u = ui();
+  return '<p class="order-note">'+I.list+'<span>'+escHTML(u.orderNote)+' <b>'+escHTML(u.orderFile)+'</b></span></p>'
+    +'<div class="tag-filter" id="tagFilter"></div><div id="postsZone"></div>';
+}
+function renderTagFilter(){
+  const box = document.getElementById('tagFilter');
+  if(!box) return;
+  const u = ui();
+  if(!POSTS.length){box.innerHTML='';return;}
+  const counts = new Map();
+  POSTS.forEach(p=>tagsOf(p).forEach(t=>counts.set(t,(counts.get(t)||0)+1)));
+  const list = Array.from(counts.entries()).sort((a,b)=> b[1]-a[1] || a[0].localeCompare(b[0]));
+  let html = '<button type="button" class="tag-chip" data-tag="" aria-pressed="'+(state.tag?'false':'true')+'">'+I.filter+'<span>'+escHTML(u.allTags)+'</span><span class="n">'+POSTS.length+'</span></button>';
+  html += list.map(([t,n])=>'<button type="button" class="tag-chip" data-tag="'+escAttr(t)+'" aria-pressed="'+(state.tag===t?'true':'false')+'"><span>#'+escHTML(t)+'</span><span class="n">'+n+'</span></button>').join('');
+  box.innerHTML = html;
+}
+function cardHTML(p,k){
+  const L = loc(p), u = ui(), pos = POSTS.indexOf(p)+1;
+  return '<a class="post-card reveal" href="#post-'+escAttr(p.id)+'" style="--d:'+Math.min(k*70,280)+'ms">'
+    +'<div class="post-cover"><span class="post-num" title="'+escAttr(u.position+' '+pos)+'">'+pad2(pos)+'</span>'+coverHTML(p,false)+'</div>'
     +'<div class="post-body">'
-    +'<div class="post-meta"><span>'+fmtDate(p.date)+'</span><span>·</span><span>'+readMin(p)+' '+u.minRead+'</span>'+(p.series?'<span class="post-series">'+p.series[state.lang]+'</span>':'')+'</div>'
-    +'<h3 class="post-title">'+L.title+'</h3>'
-    +'<p class="post-ex">'+excerpt(p)+'</p>'
-    +'<div class="post-tags">'+p.tags.slice(0,4).map(t=>'<span class="post-tag">#'+t+'</span>').join('')+'</div>'
-    +'<span class="post-more">'+u.read+' '+I.right+'</span>'
+    +'<div class="post-meta"><span>'+escHTML(fmtDate(p.date))+'</span><span>·</span><span>'+readMin(p)+' '+escHTML(u.minRead)+'</span>'+(p.series&&p.series[state.lang]?'<span class="post-series">'+escHTML(p.series[state.lang])+'</span>':'')+'</div>'
+    +'<h3 class="post-title">'+escHTML(L.title)+'</h3>'
+    +'<p class="post-ex">'+escHTML(excerpt(p))+'</p>'
+    +'<div class="post-tags">'+tagsOf(p).slice(0,4).map(t=>'<span class="post-tag">#'+escHTML(t)+'</span>').join('')+'</div>'
+    +'<span class="post-more">'+escHTML(u.read)+' '+I.right+'</span>'
     +'</div></a>';
 }
 function renderPosts(){
@@ -560,39 +600,45 @@ function renderPosts(){
   if(!zone) return;
   const u = ui();
   if(state.postsStatus==='loading'){
-    zone.innerHTML = '<div class="posts-grid">'+Array.from({length:PAGE_SIZE},()=>'<div class="skel"><div class="sh sh-cover"></div><div class="sh sh-line w60"></div><div class="sh sh-line"></div><div class="sh sh-line w60"></div></div>').join('')+'</div><p class="load-note">'+u.loading+'</p>';
+    zone.innerHTML = '<div class="posts-grid">'+Array.from({length:PAGE_SIZE},()=>'<div class="skel"><div class="sh sh-cover"></div><div class="sh sh-line w60"></div><div class="sh sh-line"></div><div class="sh sh-line w60"></div></div>').join('')+'</div><p class="load-note">'+escHTML(u.loading)+'</p>';
     return;
   }
   if(state.postsStatus==='error'){
-    zone.innerHTML = '<div class="card err-card"><h3>'+u.errT+'</h3><p>'+u.errX+'</p><button type="button" class="btn" data-retry>'+I.copy+'<span>'+u.retry+'</span></button></div>';
+    zone.innerHTML = '<div class="card err-card"><h3>'+escHTML(u.errT)+'</h3><p>'+escHTML(u.errX)+(state.errMsg?'<br><br><code>'+escHTML(state.errMsg)+'</code>':'')+'</p><button type="button" class="btn" data-retry>'+I.copy+'<span>'+escHTML(u.retry)+'</span></button></div>';
     return;
   }
-  const pages = Math.max(1,Math.ceil(POSTS.length/PAGE_SIZE));
+  const list = filtered();
+  if(!list.length){
+    zone.innerHTML = '<div class="card empty-state"><p>'+escHTML(u.filterEmpty)+'</p><button type="button" class="btn" data-tag="">'+I.filter+'<span>'+escHTML(u.resetFilter)+'</span></button></div>';
+    return;
+  }
+  const pages = Math.max(1,Math.ceil(list.length/PAGE_SIZE));
   state.page = Math.min(Math.max(1,state.page),pages);
-  const slice = POSTS.slice((state.page-1)*PAGE_SIZE, state.page*PAGE_SIZE);
+  const slice = list.slice((state.page-1)*PAGE_SIZE, state.page*PAGE_SIZE);
   let pager = '<div class="pager" id="pager">'
-    +'<button type="button" class="btn" data-page="'+(state.page-1)+'"'+(state.page===1?' disabled':'')+' aria-label="'+u.prev+'">'+I.left+'</button>';
+    +'<button type="button" class="btn" data-page="'+(state.page-1)+'"'+(state.page===1?' disabled':'')+' aria-label="'+escAttr(u.prev)+'">'+I.left+'</button>';
   for(let n=1;n<=pages;n++) pager += '<button type="button" class="btn" data-page="'+n+'"'+(n===state.page?' aria-current="true"':'')+'>'+n+'</button>';
-  pager += '<button type="button" class="btn" data-page="'+(state.page+1)+'"'+(state.page===pages?' disabled':'')+' aria-label="'+u.next+'">'+I.right+'</button>'
-    +'<span class="pager-status">'+u.page+' '+state.page+' '+u.of+' '+pages+' · '+POSTS.length+' '+u.postsWord+'</span></div>';
-  zone.innerHTML = '<div class="posts-grid">'+slice.map(cardHTML).join('')+'</div>'+pager;
+  pager += '<button type="button" class="btn" data-page="'+(state.page+1)+'"'+(state.page===pages?' disabled':'')+' aria-label="'+escAttr(u.next)+'">'+I.right+'</button>'
+    +'<span class="pager-status">'+escHTML(u.page)+' '+state.page+' '+escHTML(u.of)+' '+pages+' · '+list.length+' '+escHTML(u.postsWord)+'</span></div>';
+  const skipNote = state.skipped.length ? '<p class="load-note warn">'+escHTML(u.skipped)+' '+escHTML(state.skipped.join(', '))+'</p>' : '';
+  zone.innerHTML = '<div class="posts-grid">'+slice.map(cardHTML).join('')+'</div>'+pager+skipNote;
   initReveal();
 }
 function aboutHTML(){
   const u = ui();
-  const topics = [...new Set(POSTS.flatMap(p=>p.tags))];
+  const topics = Array.from(new Set(POSTS.flatMap(p=>tagsOf(p))));
   const metrics = '<div class="metrics reveal" style="--d:80ms">'
-    +'<div class="metric" style="--mc:var(--accent)"><div class="metric-v">'+(POSTS.length||'…')+'</div><div class="metric-l">'+u.mPosts+'</div></div>'
-    +'<div class="metric" style="--mc:var(--accent-3)"><div class="metric-v">'+(topics.length||'…')+'</div><div class="metric-l">'+u.mTopics+'</div></div>'
-    +'<div class="metric" style="--mc:var(--accent-2)"><div class="metric-v">RU·EN</div><div class="metric-l">'+u.mLangs+'</div></div></div>';
+    +'<div class="metric" style="--mc:var(--accent)"><div class="metric-v">'+(POSTS.length||'…')+'</div><div class="metric-l">'+escHTML(u.mPosts)+'</div></div>'
+    +'<div class="metric" style="--mc:var(--accent-3)"><div class="metric-v">'+(topics.length||'…')+'</div><div class="metric-l">'+escHTML(u.mTopics)+'</div></div>'
+    +'<div class="metric" style="--mc:var(--accent-2)"><div class="metric-v">RU·EN</div><div class="metric-l">'+escHTML(u.mLangs)+'</div></div></div>';
   return '<div class="duo reveal">'
-    +'<div class="info-card card"><div class="card-title">'+I.send+'<span>'+u.chanCard+'</span></div>'
-    +'<p class="summary">'+u.tagline+'</p><p class="summary" style="margin-top:10px;color:var(--muted)">'+u.archNote+'</p>'
-    +'<div class="stack"><span class="stack-l">'+u.topics+':</span>'+(topics.length?topics.map(t=>'<span class="tag">#'+t+'</span>').join(''):'<span class="tag">…</span>')+'</div></div>'
-    +'<div class="info-card card"><div class="card-title">'+I.user+'<span>'+u.authorCard+'</span></div>'
-    +'<div class="lang-row"><span class="lang-name">'+u.author+'</span><span class="lang-level">'+u.role+'</span></div>'
-    +'<div class="lang-row"><span class="lang-name">'+u.itExp+'</span><span class="lang-level">20+ '+u.years+'</span></div>'
-    +'<div class="lang-row"><span class="lang-name">'+u.pmExp+'</span><span class="lang-level">12+ '+u.years+'</span></div>'
+    +'<div class="info-card card"><div class="card-title">'+I.send+'<span>'+escHTML(u.chanCard)+'</span></div>'
+    +'<p class="summary">'+escHTML(u.tagline)+'</p><p class="summary" style="margin-top:10px;color:var(--muted)">'+escHTML(u.archNote)+'</p>'
+    +'<div class="stack"><span class="stack-l">'+escHTML(u.topics)+':</span>'+(topics.length?topics.map(t=>'<span class="tag">#'+escHTML(t)+'</span>').join(''):'<span class="tag">…</span>')+'</div></div>'
+    +'<div class="info-card card"><div class="card-title">'+I.user+'<span>'+escHTML(u.authorCard)+'</span></div>'
+    +'<div class="lang-row"><span class="lang-name">'+escHTML(u.author)+'</span><span class="lang-level">'+escHTML(u.role)+'</span></div>'
+    +'<div class="lang-row"><span class="lang-name">'+escHTML(u.itExp)+'</span><span class="lang-level">20+ '+escHTML(u.years)+'</span></div>'
+    +'<div class="lang-row"><span class="lang-name">'+escHTML(u.pmExp)+'</span><span class="lang-level">12+ '+escHTML(u.years)+'</span></div>'
     +'<div class="mini-links">'
     +'<a href="https://t.me/TeterinAndrey" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram">'+I.send+'</a>'
     +'<a href="https://www.linkedin.com/in/andrew-teterin-tpm" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">'+I.linkedin+'</a>'
@@ -601,10 +647,10 @@ function aboutHTML(){
 }
 function subscribeHTML(){
   const u = ui();
-  return '<div class="trade-card card reveal"><div class="trade-head">'+I.send+'<span>'+u.secSubscribe+'</span></div>'
-    +'<p class="summary">'+u.subText+'</p>'
+  return '<div class="trade-card card reveal"><div class="trade-head">'+I.send+'<span>'+escHTML(u.secSubscribe)+'</span></div>'
+    +'<p class="summary">'+escHTML(u.subText)+'</p>'
     +'<div class="contacts" style="margin-top:16px">'
-    +'<a class="btn btn-primary btn-big" href="'+CHANNEL+'" target="_blank" rel="noopener noreferrer">'+I.send+'<span>'+u.subscribeT+'</span></a>'
+    +'<a class="btn btn-primary btn-big" href="'+CHANNEL+'" target="_blank" rel="noopener noreferrer">'+I.send+'<span>'+escHTML(u.subscribeT)+'</span></a>'
     +'<a class="contact" href="'+CHANNEL+'" target="_blank" rel="noopener noreferrer">'+I.send+'<span>@multiverse_pm</span></a>'
     +'</div></div>';
 }
@@ -614,16 +660,17 @@ function render(){
   document.title = u.docTitle;
   metaDesc.content = u.tagline;
   app.innerHTML = heroHTML()
-    + secHTML('posts','01',u.secPosts,'<div id="postsZone"></div>')
+    + secHTML('posts','01',u.secPosts,postsSectionBody())
     + secHTML('about','02',u.secAbout,aboutHTML())
     + secHTML('subscribe','03',u.secSubscribe,subscribeHTML());
+  renderTagFilter();
   renderPosts();
-  footer.innerHTML = '<div class="wrap foot-in"><p class="foot-c">'+u.footer+'</p>'
+  footer.innerHTML = '<div class="wrap foot-in"><p class="foot-c">'+escHTML(u.footer)+'</p>'
     +'<div class="foot-links">'
     +'<a href="'+CHANNEL+'" target="_blank" rel="noopener noreferrer" aria-label="Telegram channel" title="Telegram channel">'+I.send+'</a>'
     +'<a href="https://www.linkedin.com/in/andrew-teterin-tpm" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">'+I.linkedin+'</a>'
     +'<a href="mailto:ateterin.work@gmail.com" aria-label="Email" title="Email">'+I.mail+'</a>'
-    +'<button type="button" class="btn" id="topBtn">'+I.up+'<span>'+u.top+'</span></button>'
+    +'<button type="button" class="btn" id="topBtn">'+I.up+'<span>'+escHTML(u.top)+'</span></button>'
     +'</div></div>';
   applyChrome();
   initReveal();
@@ -637,45 +684,97 @@ function applyChrome(){
   document.querySelectorAll('[data-i18n-aria]').forEach(el=>{el.setAttribute('aria-label',get(u,el.dataset.i18nAria))});
   langBtns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.setLang===state.lang)));
 }
-/* ---------- posts loading ---------- */
+/* ---------- loading: порядок берётся из index.json и НЕ меняется ---------- */
 async function fetchJSON(url){
   const r = await fetch(url,{cache:'no-cache'});
-  if(!r.ok) throw new Error(url+' → '+r.status);
+  if(!r.ok) throw new Error(url+' → HTTP '+r.status);
   return r.json();
 }
+function normalizePost(raw,file){
+  if(!raw||typeof raw!=='object') return null;
+  const id = String(raw.id||file.replace(/\.json$/,'')).trim();
+  if(!id) return null;
+  const norm = L => {
+    const src = raw[L]||{};
+    const body = (Array.isArray(src.body)?src.body:[]).map(b=>{
+      if(!b||typeof b!=='object') return null;
+      const t = ['p','ul','h','quote'].includes(b.t)?b.t:'p';
+      if(t==='ul'){
+        const items=(Array.isArray(b.x)?b.x:String(b.x||'').split(/\r?\n/)).map(s=>String(s).trim()).filter(Boolean);
+        return items.length?{t:'ul',x:items}:null;
+      }
+      const x = String(Array.isArray(b.x)?b.x.join(' '):(b.x||'')).trim();
+      return x?{t,x}:null;
+    }).filter(Boolean);
+    return {title:String(src.title||'').trim(),body};
+  };
+  const ru = norm('ru'), en = norm('en');
+  if(!ru.body.length && !en.body.length) return null;
+  const out = {
+    id, date:String(raw.date||'').trim(),
+    image: raw.image?String(raw.image).trim():'',
+    tags: Array.isArray(raw.tags)?raw.tags.map(t=>String(t).trim()).filter(Boolean):[],
+    telegram: raw.telegram?String(raw.telegram).trim():CHANNEL,
+    ru: ru.body.length?ru:en,
+    en: en.body.length?en:ru
+  };
+  if(raw.series&&(raw.series.ru||raw.series.en)){
+    out.series={ru:String(raw.series.ru||raw.series.en),en:String(raw.series.en||raw.series.ru)};
+  }
+  return out;
+}
 async function loadPosts(){
-  state.postsStatus='loading'; renderPosts();
+  state.postsStatus='loading'; state.errMsg=''; state.skipped=[];
+  renderTagFilter(); renderPosts();
   try{
     const idx = await fetchJSON('posts/index.json');
-    const arr = await Promise.all(idx.posts.map(f=>fetchJSON('posts/'+f)));
-    POSTS = arr.sort((a,b)=>b.date.localeCompare(a.date));
-    state.postsStatus='ready';
-    renderPosts();
+    const files = Array.isArray(idx && idx.posts) ? idx.posts : [];
+    const seen = new Set(), order = [];
+    files.forEach(f=>{const n=String(f).trim(); if(n && !seen.has(n)){seen.add(n);order.push(n);}});
+    if(!order.length) throw new Error('posts/index.json: массив "posts" пуст');
+    const results = await Promise.allSettled(order.map(f=>fetchJSON('posts/'+f)));
+    const ok=[], failed=[], ids=new Set();
+    results.forEach((r,i)=>{
+      if(r.status!=='fulfilled'){failed.push(order[i]);return;}
+      const p = normalizePost(r.value,order[i]);
+      if(!p||ids.has(p.id)){failed.push(order[i]);return;}
+      ids.add(p.id); ok.push(p);
+    });
+    if(!ok.length) throw new Error('ни один файл статьи не загрузился ('+order.length+' записей в index.json)');
+    POSTS = ok;                       /* ← порядок массива index.json сохранён как есть */
+    state.skipped = failed;
+    state.postsStatus = 'ready';
+    if(state.tag && !POSTS.some(p=>tagsOf(p).indexOf(state.tag)!==-1)) state.tag='';
+    renderTagFilter(); renderPosts();
     const about = document.getElementById('about');
     if(about){about.outerHTML = secHTML('about','02',ui().secAbout,aboutHTML()); initReveal();}
+    onScroll();
     syncHash();
   }catch(e){
-    state.postsStatus='error'; renderPosts();
+    state.postsStatus='error';
+    state.errMsg = e && e.message ? e.message : String(e);
+    renderPosts();
   }
 }
 /* ---------- modal ---------- */
 function renderModal(p){
   const u = ui(), L = loc(p), i = POSTS.indexOf(p);
-  mhTitle.textContent = '~/posts/'+p.id+'.md';
+  mhTitle.textContent = '~/posts/'+p.id+'.json';
+  mhPos.textContent = pad2(i+1)+' / '+pad2(POSTS.length);
   const prev = POSTS[i-1], next = POSTS[i+1];
-  modalIn.innerHTML = (p.series?'<span class="post-series">'+p.series[state.lang]+'</span>':'')
-    +'<h2 class="modal-title" id="modalTitle">'+L.title+'</h2>'
-    +'<div class="modal-meta"><span>'+fmtDate(p.date)+'</span><span>·</span><span>'+readMin(p)+' '+u.minRead+'</span>'
-    +p.tags.map(t=>'<span class="post-tag">#'+t+'</span>').join('')+'</div>'
+  modalIn.innerHTML = (p.series&&p.series[state.lang]?'<span class="post-series">'+escHTML(p.series[state.lang])+'</span>':'')
+    +'<h2 class="modal-title" id="modalTitle">'+escHTML(L.title)+'</h2>'
+    +'<div class="modal-meta"><span>'+escHTML(fmtDate(p.date))+'</span><span>·</span><span>'+readMin(p)+' '+escHTML(u.minRead)+'</span>'
+    +tagsOf(p).map(t=>'<span class="post-tag">#'+escHTML(t)+'</span>').join('')+'</div>'
     +'<div class="modal-cover">'+coverHTML(p,true)+'</div>'
     +L.body.map(blockHTML).join('')
     +'<div class="modal-actions">'
-    +'<a class="btn btn-primary" href="'+(p.telegram||CHANNEL)+'" target="_blank" rel="noopener noreferrer">'+I.send+'<span>'+u.openTg+'</span></a>'
-    +'<button type="button" class="btn copy" data-copy-link="'+p.id+'" title="'+u.copyLink+'" aria-label="'+u.copyLink+'">'+I.copy+'<span>'+u.copyLink+'</span></button>'
+    +'<a class="btn btn-primary" href="'+escAttr(p.telegram||CHANNEL)+'" target="_blank" rel="noopener noreferrer">'+I.send+'<span>'+escHTML(u.openTg)+'</span></a>'
+    +'<button type="button" class="btn copy" data-copy-link="'+escAttr(p.id)+'" title="'+escAttr(u.copyLink)+'" aria-label="'+escAttr(u.copyLink)+'">'+I.copy+'<span>'+escHTML(u.copyLink)+'</span></button>'
     +'</div>'
     +'<div class="modal-nav">'
-    +(prev?'<a class="btn" href="#post-'+prev.id+'" title="'+loc(prev).title+'">'+I.left+'<span>'+u.prev+'</span></a>':'<span></span>')
-    +(next?'<a class="btn" href="#post-'+next.id+'" title="'+loc(next).title+'"><span>'+u.next+'</span>'+I.right+'</a>':'<span></span>')
+    +(prev?'<a class="btn" href="#post-'+escAttr(prev.id)+'" title="'+escAttr(loc(prev).title)+'">'+I.left+'<span>'+escHTML(u.prev)+'</span></a>':'<span></span>')
+    +(next?'<a class="btn" href="#post-'+escAttr(next.id)+'" title="'+escAttr(loc(next).title)+'"><span>'+escHTML(u.next)+'</span>'+I.right+'</a>':'<span></span>')
     +'</div>';
   modalBox.scrollTop = 0;
 }
@@ -701,7 +800,7 @@ function closeModal(){
 }
 function syncHash(){
   const m = location.hash.match(/^#post-(.+)$/);
-  if(m && POSTS.some(p=>p.id===m[1])){openModal(m[1]);}
+  if(m && POSTS.some(p=>p.id===m[1])) openModal(m[1]);
   else closeModal();
 }
 window.addEventListener('hashchange',syncHash);
@@ -720,6 +819,15 @@ document.addEventListener('keydown',e=>{
 });
 /* ---------- delegated clicks ---------- */
 document.addEventListener('click',async e=>{
+  const tagBtn = e.target.closest('[data-tag]');
+  if(tagBtn){
+    state.tag = tagBtn.dataset.tag || '';
+    state.page = 1;
+    renderTagFilter(); renderPosts();
+    const sec = document.getElementById('posts');
+    if(sec) sec.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});
+    return;
+  }
   const pg = e.target.closest('#pager [data-page]');
   if(pg && !pg.disabled){
     state.page = parseInt(pg.dataset.page,10);
@@ -740,7 +848,7 @@ document.addEventListener('click',async e=>{
       cp.classList.add('ok'); cp.querySelector('svg').outerHTML = I.check;
       if(span) span.textContent = ui().linkCopied;
       live.textContent = ui().linkCopied;
-      setTimeout(()=>{cp.classList.remove('ok');cp.querySelector('svg').outerHTML=I.copy;if(span)span.textContent=ui().copyLink;},1600);
+      setTimeout(()=>{cp.classList.remove('ok');const s=cp.querySelector('svg');if(s)s.outerHTML=I.copy;const sp=cp.querySelector('span');if(sp)sp.textContent=ui().copyLink;},1600);
     }
     return;
   }
