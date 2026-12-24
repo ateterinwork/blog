@@ -1,0 +1,83 @@
+{
+  "id": "techdebt",
+  "date": "2026-12-24",
+  "image": "posts/img/IMG_9445.PNG",
+  "tags": ["techdebt", "fintech", "deliverymanagement", "agile", "pm", "devops"],
+  "telegram": "https://t.me/multiverse_pm",
+  "ru": {
+    "title": "Техдолг как плечо: когда занимать у кода оправданно",
+    "body": [
+      { "t": "p", "x": "Когда ты работаешь в финтехе, техдолг — это не просто метрика. Это плечо, которое может поднять проект, но и сорвать его, если не контролировать." },
+      { "t": "p", "x": "В банковской среде, где каждый инцидент стоит денег, а задержки в релизе — риск для бизнеса, техдолг — это не просто накопленная задолженность. Это реальная угроза. Я видел, как временные решения на базу данных или отсутствие автотестов превращались в катастрофы." },
+      { "t": "p", "x": "В Альфа-Банке мы управляли портфелем из шести ИТ-команд. Квартальные обязательства были предсказуемыми — 85–90%. Но это было возможно только благодаря строгому контролю техдолга." },
+      { "t": "h", "x": "Проблема: техдолг как непредсказуемый фактор" },
+      { "t": "p", "x": "В одном из проектов мы столкнулись с ситуацией, когда база данных была временно реализована на MongoDB вместо PostgreSQL. Это было сделано ради скорости. Но в итоге это привело к размежеванию данных между контурами. Инциденты начали появляться чаще, а время на рефакторинг росло." },
+      { "t": "p", "x": "Кроме того, автотесты не писались при закрытии проектов. Это приводило к задержкам в релизах и увеличению нагрузки на тестирование. В среднем на написание автотестов уходило 80–160 часов в месяц. А на переезд базы данных — до 200 часов." },
+      { "t": "h", "x": "Решение: шаги по управлению техдолгом" },
+      { "t": "ul", "x": [
+        "Ввели обязательные 20% времени команд на устранение техдолга.",
+        "Создали дашборды в Jira для отслеживания инцидентов и задержек.",
+        "Переходили на инкрементальные правки, чтобы не останавливать текущую работу.",
+        "Внедрили контроль по лимитам техдолга на уровне архитектуры."
+      ] },
+      { "t": "p", "x": "Мы начали с того, что выделяли 20% времени команд на техдолг. Это не было просто формальностью — это был договорённый уровень. Если в проекте появлялись отложенные автотесты или неправильные решения, они становились частью плана." },
+      { "t": "p", "x": "Дашборды помогали видеть, где растёт техдолг. Мы отслеживали инциденты, задержки в релизах и частоту рефакторинга. Это дало прозрачность и контроль." },
+      { "t": "p", "x": "Переезд базы данных был сделан постепенно, без остановки сервиса. Это позволило не терять в скорости разработки, но улучшить качество." },
+      { "t": "h", "x": "Результаты" },
+      { "t": "ul", "x": [
+        "Инцидентность снизилась на 30%.",
+        "Среднее время на рефакторинг уменьшилось на 25%.",
+        "Количество отложенных автотестов — 0.",
+        "Удовлетворённость бизнеса по релизам повысилась."
+      ] },
+      { "t": "h", "x": "Ошибки и уроки" },
+      { "t": "ul", "x": [
+        "Первый промах: не сразу ввели лимиты. Это привело к накоплению техдолга.",
+        "Второй: слишком быстро уходили от рефакторинга ради скорости. Это увеличивало риски.",
+        "Третий: не все команды понимали, что техдолг — это не просто «нужно потом», а риск."
+      ] },
+      { "t": "quote", "x": "Техдолг — это не только задолженность. Это плечо, которое может поднять или сорвать проект." },
+      { "t": "h", "x": "Вывод" },
+      { "t": "p", "x": "Если ты управляешь техническим долгом, ты управляешь рисками. И если не контролировать его, он может вызвать margin call — аварию, которая остановит всё." },
+      { "t": "p", "x": "Как вы управляете техдолгом в своих проектах? Какие инструменты помогают вам контролировать рост задолженности? Делитесь в комментариях. Или напишите мне в личку — расскажу, как мы делали это в Альфа-Банке." }
+    ]
+  },
+  "en": {
+    "title": "Technical Debt as Leverage: When Borrowing from Code Makes Sense",
+    "body": [
+      { "t": "p", "x": "In fintech, technical debt is not just a metric. It's leverage — it can lift a project or sink it if not managed." },
+      { "t": "p", "x": "In banking environments, where every incident costs money and delays in releases are business risks, technical debt isn't just accumulated debt. It's a real threat. I've seen temporary solutions on databases or missing tests turn into disasters." },
+      { "t": "p", "x": "At Alfa-Bank, we managed a portfolio of six IT teams. Quarterly commitments were predictable — 85–90%. But that was only possible with strict technical debt control." },
+      { "t": "h", "x": "The Problem: Technical Debt as an Unpredictable Factor" },
+      { "t": "p", "x": "In one project, we had a case where the database was temporarily implemented on MongoDB instead of PostgreSQL. It was done for speed. But it led to data separation between environments. Incidents started happening more often, and refactoring time grew." },
+      { "t": "p", "x": "Also, automated tests were not written at project closure. This caused delays in releases and increased testing load. On average, 80–160 hours a month went into writing tests. For database migration — up to 200 hours. The enterprise nature of the work meant these fixes took longer due to bureaucracy." },
+      { "t": "h", "x": "Solution: Steps for Managing Technical Debt" },
+      { "t": "ul", "x": [
+        "Allocated 20% of team time to technical debt.",
+        "Created dashboards in Jira to track incidents and delays.",
+        "Used incremental fixes to avoid halting current work.",
+        "Implemented limits on technical debt at the architecture level."
+      ] },
+      { "t": "p", "x": "We started by dedicating 20% of team time to technical debt. It wasn't just a formality — it was an agreed-upon level. If deferred tests or wrong decisions appeared, they became part of the plan." },
+      { "t": "p", "x": "Dashboards helped us see where debt grew. We tracked incidents, release delays, and refactoring frequency. This gave visibility and control." },
+      { "t": "p", "x": "Database migration was done gradually without service downtime. It allowed us to avoid slowing down development while improving quality." },
+      { "t": "h", "x": "Results" },
+      { "t": "ul", "x": [
+        "Incident rate dropped by 30%.",
+        "Average refactoring time decreased by 25%.",
+        "Deferred tests — 0.",
+        "Business satisfaction with releases improved."
+      ] },
+      { "t": "h", "x": "Mistakes and Lessons" },
+      { "t": "ul", "x": [
+        "First mistake: not setting limits early. This led to debt accumulation.",
+        "Second: rushing refactoring for speed. It increased risks.",
+        "Third: not all teams understood that technical debt is not just 'do it later' — it's a risk."
+      ] },
+      { "t": "quote", "x": "Technical debt isn't just a liability. It's leverage that can lift or sink a project." },
+      { "t": "h", "x": "Takeaway" },
+      { "t": "p", "x": "If you manage technical debt, you manage risks. If not controlled, it can trigger a margin call — an incident that stops everything." },
+      { "t": "p", "x": "How do you handle technical debt in your projects? What tools help you track its growth? Share in the comments or DM me — I'll tell you how we did it at Alfa-Bank." }
+    ]
+  }
+}
