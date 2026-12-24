@@ -8,6 +8,7 @@
     "jira-ml-5.json",
     "jira-ml-6.json",
     "survivorship.json",
-    "escalation.json"
+    "escalation.json",
+    "techdebt.json"
   ]
 }
