@@ -25,6 +25,7 @@ html[data-theme="terminal"]{
   --text:#d9e4dc; --muted:#8ba295; --faint:#5f7368;
   --accent:#41e08b; --accent-soft:rgba(65,224,139,.12);
   --accent-2:#ffb454; --accent-3:#59c2ff; --ok:#41e08b; --danger:#ff5f56;
+  --danger-soft:rgba(255,95,86,.10); --warn-soft:rgba(255,180,84,.10);
   --border:#1c2b22; --border-strong:#2c4434;
   --header-bg:rgba(10,15,12,.85); --header-shadow:0 8px 28px rgba(0,0,0,.45);
   --font-body:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
@@ -42,6 +43,7 @@ html[data-theme="dark"]{
   --text:#e7edf5; --muted:#98a6ba; --faint:#5d6b80;
   --accent:#6ba7ff; --accent-soft:rgba(107,167,255,.13);
   --accent-2:#f2b64c; --accent-3:#43d69a; --ok:#43d69a; --danger:#ff6b6b;
+  --danger-soft:rgba(255,107,107,.10); --warn-soft:rgba(242,182,76,.10);
   --border:#223042; --border-strong:#31445e;
   --header-bg:rgba(14,19,27,.85); --header-shadow:0 8px 28px rgba(0,0,0,.4);
   --font-body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -59,6 +61,7 @@ html[data-theme="light"]{
   --text:#1b2430; --muted:#5a6675; --faint:#8b95a3;
   --accent:#1a56db; --accent-soft:rgba(26,86,219,.09);
   --accent-2:#9c6d0e; --accent-3:#0d7a55; --ok:#0d7a55; --danger:#c43d3d;
+  --danger-soft:rgba(196,61,61,.08); --warn-soft:rgba(156,109,14,.09);
   --border:#e2dfd8; --border-strong:#c9c5bb;
   --header-bg:rgba(246,245,241,.88); --header-shadow:0 8px 24px rgba(27,36,48,.08);
   --font-body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -128,6 +131,7 @@ html[data-theme="terminal"] .brand-name{display:none}
 .btn-primary .ic{color:inherit}
 .btn-primary:hover{color:var(--sel-fg);border-color:var(--accent);filter:brightness(1.07);transform:translateY(-1px);box-shadow:var(--lift)}
 .btn-big{padding:12px 18px;font-size:14px}
+.btn-sm{padding:5px 9px;font-size:11.5px}
 .btn:disabled{opacity:.4;cursor:default;transform:none;box-shadow:none}
 /* ============ HERO ============ */
 .hero{padding-top:46px}
@@ -169,22 +173,17 @@ html[data-theme="terminal"] .cursor{display:inline-block}
 html[data-theme="terminal"] .sec h2{font-size:.95rem}
 html[data-theme="terminal"] .sec h2::before{content:"❯ ";color:var(--accent)}
 .summary{max-width:72ch;line-height:1.7}
-.target{display:flex;gap:10px;align-items:flex-start;margin-top:16px;padding:12px 16px;background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:var(--card-r);font-weight:600;font-size:.95rem;line-height:1.55}
-.target .ic{color:var(--accent);margin-top:3px}
 .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:10px;margin-top:20px}
 .metric{padding:14px 16px;border:1px solid var(--border);border-radius:var(--card-r);background:var(--bg-elev);transition:border-color .2s,transform .18s,background-color .3s}
 .metric:hover{border-color:var(--border-strong);transform:translateY(-2px)}
 .metric-v{font:700 1.35rem var(--font-mono);color:var(--mc,var(--accent));line-height:1.2}
 .metric-l{margin-top:5px;font-size:12px;color:var(--muted);line-height:1.4}
-.skills{display:flex;flex-wrap:wrap;gap:8px}
-.pill{padding:7px 13px;border:1px solid var(--border);border-radius:var(--pill-r);background:var(--bg-elev);font:500 13px var(--font-body);color:var(--text);transition:border-color .2s,color .2s,background-color .2s,transform .18s}
-html[data-theme="terminal"] .pill{font-family:var(--font-mono);font-size:12.5px}
-.pill:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);transform:translateY(-1px)}
-.card{border:1px solid var(--border);border-radius:var(--card-r);background:var(--bg-elev);box-shadow:none;transition:background-color .3s,border-color .3s}
+.card{border:1px solid var(--border);border-radius:var(--card-r);background:var(--bg-elev);transition:background-color .3s,border-color .3s}
 .bullets{margin-top:10px;display:grid;gap:7px}
 .bullets li{position:relative;padding-left:20px;font-size:.94rem;line-height:1.55}
 .bullets li::before{content:var(--li);position:absolute;left:2px;color:var(--accent);font-weight:700}
-.early-title{font:600 13px var(--font-mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:4px}
+.target{display:flex;gap:10px;align-items:flex-start;margin-top:16px;padding:12px 16px;background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:var(--card-r);font-weight:600;font-size:.95rem;line-height:1.55}
+.target .ic{color:var(--accent);margin-top:3px}
 .trade-card{padding:18px 20px;border-left:3px solid var(--accent-3)}
 .trade-head{display:flex;align-items:center;gap:8px;margin-bottom:4px;color:var(--accent-3);font:600 12px var(--font-mono);text-transform:uppercase;letter-spacing:.05em}
 .stack{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
@@ -219,16 +218,37 @@ html[data-theme="terminal"] .pill{font-family:var(--font-mono);font-size:12.5px}
 .pager .btn{min-width:34px;justify-content:center}
 .pager .btn[aria-current="true"]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
 .pager-status{margin-left:auto;font:500 12px var(--font-mono);color:var(--faint)}
+.pager-status b{color:var(--danger);font-weight:700}
 .skel{border:1px solid var(--border);border-radius:var(--card-r);background:var(--bg-elev);overflow:hidden}
 .skel .sh{background:linear-gradient(90deg,var(--bg-inset) 25%,var(--border) 50%,var(--bg-inset) 75%);background-size:200% 100%;animation:sh 1.4s linear infinite}
 .skel .sh-cover{aspect-ratio:16/9}
 .skel .sh-line{height:12px;border-radius:6px;margin:12px 16px}
 .skel .sh-line.w60{width:60%}
 @keyframes sh{to{background-position:-200% 0}}
-.load-note{margin-top:14px;font:500 12px var(--font-mono);color:var(--faint)}
-.err-card{padding:20px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
-.err-card h3{font:700 1rem var(--font-head);color:var(--danger)}
-.err-card p{font-size:13.5px;color:var(--muted);max-width:64ch}
+.load-note{margin-top:14px;font:500 12px var(--font-mono);color:var(--faint);display:flex;gap:8px;align-items:center}
+.err-card{padding:20px;display:flex;flex-direction:column;gap:10px;align-items:flex-start;border-color:var(--danger);background:var(--danger-soft)}
+.err-card h3{font:700 1rem var(--font-head);color:var(--danger);display:flex;align-items:center;gap:8px}
+.err-card p{font-size:13.5px;color:var(--muted);max-width:70ch}
+.err-card.warn{border-color:var(--accent-2);background:var(--warn-soft)}
+.err-card.warn h3{color:var(--accent-2)}
+/* ---- diagnostics ---- */
+.diag{border:1px solid var(--danger);border-radius:var(--card-r);background:var(--bg-elev);margin-bottom:16px;overflow:hidden}
+.diag.warnonly{border-color:var(--accent-2)}
+.diag-head{display:flex;align-items:center;gap:10px;padding:11px 14px;flex-wrap:wrap;background:var(--danger-soft)}
+.diag.warnonly .diag-head{background:var(--warn-soft)}
+.diag-title{display:flex;align-items:center;gap:8px;font:700 12.5px var(--font-head);color:var(--danger)}
+.diag.warnonly .diag-title{color:var(--accent-2)}
+.diag-counts{font:600 11.5px var(--font-mono);color:var(--muted)}
+.diag-actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.diag-list{border-top:1px solid var(--border);max-height:340px;overflow:auto}
+.diag-row{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:10px 14px;border-bottom:1px solid var(--border);font:500 12px var(--font-mono);line-height:1.5}
+.diag-row:last-child{border-bottom:0}
+.diag-row i{font-style:normal;font-weight:700;font-size:10px;text-transform:uppercase;letter-spacing:.06em;padding-top:2px}
+.diag-row.error i{color:var(--danger)}
+.diag-row.warn i{color:var(--accent-2)}
+.diag-file{color:var(--accent-3);font-weight:700;word-break:break-all}
+.diag-msg{color:var(--text)}
+.diag-detail{margin-top:6px;color:var(--faint);white-space:pre-wrap;word-break:break-word;font-size:11px;background:var(--bg-inset);border:1px solid var(--border);border-radius:6px;padding:6px 8px}
 /* ============ MODAL ============ */
 .modal{position:fixed;inset:0;z-index:100;display:none;align-items:flex-start;justify-content:center;padding:4vh 16px;background:rgba(4,8,6,.66);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .modal.open{display:flex}
@@ -260,6 +280,8 @@ html[data-theme="terminal"] .pill{font-family:var(--font-mono);font-size:12.5px}
 .reveal.in{opacity:1;transform:none}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+.spinner{display:inline-block;width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
 .nojs{margin:40px 0;padding:20px;border:1px solid var(--border);border-radius:var(--card-r);background:var(--bg-elev)}
 .nojs a{color:var(--accent);text-decoration:underline}
 /* ============ RESPONSIVE ============ */
@@ -286,17 +308,20 @@ html[data-theme="terminal"] .pill{font-family:var(--font-mono);font-size:12.5px}
   .modal{padding:2vh 8px}
   .modal-in{padding:16px}
   .pager-status{width:100%;margin-left:0}
+  .diag-row{grid-template-columns:1fr;gap:4px}
+  .diag-actions{margin-left:0;width:100%}
 }
 @media(max-width:380px){#printBtn{display:none}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}
+  .spinner{opacity:.5}
 }
 /* ============ PRINT ============ */
 @media print{
   html[data-theme]{--bg:#fff;--bg-elev:#fff;--bg-inset:#fff;--text:#111;--muted:#333;--faint:#555;--accent:#1a4fd6;--accent-2:#8a5f0a;--accent-3:#0d6b4c;--ok:#0d6b4c;--border:#bbb;--border-strong:#999;--header-bg:#fff;--grain:0;--li:"•";--fs:12px;--font-body:"Inter",system-ui,sans-serif;--font-head:var(--font-body);--pill-r:4px;--card-r:6px}
-  body::before,body::after,.progress,.controls,.nav,.cursor,.top-btn,.foot-links a,.dots,.modal,.pager,.hero-art,.post-cover,.skel,.contact-primary{display:none!important}
+  body::before,body::after,.progress,.controls,.nav,.cursor,.top-btn,.foot-links a,.dots,.modal,.pager,.hero-art,.post-cover,.skel,.contact-primary,.diag-actions{display:none!important}
   .site-header{position:static;border:none;backdrop-filter:none;box-shadow:none}
   .brand-path,.m-cli{display:none!important}
   .brand-name,.m-at{display:inline!important}
@@ -306,6 +331,7 @@ html[data-theme="terminal"] .pill{font-family:var(--font-mono);font-size:12.5px}
   .sec{margin-top:22px}
   .reveal{opacity:1!important;transform:none!important}
   .post-card,.card,.metric{break-inside:avoid}
+  .diag-list{max-height:none}
   a{color:inherit}
   .wrap{max-width:100%}
   .hero-name{font-size:20pt;color:#111!important;text-shadow:none!important}
@@ -372,37 +398,48 @@ html[data-theme="terminal"] .pill{font-family:var(--font-mono);font-size:12.5px}
 <script>
 "use strict";
 /* ---------- constants ---------- */
-const CHANNEL = 'https://t.me/multiverse_pm';
-const PAGE_SIZE = 8;
-const svg = p => '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
-const I = {
-  send: svg('<line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>'),
-  briefcase: svg('<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>'),
-  globe: svg('<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>'),
-  linkedin: svg('<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4V9h4v1.5A6 6 0 0 1 16 8z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>'),
-  mail: svg('<rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/>'),
-  down: svg('<line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/>'),
-  up: svg('<line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/>'),
-  left: svg('<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>'),
-  right: svg('<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>'),
-  copy: svg('<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>'),
-  check: svg('<polyline points="20 6 9 17 4 12"/>'),
-  target: svg('<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>'),
-  user: svg('<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>'),
-  clock: svg('<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>'),
-  file: svg('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>')
+const CHANNEL='https://t.me/multiverse_pm';
+const PAGE_SIZE=4;
+const INDEX_URL='posts/index.json';
+const BLOCK_TYPES=['p','ul','h','quote'];
+const KNOWN_KEYS=['id','date','image','tags','series','telegram','ru','en'];
+const svg=p=>'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
+const I={
+  send:svg('<line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>'),
+  briefcase:svg('<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>'),
+  globe:svg('<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>'),
+  linkedin:svg('<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4V9h4v1.5A6 6 0 0 1 16 8z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>'),
+  mail:svg('<rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/>'),
+  down:svg('<line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/>'),
+  up:svg('<line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/>'),
+  left:svg('<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>'),
+  right:svg('<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>'),
+  copy:svg('<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>'),
+  check:svg('<polyline points="20 6 9 17 4 12"/>'),
+  target:svg('<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>'),
+  user:svg('<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>'),
+  alert:svg('<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>'),
+  refresh:svg('<polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>')
 };
 /* ---------- UI strings ---------- */
-const UI = {
+const UI={
   en:{nav:{posts:"Posts",about:"About",subscribe:"Subscribe"},
     subscribe:"Subscribe",subscribeT:"Subscribe on Telegram",readPosts:"Read posts",printT:"Print or save as PDF",
     themeT:{terminal:"Terminal theme",dark:"Dark theme",light:"Light theme"},
     themeGroup:"Color theme",langGroup:"Language",sectionsNav:"Sections",top:"Back to top",
     close:"Close",prev:"Previous",next:"Next",openTg:"Open in Telegram",copyLink:"Copy article link",linkCopied:"Link copied",
     minRead:"min read",read:"Read",page:"Page",of:"of",postsWord:"posts",
-    loading:"Loading posts…",errT:"Couldn't load the posts",errX:"Articles are loaded from files via fetch — open the site through a web server (GitHub Pages or a local server), not as a local file.",retry:"Retry",
-    topics:"Topics",chanCard:"Channel",authorCard:"Author",archNote:"This page is a web archive of the channel's text posts: read without Telegram, share links to articles.",
-    mPosts:"posts in the archive",mTopics:"topics in tags",mLangs:"reading languages",
+    loading:"Loading posts…",retry:"Retry",
+    errT:"Couldn't load posts/index.json",
+    errX:"The article list is loaded via fetch. Open the site through a web server (GitHub Pages or a local server), not as a local file — and check that posts/index.json exists in the repository.",
+    emptyT:"No articles to display",
+    emptyX:"The index loaded, but none of the listed articles passed validation. See the diagnostics above.",
+    diagTitle:"Load diagnostics",diagErrors:"errors",diagWarn:"warnings",
+    showDetails:"Show details",hideDetails:"Hide details",
+    notLoaded:"failed",postUnavailable:"This article is unavailable — see load diagnostics.",
+    topics:"Topics",chanCard:"Channel",authorCard:"Author",
+    archNote:"This page is a web archive of the channel's text posts: read without Telegram, share links to articles.",
+    mPosts:"posts in the archive",mTopics:"topics in tags",mLangs:"reading languages",mErrors:"articles failed to load",
     heroChip2:"TPM · Delivery · FinTech · MLOps",heroChip3:"RU · EN",
     secPosts:"Latest Posts",secAbout:"About the Channel",secSubscribe:"Subscribe",
     subText:"New posts land in the Telegram channel. This page is the readable web archive.",
@@ -416,9 +453,17 @@ const UI = {
     themeGroup:"Цветовая тема",langGroup:"Язык",sectionsNav:"Разделы",top:"Наверх",
     close:"Закрыть",prev:"Предыдущая",next:"Следующая",openTg:"Открыть в Telegram",copyLink:"Скопировать ссылку на статью",linkCopied:"Ссылка скопирована",
     minRead:"мин чтения",read:"Читать",page:"Стр.",of:"из",postsWord:"постов",
-    loading:"Загружаю посты…",errT:"Не удалось загрузить посты",errX:"Статьи подтягиваются из файлов через fetch — откройте сайт через веб-сервер (GitHub Pages или локальный сервер), а не как локальный файл.",retry:"Повторить",
-    topics:"Темы",chanCard:"Канал",authorCard:"Автор",archNote:"Эта страница — веб-архив текстовых постов канала: читайте без Telegram, делитесь ссылками на статьи.",
-    mPosts:"постов в архиве",mTopics:"тем в тегах",mLangs:"языка чтения",
+    loading:"Загружаю посты…",retry:"Повторить",
+    errT:"Не удалось загрузить posts/index.json",
+    errX:"Список статей подтягивается через fetch. Откройте сайт через веб-сервер (GitHub Pages или локальный сервер), а не как локальный файл — и проверьте, что posts/index.json лежит в репозитории.",
+    emptyT:"Нет статей для показа",
+    emptyX:"Индекс загружен, но ни одна из перечисленных статей не прошла проверку. Смотрите диагностику выше.",
+    diagTitle:"Диагностика загрузки",diagErrors:"ошибок",diagWarn:"предупреждений",
+    showDetails:"Показать детали",hideDetails:"Скрыть детали",
+    notLoaded:"не загружены",postUnavailable:"Статья недоступна — смотрите диагностику загрузки.",
+    topics:"Темы",chanCard:"Канал",authorCard:"Автор",
+    archNote:"Эта страница — веб-архив текстовых постов канала: читайте без Telegram, делитесь ссылками на статьи.",
+    mPosts:"постов в архиве",mTopics:"тем в тегах",mLangs:"языка чтения",mErrors:"статей не загрузилось",
     heroChip2:"TPM · Delivery · FinTech · MLOps",heroChip3:"RU · EN",
     secPosts:"Свежие посты",secAbout:"О канале",secSubscribe:"Подписка",
     subText:"Новые посты выходят в Telegram-канале. Эта страница — читаемый веб-архив.",
@@ -428,262 +473,551 @@ const UI = {
     footer:"© 2026 Multiverse PM · Андрей Тетерин",author:"Андрей Тетерин",noImg:"изображение не найдено"}
 };
 /* ---------- state ---------- */
-const store = {
-  get(k){try{return localStorage.getItem(k)}catch(e){return null}},
-  set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const state={
+  lang:store.get('cv-lang')==='ru'?'ru':'en',
+  theme:['terminal','dark','light'].includes(store.get('cv-theme'))?store.get('cv-theme'):'terminal',
+  page:1,postsStatus:'loading',modalId:null,
+  diag:[],declared:0,diagOpen:true,fatal:null
 };
-const state = {
-  lang: store.get('cv-lang')==='ru' ? 'ru' : 'en',
-  theme: ['terminal','dark','light'].includes(store.get('cv-theme')) ? store.get('cv-theme') : 'terminal',
-  page: 1, postsStatus: 'loading', modalId: null
-};
-let POSTS = [];
-let lastFocus = null;
-const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-const THEME_COLOR = {terminal:'#0a0f0c',dark:'#0e131b',light:'#f6f5f1'};
-const app = document.getElementById('app');
-const footer = document.getElementById('siteFooter');
-const header = document.getElementById('siteHeader');
-const progress = document.getElementById('progress');
-const live = document.getElementById('live');
-const metaTheme = document.getElementById('metaTheme');
-const metaDesc = document.getElementById('metaDesc');
-const modal = document.getElementById('modal');
-const modalIn = document.getElementById('modalIn');
-const modalBox = document.getElementById('modalBox');
-const mhTitle = document.getElementById('mhTitle');
-const modalClose = document.getElementById('modalClose');
-const navLinks = Array.from(document.querySelectorAll('.nav a'));
-const themeBtns = Array.from(document.querySelectorAll('[data-set-theme]'));
-const langBtns = Array.from(document.querySelectorAll('[data-set-lang]'));
-const SEC_IDS = ['posts','about','subscribe'];
-const get = (o,p) => p.split('.').reduce((a,k)=>a[k],o);
-const ui = () => UI[state.lang];
-const loc = p => p[state.lang];
-/* ---------- article images (PNG / JPG / SVG / WEBP files from post JSON) ---------- */
-const IMG_EXTS = ['.png','.jpg','.jpeg','.svg','.webp','.PNG','.JPG','.JPEG','.SVG','.WEBP'];
-function escXML(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+let POSTS=[];
+let lastFocus=null;
+const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const THEME_COLOR={terminal:'#0a0f0c',dark:'#0e131b',light:'#f6f5f1'};
+const $=id=>document.getElementById(id);
+const app=$('app'),footer=$('siteFooter'),header=$('siteHeader'),progress=$('progress'),live=$('live');
+const metaTheme=$('metaTheme'),metaDesc=$('metaDesc');
+const modal=$('modal'),modalIn=$('modalIn'),modalBox=$('modalBox'),mhTitle=$('mhTitle'),modalClose=$('modalClose');
+const navLinks=Array.from(document.querySelectorAll('.nav a'));
+const themeBtns=Array.from(document.querySelectorAll('[data-set-theme]'));
+const langBtns=Array.from(document.querySelectorAll('[data-set-lang]'));
+const SEC_IDS=['posts','about','subscribe'];
+const get=(o,p)=>p.split('.').reduce((a,k)=>a[k],o);
+const ui=()=>UI[state.lang];
+const loc=p=>p[state.lang];
+const M=(ru,en)=>({ru:ru,en:en});
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+/* ---------- images ---------- */
 function placeholderSVG(src){
-  const line2 = src ? '<text x="200" y="186" text-anchor="middle" style="font:500 9.5px var(--font-mono)" fill="var(--faint)">'+escXML(src)+'</text>' : '';
+  const line2=src?'<text x="200" y="186" text-anchor="middle" style="font:500 9.5px var(--font-mono)" fill="var(--faint)">'+esc(src)+'</text>':'';
   return '<svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
     +'<rect width="400" height="225" fill="var(--bg-inset)"/>'
     +'<circle cx="200" cy="96" r="44" stroke="var(--border-strong)" stroke-width="2.5" fill="none"/>'
     +'<text x="200" y="108" text-anchor="middle" style="font:700 26px var(--font-mono)" fill="var(--faint)">&gt;_</text>'
-    +'<text x="200" y="170" text-anchor="middle" style="font:600 10px var(--font-mono)" fill="var(--faint)">$ '+ui().noImg+'</text>'
+    +'<text x="200" y="170" text-anchor="middle" style="font:600 10px var(--font-mono)" fill="var(--faint)">$ '+esc(ui().noImg)+'</text>'
     +line2+'</svg>';
 }
-window.__imgFail = function(img){
-  const tried = (img.dataset.tried||'').split('|').filter(Boolean);
-  const base = img.dataset.base || '';
-  let next = '';
-  if(base){
-    for(const ext of IMG_EXTS){
-      const cand = base+ext;
-      if(tried.indexOf(cand)===-1){ next = cand; break; }
-    }
-  }
-  if(next){
-    img.dataset.tried = tried.concat([next]).join('|');
-    img.src = next;
-    return;
-  }
-  if(window.console) console.warn('[multiverse-pm] image not found, tried:', tried.join(', '));
-  img.parentElement.innerHTML = placeholderSVG(tried[0]||'');
-};
-function coverHTML(p, isModal){
-  if(p.image){
-    return '<img src="'+p.image+'" data-base="'+p.image.replace(/\.[^./]+$/,'')+'" data-tried="'+p.image+'"'
-      +' alt="'+(isModal?loc(p).title:'')+'"'+(isModal?'':' loading="lazy"')
-      +' onerror="window.__imgFail(this)">';
-  }
+window.__imgFail=function(img){img.parentElement.innerHTML=placeholderSVG(img.getAttribute('src')||'');};
+function coverHTML(p,isModal){
+  if(p.image) return '<img src="'+esc(p.image)+'" alt="'+(isModal?esc(loc(p).title):'')+'"'+(isModal?'':' loading="lazy"')+' onerror="window.__imgFail(this)">';
   return placeholderSVG('');
 }
+window.__heroFallback=()=>'<div class="hero-fallback"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="82" stroke="var(--accent)" stroke-width="4" fill="none"/><circle cx="100" cy="100" r="62" stroke="var(--accent)" stroke-width="2" fill="none" opacity=".5"/><text x="100" y="112" text-anchor="middle" style="font:700 40px var(--font-mono)" fill="var(--accent)">&gt;_</text><text x="100" y="150" text-anchor="middle" style="font:600 11px var(--font-mono)" fill="var(--muted)">MULTIVERSE PM</text></svg></div>';
 /* ---------- helpers ---------- */
 function fmtDate(d){
-  return new Intl.DateTimeFormat(state.lang==='ru'?'ru-RU':'en-US',{day:'numeric',month:'short',year:'numeric'}).format(new Date(d+'T00:00:00'));
+  const dt=new Date(d+'T00:00:00');
+  if(isNaN(dt.getTime())) return d;
+  return new Intl.DateTimeFormat(state.lang==='ru'?'ru-RU':'en-US',{day:'numeric',month:'short',year:'numeric'}).format(dt);
 }
 function readMin(p){
-  const words = loc(p).body.map(b=>Array.isArray(b.x)?b.x.join(' '):b.x).join(' ').split(/\s+/).length;
+  const words=loc(p).body.map(b=>Array.isArray(b.x)?b.x.join(' '):b.x).join(' ').split(/\s+/).filter(Boolean).length;
   return Math.max(1,Math.round(words/180));
 }
 function excerpt(p){
-  const first = loc(p).body.find(b=>b.t==='p');
-  const t = first ? first.x : '';
-  return t.length>150 ? t.slice(0,150).trimEnd()+'…' : t;
+  const first=loc(p).body.find(b=>b.t==='p')||loc(p).body[0];
+  const t=first?(Array.isArray(first.x)?first.x.join(' '):first.x):'';
+  return t.length>150?t.slice(0,150).trimEnd()+'…':t;
 }
 function blockHTML(b){
-  if(b.t==='ul') return '<ul class="bullets">'+b.x.map(li=>'<li>'+li+'</li>').join('')+'</ul>';
-  if(b.t==='h') return '<h3 class="post-h">'+b.x+'</h3>';
-  if(b.t==='quote') return '<p class="target">'+I.target+'<span>'+b.x+'</span></p>';
-  return '<p class="post-p">'+b.x+'</p>';
+  if(b.t==='ul') return '<ul class="bullets">'+b.x.map(li=>'<li>'+esc(li)+'</li>').join('')+'</ul>';
+  if(b.t==='h') return '<h3 class="post-h">'+esc(b.x)+'</h3>';
+  if(b.t==='quote') return '<p class="target">'+I.target+'<span>'+esc(b.x)+'</span></p>';
+  return '<p class="post-p">'+esc(b.x)+'</p>';
+}
+/* ---------- fetch + parse with diagnostics ---------- */
+async function fetchText(url){
+  const r=await fetch(url,{cache:'no-cache'});
+  if(!r.ok){const e=new Error('HTTP '+r.status+' '+r.statusText);e.status=r.status;throw e;}
+  return await r.text();
+}
+function parseJSON(text){
+  try{return {ok:true,value:JSON.parse(text)};}
+  catch(err){
+    const raw=String(err&&err.message||err);
+    let detail=raw;
+    const pm=raw.match(/position\s+(\d+)/i);
+    if(pm){
+      const pos=Math.min(parseInt(pm[1],10),text.length);
+      const line=text.slice(0,pos).split('\n').length;
+      const col=pos-text.lastIndexOf('\n',pos-1);
+      const from=Math.max(0,pos-45),to=Math.min(text.length,pos+45);
+      detail=raw+'\nline '+line+', col '+col+'\n…'+text.slice(from,to).replace(/\n/g,'⏎')+'…';
+    }else{
+      const lm=raw.match(/line\s+(\d+)\s+column\s+(\d+)/i);
+      if(lm) detail=raw+'\nline '+lm[1]+', col '+lm[2];
+    }
+    return {ok:false,detail:detail};
+  }
+}
+/* ---------- article schema validation ---------- */
+function validateArticle(raw,path,fname){
+  const problems=[];
+  const E=(m,d)=>problems.push({level:'error',file:path,msg:m,detail:d||''});
+  const W=(m,d)=>problems.push({level:'warn',file:path,msg:m,detail:d||''});
+  const fail=()=>({post:null,problems:problems});
+  if(!raw||typeof raw!=='object'||Array.isArray(raw)){
+    E(M('Ожидался JSON-объект статьи, получен '+(Array.isArray(raw)?'массив':typeof raw)+'.',
+        'Expected an article JSON object, got '+(Array.isArray(raw)?'an array':typeof raw)+'.'));
+    return fail();
+  }
+  const wsKeys=Object.keys(raw).filter(k=>k!==k.trim()).map(k=>'«'+k+'»');
+  ['ru','en'].forEach(L=>{
+    if(raw[L]&&typeof raw[L]==='object'&&!Array.isArray(raw[L]))
+      Object.keys(raw[L]).forEach(k=>{if(k!==k.trim())wsKeys.push('«'+L+'.'+k+'»');});
+  });
+  if(wsKeys.length){
+    E(M('Пробелы в именах ключей: '+wsKeys.join(', ')+'. Поля не читаются — уберите пробелы в файле.',
+        'Whitespace in key names: '+wsKeys.join(', ')+'. Fields cannot be read — remove the spaces in the file.'));
+    return fail();
+  }
+  const unknown=Object.keys(raw).filter(k=>KNOWN_KEYS.indexOf(k)<0);
+  if(unknown.length) W(M('Неизвестные поля верхнего уровня: '+unknown.join(', ')+' — игнорируются.',
+                         'Unknown top-level fields: '+unknown.join(', ')+' — ignored.'));
+  if(typeof raw.id!=='string'||!raw.id.trim()){
+    E(M('Отсутствует или пустой обязательный «id» — статья не может получить ссылку #post-…',
+        'Missing or empty required "id" — the article cannot get a #post-… link.'));
+    return fail();
+  }
+  const id=raw.id.trim();
+  if(!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id))
+    W(M('«id» = «'+id+'» не похож на slug (латиница, нижний регистр, цифры, дефисы).',
+        '"id" = "'+id+'" is not a clean slug (lowercase latin, digits, hyphens).'));
+  const base=fname.replace(/\.json$/i,'');
+  if(id!==base)
+    W(M('«id» ('+id+') не совпадает с именем файла ('+base+'). Ссылка #post-'+id+' работает, но лучше привести к одному виду.',
+        '"id" ('+id+') does not match the file name ('+base+'). The #post-'+id+' link works, but aligning them is recommended.'));
+  const dRaw=typeof raw.date==='string'?raw.date.trim():'';
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(dRaw)||isNaN(new Date(dRaw+'T00:00:00').getTime())){
+    E(M('Поле «date» отсутствует или не в формате ГГГГ-ММ-ДД: '+JSON.stringify(raw.date)+'. Лента сортируется по дате.',
+        'The "date" field is missing or not YYYY-MM-DD: '+JSON.stringify(raw.date)+'. The feed is sorted by date.'));
+    return fail();
+  }
+  const out={id:id,date:dRaw};
+  let trimmed=0;
+  const langs={};
+  for(const L of ['ru','en']){
+    const s=raw[L];
+    if(!s||typeof s!=='object'||Array.isArray(s)){
+      E(M('Отсутствует обязательный раздел «'+L+'» (объект с title и body).','Missing required "'+L+'" section (object with title and body).'));
+      return fail();
+    }
+    if(typeof s.title!=='string'||!s.title.trim()){
+      E(M('«'+L+'.title» отсутствует или пустой.','"'+L+'.title" is missing or empty.'));
+      return fail();
+    }
+    if(!Array.isArray(s.body)||!s.body.length){
+      E(M('«'+L+'.body» отсутствует или пустой массив блоков.','"'+L+'.body" is missing or an empty block array.'));
+      return fail();
+    }
+    const body=[];
+    for(let i=0;i<s.body.length;i++){
+      const b=s.body[i],at=L+'.body['+i+']';
+      if(!b||typeof b!=='object'||Array.isArray(b)){
+        E(M(at+': блок должен быть объектом {t,x}.',at+': a block must be an {t,x} object.'));
+        return fail();
+      }
+      const bk=Object.keys(b).filter(k=>k!==k.trim());
+      if(bk.length){
+        E(M(at+': пробелы в ключах '+bk.map(k=>'«'+k+'»').join(', ')+'.',at+': whitespace in keys '+bk.map(k=>'"'+k+'"').join(', ')+'.'));
+        return fail();
+      }
+      if(BLOCK_TYPES.indexOf(b.t)<0){
+        E(M(at+': неизвестный тип блока «'+b.t+'». Допустимы: p, ul, h, quote.',
+            at+': unknown block type "'+b.t+'". Allowed: p, ul, h, quote.'));
+        return fail();
+      }
+      if(b.t==='ul'){
+        if(!Array.isArray(b.x)||!b.x.length){
+          E(M(at+': для «ul» нужен непустой массив строк в «x».',at+': "ul" requires a non-empty array of strings in "x".'));
+          return fail();
+        }
+        const items=[];
+        for(let j=0;j<b.x.length;j++){
+          if(typeof b.x[j]!=='string'){
+            E(M(at+'.x['+j+']: ожидалась строка, получен '+typeof b.x[j]+'.',at+'.x['+j+']: expected a string, got '+typeof b.x[j]+'.'));
+            return fail();
+          }
+          const v=b.x[j].trim(); if(v!==b.x[j]) trimmed++;
+          if(v) items.push(v);
+        }
+        if(!items.length){W(M(at+': пустой список пропущен.',at+': empty list skipped.'));continue;}
+        body.push({t:'ul',x:items});
+      }else{
+        if(typeof b.x!=='string'){
+          E(M(at+': для типа «'+b.t+'» поле «x» должно быть строкой.',at+': for type "'+b.t+'" the "x" field must be a string.'));
+          return fail();
+        }
+        const v=b.x.trim(); if(v!==b.x) trimmed++;
+        if(!v){W(M(at+': пустой блок пропущен.',at+': empty block skipped.'));continue;}
+        body.push({t:b.t,x:v});
+      }
+    }
+    if(!body.length){
+      E(M('В «'+L+'» не осталось ни одного непустого блока.','No non-empty blocks left in "'+L+'".'));
+      return fail();
+    }
+    const title=s.title.trim(); if(title!==s.title) trimmed++;
+    langs[L]={title:title,body:body};
+  }
+  out.ru=langs.ru; out.en=langs.en;
+  if('image' in raw){
+    if(typeof raw.image!=='string'||!raw.image.trim()){
+      W(M('Поле «image» пустое или не строка — будет показана заглушка.','The "image" field is empty or not a string — a placeholder will be shown.'));
+    }else{
+      const im=raw.image.trim(); if(im!==raw.image) trimmed++;
+      out.image=im;
+      if(/[A-Z]/.test(im)) W(M('В пути картинки есть заглавные буквы («'+im+'») — GitHub Pages чувствителен к регистру.',
+                               'The image path has uppercase letters ("'+im+'") — GitHub Pages is case-sensitive.'));
+    }
+  }else{
+    W(M('Поле «image» отсутствует — на карточке будет заглушка.','The "image" field is missing — a placeholder will be shown on the card.'));
+  }
+  if('tags' in raw){
+    if(!Array.isArray(raw.tags)){
+      W(M('«tags» должен быть массивом строк — поле проигнорировано.','"tags" must be an array of strings — the field was ignored.'));
+    }else{
+      const tags=[];
+      raw.tags.forEach(t=>{if(typeof t==='string'&&t.trim())tags.push(t.trim());});
+      if(tags.length!==raw.tags.length) W(M('В «tags» есть пустые или нестроковые значения — они отброшены.','"tags" contains empty or non-string values — they were dropped.'));
+      if(tags.length) out.tags=tags;
+      else W(M('«tags» пуст — карточка будет без тегов.','"tags" is empty — the card will have no tags.'));
+    }
+  }else{
+    W(M('Поле «tags» отсутствует — карточка будет без тегов.','The "tags" field is missing — the card will have no tags.'));
+  }
+  if('series' in raw){
+    const s=raw.series;
+    if(!s||typeof s!=='object'||Array.isArray(s)){
+      W(M('«series» должен быть объектом {ru,en} — поле проигнорировано.','"series" must be an {ru,en} object — the field was ignored.'));
+    }else{
+      const ru=typeof s.ru==='string'?s.ru.trim():'',en=typeof s.en==='string'?s.en.trim():'';
+      if(ru||en){
+        out.series={ru:ru||en,en:en||ru};
+        if(!ru||!en) W(M('«series» заполнен только на одном языке — второй продублирован.','"series" is filled for one language only — the other was duplicated.'));
+      }else W(M('«series» пуст — поле проигнорировано.','"series" is empty — the field was ignored.'));
+    }
+  }
+  if('telegram' in raw){
+    if(typeof raw.telegram!=='string'||!/^https?:\/\//i.test(raw.telegram.trim()))
+      W(M('«telegram» не похож на ссылку — будет использована ссылка на канал.','"telegram" does not look like a URL — the channel link will be used.'));
+    else out.telegram=raw.telegram.trim();
+  }
+  if(out.ru.title===out.en.title&&JSON.stringify(out.ru.body)===JSON.stringify(out.en.body))
+    W(M('EN полностью совпадает с RU — перевод не выполнен.','EN is identical to RU — the translation is missing.'));
+  else if(out.ru.body.length!==out.en.body.length)
+    W(M('Число блоков RU ('+out.ru.body.length+') и EN ('+out.en.body.length+') различается.',
+        'Block counts differ: RU ('+out.ru.body.length+') vs EN ('+out.en.body.length+').'));
+  if(trimmed) W(M(trimmed+' строк с пробелами по краям — обрезаны автоматически. Поправьте файл.',
+                  trimmed+' strings had leading/trailing whitespace — trimmed automatically. Fix the file.'));
+  return {post:out,problems:problems};
+}
+async function loadArticle(fname){
+  const path='posts/'+fname,problems=[];
+  let text;
+  try{text=await fetchText(path);}
+  catch(e){
+    problems.push({level:'error',file:path,
+      msg:e.status===404
+        ? M('Файл статьи не найден (HTTP 404). Проверьте имя в index.json и наличие файла в папке posts/.',
+            'Article file not found (HTTP 404). Check the name in index.json and that the file exists in the posts/ folder.')
+        : M('Не удалось загрузить файл ('+(e.status?'HTTP '+e.status:'сетевая ошибка')+').',
+            'Failed to load the file ('+(e.status?'HTTP '+e.status:'network error')+').'),
+      detail:String(e.message||e)});
+    return {post:null,problems:problems};
+  }
+  const parsed=parseJSON(text);
+  if(!parsed.ok){
+    problems.push({level:'error',file:path,
+      msg:M('Невалидный JSON — статья пропущена. Чаще всего причина: незакрытая кавычка, лишняя запятая или прямые кавычки " внутри текста.',
+            'Invalid JSON — article skipped. Usual causes: an unclosed quote, a trailing comma, or raw " quotes inside the text.'),
+      detail:parsed.detail});
+    return {post:null,problems:problems};
+  }
+  return validateArticle(parsed.value,path,fname);
+}
+/* ---------- loading pipeline ---------- */
+async function loadPosts(){
+  state.postsStatus='loading';state.diag=[];state.declared=0;state.fatal=null;
+  renderPosts();
+  let text;
+  try{text=await fetchText(INDEX_URL);}
+  catch(e){
+    state.fatal='index';
+    state.diag.push({level:'error',file:INDEX_URL,
+      msg:e.status===404
+        ? M('Файл списка статей не найден (HTTP 404). Создайте posts/index.json.',
+            'The article list file was not found (HTTP 404). Create posts/index.json.')
+        : M('Не удалось прочитать список статей ('+(e.status?'HTTP '+e.status:'сетевая ошибка / CORS / file://')+').',
+            'Could not read the article list ('+(e.status?'HTTP '+e.status:'network error / CORS / file://')+').'),
+      detail:String(e.message||e)});
+    state.postsStatus='error';renderPosts();updateAbout();return;
+  }
+  const parsed=parseJSON(text);
+  if(!parsed.ok){
+    state.fatal='index';
+    state.diag.push({level:'error',file:INDEX_URL,msg:M('Невалидный JSON в index.json.','Invalid JSON in index.json.'),detail:parsed.detail});
+    state.postsStatus='error';renderPosts();updateAbout();return;
+  }
+  const idx=parsed.value;
+  let list=null;
+  if(Array.isArray(idx)){
+    list=idx;
+    state.diag.push({level:'warn',file:INDEX_URL,msg:M('index.json — голый массив. Ожидаемый формат: {"posts":["file.json", …]}.',
+                                                       'index.json is a bare array. Expected format: {"posts":["file.json", …]}.')});
+  }else if(idx&&typeof idx==='object'&&Array.isArray(idx.posts)){
+    list=idx.posts;
+  }else{
+    state.fatal='index';
+    state.diag.push({level:'error',file:INDEX_URL,
+      msg:M('Неверная структура: ожидался объект с массивом «posts».',
+            'Wrong structure: expected an object with a "posts" array.'),
+      detail:'received: '+JSON.stringify(idx).slice(0,160)});
+    state.postsStatus='error';renderPosts();updateAbout();return;
+  }
+  const files=[];
+  list.forEach((entry,i)=>{
+    if(typeof entry!=='string'||!entry.trim()){
+      state.diag.push({level:'error',file:INDEX_URL,
+        msg:M('posts['+i+']: ожидалось имя файла-строки, получен '+typeof entry+'. Запись пропущена.',
+              'posts['+i+']: expected a file name string, got '+typeof entry+'. Entry skipped.'),
+        detail:JSON.stringify(entry)});
+      return;
+    }
+    const name=entry.trim();
+    if(!/\.json$/i.test(name)){
+      state.diag.push({level:'error',file:INDEX_URL,
+        msg:M('posts['+i+']: «'+name+'» не заканчивается на .json. Запись пропущена.',
+              'posts['+i+']: "'+name+'" does not end with .json. Entry skipped.')});
+      return;
+    }
+    if(/[\/\\]/.test(name)){
+      state.diag.push({level:'warn',file:INDEX_URL,
+        msg:M('posts['+i+']: «'+name+'» содержит путь. Ожидаются только имена файлов внутри posts/.',
+              'posts['+i+']: "'+name+'" contains a path. Only file names inside posts/ are expected.')});
+    }
+    if(files.indexOf(name)>=0){
+      state.diag.push({level:'warn',file:INDEX_URL,
+        msg:M('Дубликат записи «'+name+'» — оставлен один экземпляр.','Duplicate entry "'+name+'" — only one copy kept.')});
+      return;
+    }
+    files.push(name);
+  });
+  state.declared=files.length;
+  if(!files.length){
+    state.diag.push({level:'warn',file:INDEX_URL,msg:M('Список «posts» пуст — показывать нечего.','The "posts" list is empty — nothing to show.')});
+    POSTS=[];state.postsStatus='ready';renderPosts();updateAbout();return;
+  }
+  const results=await Promise.all(files.map(loadArticle));
+  const ok=[],seen=new Set();
+  results.forEach(r=>{
+    r.problems.forEach(p=>state.diag.push(p));
+    if(!r.post) return;
+    if(seen.has(r.post.id)){
+      state.diag.push({level:'error',file:'posts/'+r.post.id+'.json',
+        msg:M('Дубликат «id» = '+r.post.id+' — статья пропущена (ссылки #post-… должны быть уникальными).',
+              'Duplicate "id" = '+r.post.id+' — article skipped (#post-… links must be unique).')});
+      return;
+    }
+    seen.add(r.post.id);ok.push(r.post);
+  });
+  POSTS=ok.sort((a,b)=>b.date.localeCompare(a.date));
+  state.postsStatus='ready';
+  state.diagOpen=state.diag.some(d=>d.level==='error');
+  state.page=Math.min(state.page,Math.max(1,Math.ceil(POSTS.length/PAGE_SIZE)));
+  renderPosts();updateAbout();syncHash();
+  const errs=state.diag.filter(d=>d.level==='error').length;
+  if(errs) console.warn('[multiverse-pm] load diagnostics:',state.diag.map(d=>d.level+' · '+d.file+' · '+d.msg.en+(d.detail?' · '+d.detail:'')).join('\n'));
 }
 /* ---------- render ---------- */
 function heroHTML(){
-  const u = ui();
+  const u=ui();
   return '<section class="hero" id="top"><div class="hero-grid">'
     +'<div class="hero-main">'
     +'<h1 class="hero-name">Multiverse PM in Fintech<span class="cursor" aria-hidden="true"></span></h1>'
-    +'<p class="hero-roles">'+u.tagline+'</p>'
+    +'<p class="hero-roles">'+esc(u.tagline)+'</p>'
     +'<ul class="meta">'
     +'<li class="chip">'+I.send+'<span>t.me/multiverse_pm</span></li>'
-    +'<li class="chip">'+I.briefcase+'<span>'+u.heroChip2+'</span></li>'
-    +'<li class="chip">'+I.globe+'<span>'+u.heroChip3+'</span></li>'
+    +'<li class="chip">'+I.briefcase+'<span>'+esc(u.heroChip2)+'</span></li>'
+    +'<li class="chip">'+I.globe+'<span>'+esc(u.heroChip3)+'</span></li>'
     +'</ul>'
     +'<div class="contacts">'
-    +'<a class="contact contact-primary" href="'+CHANNEL+'" target="_blank" rel="noopener noreferrer">'+I.send+'<span>'+u.subscribe+'</span></a>'
-    +'<a class="contact" href="#posts">'+I.down+'<span>'+u.readPosts+'</span></a>'
+    +'<a class="contact contact-primary" href="'+CHANNEL+'" target="_blank" rel="noopener noreferrer">'+I.send+'<span>'+esc(u.subscribe)+'</span></a>'
+    +'<a class="contact" href="#posts">'+I.down+'<span>'+esc(u.readPosts)+'</span></a>'
     +'<a class="contact" href="https://www.linkedin.com/in/andrew-teterin-tpm" target="_blank" rel="noopener noreferrer">'+I.linkedin+'<span>in/andrew-teterin-tpm</span></a>'
     +'</div></div>'
     +'<figure class="hero-art"><div class="hero-art-bar"><i></i><i></i><i></i><span>~/multiverse_pm/hero.png</span></div>'
     +'<img src="hero.png" alt="Multiverse PM — cartoon character with a portal gun, coffee and a PROD robot" onerror="this.outerHTML=window.__heroFallback()">'
-    +'</figure>'
-    +'</div></section>';
+    +'</figure></div></section>';
 }
-window.__heroFallback = () => '<div class="hero-fallback"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="82" stroke="var(--accent)" stroke-width="4" fill="none"/><circle cx="100" cy="100" r="62" stroke="var(--accent)" stroke-width="2" fill="none" opacity=".5"/><text x="100" y="112" text-anchor="middle" style="font:700 40px var(--font-mono)" fill="var(--accent)">&gt;_</text><text x="100" y="150" text-anchor="middle" style="font:600 11px var(--font-mono)" fill="var(--muted)">MULTIVERSE PM</text></svg></div>';
 function secHTML(id,idx,title,body){
-  return '<section class="sec" id="'+id+'"><div class="sec-head"><span class="sec-idx">'+idx+'</span><h2>'+title+'</h2></div>'+body+'</section>';
+  return '<section class="sec" id="'+id+'"><div class="sec-head"><span class="sec-idx">'+idx+'</span><h2>'+esc(title)+'</h2></div>'+body+'</section>';
+}
+function diagHTML(){
+  if(!state.diag.length) return '';
+  const u=ui();
+  const errs=state.diag.filter(d=>d.level==='error').length,warns=state.diag.length-errs;
+  return '<div class="diag'+(errs?'':' warnonly')+'">'
+    +'<div class="diag-head">'
+    +'<span class="diag-title">'+I.alert+esc(u.diagTitle)+'</span>'
+    +'<span class="diag-counts">'+esc(u.diagErrors)+': '+errs+' · '+esc(u.diagWarn)+': '+warns+'</span>'
+    +'<span class="diag-actions">'
+    +'<button type="button" class="btn btn-sm" data-diag-toggle>'+esc(state.diagOpen?u.hideDetails:u.showDetails)+'</button>'
+    +'<button type="button" class="btn btn-sm" data-retry>'+I.refresh+'<span>'+esc(u.retry)+'</span></button>'
+    +'</span></div>'
+    +(state.diagOpen?'<div class="diag-list">'+state.diag.map(d=>
+      '<div class="diag-row '+d.level+'"><i>'+(d.level==='error'?'err':'warn')+'</i><div>'
+      +'<span class="diag-file">'+esc(d.file)+'</span> — <span class="diag-msg">'+esc(d.msg[state.lang])+'</span>'
+      +(d.detail?'<div class="diag-detail">'+esc(d.detail)+'</div>':'')
+      +'</div></div>').join('')+'</div>':'')
+    +'</div>';
 }
 function cardHTML(p){
-  const i = POSTS.indexOf(p), L = loc(p), u = ui();
-  return '<a class="post-card reveal" href="#post-'+p.id+'" style="--d:'+Math.min((i%PAGE_SIZE)*70,280)+'ms">'
+  const i=POSTS.indexOf(p),L=loc(p),u=ui();
+  return '<a class="post-card reveal" href="#post-'+esc(p.id)+'" style="--d:'+Math.min((i%PAGE_SIZE)*70,280)+'ms">'
     +'<div class="post-cover">'+coverHTML(p,false)+'</div>'
     +'<div class="post-body">'
-    +'<div class="post-meta"><span>'+fmtDate(p.date)+'</span><span>·</span><span>'+readMin(p)+' '+u.minRead+'</span>'+(p.series?'<span class="post-series">'+p.series[state.lang]+'</span>':'')+'</div>'
-    +'<h3 class="post-title">'+L.title+'</h3>'
-    +'<p class="post-ex">'+excerpt(p)+'</p>'
-    +'<div class="post-tags">'+p.tags.slice(0,4).map(t=>'<span class="post-tag">#'+t+'</span>').join('')+'</div>'
-    +'<span class="post-more">'+u.read+' '+I.right+'</span>'
+    +'<div class="post-meta"><span>'+esc(fmtDate(p.date))+'</span><span>·</span><span>'+readMin(p)+' '+esc(u.minRead)+'</span>'
+    +(p.series?'<span class="post-series">'+esc(p.series[state.lang])+'</span>':'')+'</div>'
+    +'<h3 class="post-title">'+esc(L.title)+'</h3>'
+    +'<p class="post-ex">'+esc(excerpt(p))+'</p>'
+    +'<div class="post-tags">'+(p.tags||[]).slice(0,4).map(t=>'<span class="post-tag">#'+esc(t)+'</span>').join('')+'</div>'
+    +'<span class="post-more">'+esc(u.read)+' '+I.right+'</span>'
     +'</div></a>';
 }
 function renderPosts(){
-  const zone = document.getElementById('postsZone');
+  const zone=$('postsZone');
   if(!zone) return;
-  const u = ui();
+  const u=ui();
   if(state.postsStatus==='loading'){
-    zone.innerHTML = '<div class="posts-grid">'+Array.from({length:PAGE_SIZE},()=>'<div class="skel"><div class="sh sh-cover"></div><div class="sh sh-line w60"></div><div class="sh sh-line"></div><div class="sh sh-line w60"></div></div>').join('')+'</div><p class="load-note">'+u.loading+'</p>';
+    zone.innerHTML='<div class="posts-grid">'+Array.from({length:PAGE_SIZE},()=>'<div class="skel"><div class="sh sh-cover"></div><div class="sh sh-line w60"></div><div class="sh sh-line"></div><div class="sh sh-line w60"></div></div>').join('')+'</div>'
+      +'<p class="load-note"><span class="spinner"></span>'+esc(u.loading)+'</p>';
     return;
   }
   if(state.postsStatus==='error'){
-    zone.innerHTML = '<div class="card err-card"><h3>'+u.errT+'</h3><p>'+u.errX+'</p><button type="button" class="btn" data-retry>'+I.copy+'<span>'+u.retry+'</span></button></div>';
+    zone.innerHTML=diagHTML()
+      +'<div class="card err-card"><h3>'+I.alert+esc(u.errT)+'</h3><p>'+esc(u.errX)+'</p>'
+      +'<button type="button" class="btn" data-retry>'+I.refresh+'<span>'+esc(u.retry)+'</span></button></div>';
     return;
   }
-  const pages = Math.max(1,Math.ceil(POSTS.length/PAGE_SIZE));
-  state.page = Math.min(Math.max(1,state.page),pages);
-  const slice = POSTS.slice((state.page-1)*PAGE_SIZE, state.page*PAGE_SIZE);
-  let pager = '<div class="pager" id="pager">'
-    +'<button type="button" class="btn" data-page="'+(state.page-1)+'"'+(state.page===1?' disabled':'')+' aria-label="'+u.prev+'">'+I.left+'</button>';
-  for(let n=1;n<=pages;n++) pager += '<button type="button" class="btn" data-page="'+n+'"'+(n===state.page?' aria-current="true"':'')+'>'+n+'</button>';
-  pager += '<button type="button" class="btn" data-page="'+(state.page+1)+'"'+(state.page===pages?' disabled':'')+' aria-label="'+u.next+'">'+I.right+'</button>'
-    +'<span class="pager-status">'+u.page+' '+state.page+' '+u.of+' '+pages+' · '+POSTS.length+' '+u.postsWord+'</span></div>';
-  zone.innerHTML = '<div class="posts-grid">'+slice.map(cardHTML).join('')+'</div>'+pager;
+  if(!POSTS.length){
+    zone.innerHTML=diagHTML()
+      +'<div class="card err-card warn"><h3>'+I.alert+esc(u.emptyT)+'</h3><p>'+esc(u.emptyX)+'</p>'
+      +'<button type="button" class="btn" data-retry>'+I.refresh+'<span>'+esc(u.retry)+'</span></button></div>';
+    return;
+  }
+  const pages=Math.max(1,Math.ceil(POSTS.length/PAGE_SIZE));
+  state.page=Math.min(Math.max(1,state.page),pages);
+  const slice=POSTS.slice((state.page-1)*PAGE_SIZE,state.page*PAGE_SIZE);
+  let pager='<div class="pager" id="pager">'
+    +'<button type="button" class="btn" data-page="'+(state.page-1)+'"'+(state.page===1?' disabled':'')+' aria-label="'+esc(u.prev)+'">'+I.left+'</button>';
+  for(let n=1;n<=pages;n++) pager+='<button type="button" class="btn" data-page="'+n+'"'+(n===state.page?' aria-current="true"':'')+'>'+n+'</button>';
+  pager+='<button type="button" class="btn" data-page="'+(state.page+1)+'"'+(state.page===pages?' disabled':'')+' aria-label="'+esc(u.next)+'">'+I.right+'</button>';
+  const failed=state.declared-POSTS.length;
+  pager+='<span class="pager-status">'+esc(u.page)+' '+state.page+' '+esc(u.of)+' '+pages+' · '+POSTS.length+' '+esc(u.postsWord)
+    +(failed>0?' · <b>'+failed+' '+esc(u.notLoaded)+'</b>':'')+'</span></div>';
+  zone.innerHTML=diagHTML()+'<div class="posts-grid">'+slice.map(cardHTML).join('')+'</div>'+pager;
   initReveal();
 }
 function aboutHTML(){
-  const u = ui();
-  const topics = [...new Set(POSTS.flatMap(p=>p.tags))];
-  const metrics = '<div class="metrics reveal" style="--d:80ms">'
-    +'<div class="metric" style="--mc:var(--accent)"><div class="metric-v">'+(POSTS.length||'…')+'</div><div class="metric-l">'+u.mPosts+'</div></div>'
-    +'<div class="metric" style="--mc:var(--accent-3)"><div class="metric-v">'+(topics.length||'…')+'</div><div class="metric-l">'+u.mTopics+'</div></div>'
-    +'<div class="metric" style="--mc:var(--accent-2)"><div class="metric-v">RU·EN</div><div class="metric-l">'+u.mLangs+'</div></div></div>';
+  const u=ui();
+  const topics=[...new Set(POSTS.flatMap(p=>p.tags||[]))];
+  const errs=state.diag.filter(d=>d.level==='error').length;
+  let metrics='<div class="metrics reveal" style="--d:80ms">'
+    +'<div class="metric" style="--mc:var(--accent)"><div class="metric-v">'+(state.postsStatus==='loading'?'…':POSTS.length)+'</div><div class="metric-l">'+esc(u.mPosts)+'</div></div>'
+    +'<div class="metric" style="--mc:var(--accent-3)"><div class="metric-v">'+(topics.length||'…')+'</div><div class="metric-l">'+esc(u.mTopics)+'</div></div>'
+    +'<div class="metric" style="--mc:var(--accent-2)"><div class="metric-v">RU·EN</div><div class="metric-l">'+esc(u.mLangs)+'</div></div>';
+  if(errs) metrics+='<div class="metric" style="--mc:var(--danger)"><div class="metric-v">'+errs+'</div><div class="metric-l">'+esc(u.mErrors)+'</div></div>';
+  metrics+='</div>';
   return '<div class="duo reveal">'
-    +'<div class="info-card card"><div class="card-title">'+I.send+'<span>'+u.chanCard+'</span></div>'
-    +'<p class="summary">'+u.tagline+'</p><p class="summary" style="margin-top:10px;color:var(--muted)">'+u.archNote+'</p>'
-    +'<div class="stack"><span class="stack-l">'+u.topics+':</span>'+(topics.length?topics.map(t=>'<span class="tag">#'+t+'</span>').join(''):'<span class="tag">…</span>')+'</div></div>'
-    +'<div class="info-card card"><div class="card-title">'+I.user+'<span>'+u.authorCard+'</span></div>'
-    +'<div class="lang-row"><span class="lang-name">'+u.author+'</span><span class="lang-level">'+u.role+'</span></div>'
-    +'<div class="lang-row"><span class="lang-name">'+u.itExp+'</span><span class="lang-level">20+ '+u.years+'</span></div>'
-    +'<div class="lang-row"><span class="lang-name">'+u.pmExp+'</span><span class="lang-level">12+ '+u.years+'</span></div>'
+    +'<div class="info-card card"><div class="card-title">'+I.send+'<span>'+esc(u.chanCard)+'</span></div>'
+    +'<p class="summary">'+esc(u.tagline)+'</p><p class="summary" style="margin-top:10px;color:var(--muted)">'+esc(u.archNote)+'</p>'
+    +'<div class="stack"><span class="stack-l">'+esc(u.topics)+':</span>'+(topics.length?topics.map(t=>'<span class="tag">#'+esc(t)+'</span>').join(''):'<span class="tag">…</span>')+'</div></div>'
+    +'<div class="info-card card"><div class="card-title">'+I.user+'<span>'+esc(u.authorCard)+'</span></div>'
+    +'<div class="lang-row"><span class="lang-name">'+esc(u.author)+'</span><span class="lang-level">'+esc(u.role)+'</span></div>'
+    +'<div class="lang-row"><span class="lang-name">'+esc(u.itExp)+'</span><span class="lang-level">20+ '+esc(u.years)+'</span></div>'
+    +'<div class="lang-row"><span class="lang-name">'+esc(u.pmExp)+'</span><span class="lang-level">12+ '+esc(u.years)+'</span></div>'
     +'<div class="mini-links">'
     +'<a href="https://t.me/TeterinAndrey" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram">'+I.send+'</a>'
     +'<a href="https://www.linkedin.com/in/andrew-teterin-tpm" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">'+I.linkedin+'</a>'
     +'<a href="mailto:ateterin.work@gmail.com" aria-label="Email" title="Email">'+I.mail+'</a>'
     +'</div></div></div>'+metrics;
 }
+function updateAbout(){
+  const about=$('about');
+  if(about){about.outerHTML=secHTML('about','02',ui().secAbout,aboutHTML());initReveal();onScroll();}
+}
 function subscribeHTML(){
-  const u = ui();
-  return '<div class="trade-card card reveal"><div class="trade-head">'+I.send+'<span>'+u.secSubscribe+'</span></div>'
-    +'<p class="summary">'+u.subText+'</p>'
+  const u=ui();
+  return '<div class="trade-card card reveal"><div class="trade-head">'+I.send+'<span>'+esc(u.secSubscribe)+'</span></div>'
+    +'<p class="summary">'+esc(u.subText)+'</p>'
     +'<div class="contacts" style="margin-top:16px">'
-    +'<a class="btn btn-primary btn-big" href="'+CHANNEL+'" target="_blank" rel="noopener noreferrer">'+I.send+'<span>'+u.subscribeT+'</span></a>'
+    +'<a class="btn btn-primary btn-big" href="'+CHANNEL+'" target="_blank" rel="noopener noreferrer">'+I.send+'<span>'+esc(u.subscribeT)+'</span></a>'
     +'<a class="contact" href="'+CHANNEL+'" target="_blank" rel="noopener noreferrer">'+I.send+'<span>@multiverse_pm</span></a>'
     +'</div></div>';
 }
 function render(){
-  const u = ui();
-  document.documentElement.lang = state.lang;
-  document.title = u.docTitle;
-  metaDesc.content = u.tagline;
-  app.innerHTML = heroHTML()
-    + secHTML('posts','01',u.secPosts,'<div id="postsZone"></div>')
-    + secHTML('about','02',u.secAbout,aboutHTML())
-    + secHTML('subscribe','03',u.secSubscribe,subscribeHTML());
+  const u=ui();
+  document.documentElement.lang=state.lang;
+  document.title=u.docTitle;
+  metaDesc.content=u.tagline;
+  app.innerHTML=heroHTML()
+    +secHTML('posts','01',u.secPosts,'<div id="postsZone"></div>')
+    +secHTML('about','02',u.secAbout,aboutHTML())
+    +secHTML('subscribe','03',u.secSubscribe,subscribeHTML());
   renderPosts();
-  footer.innerHTML = '<div class="wrap foot-in"><p class="foot-c">'+u.footer+'</p>'
+  footer.innerHTML='<div class="wrap foot-in"><p class="foot-c">'+esc(u.footer)+'</p>'
     +'<div class="foot-links">'
     +'<a href="'+CHANNEL+'" target="_blank" rel="noopener noreferrer" aria-label="Telegram channel" title="Telegram channel">'+I.send+'</a>'
     +'<a href="https://www.linkedin.com/in/andrew-teterin-tpm" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">'+I.linkedin+'</a>'
     +'<a href="mailto:ateterin.work@gmail.com" aria-label="Email" title="Email">'+I.mail+'</a>'
-    +'<button type="button" class="btn" id="topBtn">'+I.up+'<span>'+u.top+'</span></button>'
+    +'<button type="button" class="btn" id="topBtn">'+I.up+'<span>'+esc(u.top)+'</span></button>'
     +'</div></div>';
-  applyChrome();
-  initReveal();
-  onScroll();
-  if(state.modalId){const p = POSTS.find(x=>x.id===state.modalId); if(p) renderModal(p);}
+  applyChrome();initReveal();onScroll();
+  if(state.modalId){const p=POSTS.find(x=>x.id===state.modalId);if(p)renderModal(p);else closeModal();}
 }
 function applyChrome(){
-  const u = ui();
+  const u=ui();
   document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=get(u,el.dataset.i18n)});
   document.querySelectorAll('[data-i18n-title]').forEach(el=>{el.title=get(u,el.dataset.i18nTitle)});
   document.querySelectorAll('[data-i18n-aria]').forEach(el=>{el.setAttribute('aria-label',get(u,el.dataset.i18nAria))});
   langBtns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.setLang===state.lang)));
 }
-/* ---------- posts loading ---------- */
-async function fetchJSON(url){
-  const r = await fetch(url,{cache:'no-cache'});
-  if(!r.ok) throw new Error(url+' → '+r.status);
-  return r.json();
-}
-async function loadPosts(){
-  state.postsStatus='loading'; renderPosts();
-  try{
-    const idx = await fetchJSON('posts/index.json');
-    const arr = await Promise.all(idx.posts.map(f=>fetchJSON('posts/'+f)));
-    POSTS = arr.sort((a,b)=>b.date.localeCompare(a.date));
-    state.postsStatus='ready';
-    renderPosts();
-    const about = document.getElementById('about');
-    if(about){about.outerHTML = secHTML('about','02',ui().secAbout,aboutHTML()); initReveal();}
-    syncHash();
-  }catch(e){
-    state.postsStatus='error'; renderPosts();
-  }
-}
 /* ---------- modal ---------- */
 function renderModal(p){
-  const u = ui(), L = loc(p), i = POSTS.indexOf(p);
-  mhTitle.textContent = '~/posts/'+p.id+'.md';
-  const prev = POSTS[i-1], next = POSTS[i+1];
-  modalIn.innerHTML = (p.series?'<span class="post-series">'+p.series[state.lang]+'</span>':'')
-    +'<h2 class="modal-title" id="modalTitle">'+L.title+'</h2>'
-    +'<div class="modal-meta"><span>'+fmtDate(p.date)+'</span><span>·</span><span>'+readMin(p)+' '+u.minRead+'</span>'
-    +p.tags.map(t=>'<span class="post-tag">#'+t+'</span>').join('')+'</div>'
+  const u=ui(),L=loc(p),i=POSTS.indexOf(p);
+  mhTitle.textContent='~/posts/'+p.id+'.json';
+  const prev=POSTS[i-1],next=POSTS[i+1];
+  modalIn.innerHTML=(p.series?'<span class="post-series">'+esc(p.series[state.lang])+'</span>':'')
+    +'<h2 class="modal-title" id="modalTitle">'+esc(L.title)+'</h2>'
+    +'<div class="modal-meta"><span>'+esc(fmtDate(p.date))+'</span><span>·</span><span>'+readMin(p)+' '+esc(u.minRead)+'</span>'
+    +(p.tags||[]).map(t=>'<span class="post-tag">#'+esc(t)+'</span>').join('')+'</div>'
     +'<div class="modal-cover">'+coverHTML(p,true)+'</div>'
     +L.body.map(blockHTML).join('')
     +'<div class="modal-actions">'
-    +'<a class="btn btn-primary" href="'+(p.telegram||CHANNEL)+'" target="_blank" rel="noopener noreferrer">'+I.send+'<span>'+u.openTg+'</span></a>'
-    +'<button type="button" class="btn copy" data-copy-link="'+p.id+'" title="'+u.copyLink+'" aria-label="'+u.copyLink+'">'+I.copy+'<span>'+u.copyLink+'</span></button>'
+    +'<a class="btn btn-primary" href="'+esc(p.telegram||CHANNEL)+'" target="_blank" rel="noopener noreferrer">'+I.send+'<span>'+esc(u.openTg)+'</span></a>'
+    +'<button type="button" class="btn copy" data-copy-link="'+esc(p.id)+'" title="'+esc(u.copyLink)+'" aria-label="'+esc(u.copyLink)+'">'+I.copy+'<span>'+esc(u.copyLink)+'</span></button>'
     +'</div>'
     +'<div class="modal-nav">'
-    +(prev?'<a class="btn" href="#post-'+prev.id+'" title="'+loc(prev).title+'">'+I.left+'<span>'+u.prev+'</span></a>':'<span></span>')
-    +(next?'<a class="btn" href="#post-'+next.id+'" title="'+loc(next).title+'"><span>'+u.next+'</span>'+I.right+'</a>':'<span></span>')
+    +(prev?'<a class="btn" href="#post-'+esc(prev.id)+'" title="'+esc(loc(prev).title)+'">'+I.left+'<span>'+esc(u.prev)+'</span></a>':'<span></span>')
+    +(next?'<a class="btn" href="#post-'+esc(next.id)+'" title="'+esc(loc(next).title)+'"><span>'+esc(u.next)+'</span>'+I.right+'</a>':'<span></span>')
     +'</div>';
-  modalBox.scrollTop = 0;
+  modalBox.scrollTop=0;
 }
 function openModal(id){
-  const p = POSTS.find(x=>x.id===id);
+  const p=POSTS.find(x=>x.id===id);
   if(!p) return;
-  if(state.modalId!==id) lastFocus = document.activeElement;
-  state.modalId = id;
+  if(state.modalId!==id) lastFocus=document.activeElement;
+  state.modalId=id;
   renderModal(p);
   modal.classList.add('open');
   modal.setAttribute('aria-hidden','false');
@@ -692,87 +1026,91 @@ function openModal(id){
 }
 function closeModal(){
   if(!state.modalId) return;
-  state.modalId = null;
+  state.modalId=null;
   modal.classList.remove('open');
   modal.setAttribute('aria-hidden','true');
   document.documentElement.classList.remove('lock');
   if(location.hash.startsWith('#post-')) history.replaceState(null,'',location.pathname+location.search);
-  if(lastFocus && lastFocus.focus) lastFocus.focus();
+  if(lastFocus&&lastFocus.focus) lastFocus.focus();
 }
 function syncHash(){
-  const m = location.hash.match(/^#post-(.+)$/);
-  if(m && POSTS.some(p=>p.id===m[1])){openModal(m[1]);}
-  else closeModal();
+  const m=location.hash.match(/^#post-(.+)$/);
+  if(m){
+    const id=decodeURIComponent(m[1]);
+    if(POSTS.some(p=>p.id===id)){openModal(id);return;}
+    if(state.postsStatus==='ready'){live.textContent=ui().postUnavailable;}
+  }
+  closeModal();
 }
 window.addEventListener('hashchange',syncHash);
 modalClose.addEventListener('click',closeModal);
-modal.addEventListener('click',e=>{if(e.target===modal) closeModal();});
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
 document.addEventListener('keydown',e=>{
   if(!state.modalId) return;
   if(e.key==='Escape'){closeModal();return;}
   if(e.key==='Tab'){
-    const f = Array.from(modalBox.querySelectorAll('a[href],button:not([disabled])'));
+    const f=Array.from(modalBox.querySelectorAll('a[href],button:not([disabled])'));
     if(!f.length) return;
-    const first=f[0], last=f[f.length-1];
-    if(e.shiftKey && document.activeElement===first){e.preventDefault();last.focus();}
-    else if(!e.shiftKey && document.activeElement===last){e.preventDefault();first.focus();}
+    const first=f[0],last=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
   }
 });
 /* ---------- delegated clicks ---------- */
 document.addEventListener('click',async e=>{
-  const pg = e.target.closest('#pager [data-page]');
-  if(pg && !pg.disabled){
-    state.page = parseInt(pg.dataset.page,10);
+  if(e.target.closest('[data-diag-toggle]')){state.diagOpen=!state.diagOpen;renderPosts();return;}
+  if(e.target.closest('[data-retry]')){loadPosts();return;}
+  const pg=e.target.closest('#pager [data-page]');
+  if(pg&&!pg.disabled){
+    state.page=parseInt(pg.dataset.page,10);
     renderPosts();
-    const sec = document.getElementById('posts');
+    const sec=$('posts');
     if(sec) sec.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});
     return;
   }
-  if(e.target.closest('[data-retry]')){loadPosts();return;}
-  const cp = e.target.closest('[data-copy-link]');
+  const cp=e.target.closest('[data-copy-link]');
   if(cp){
-    const url = location.href.split('#')[0]+'#post-'+cp.dataset.copyLink;
+    const url=location.href.split('#')[0]+'#post-'+cp.dataset.copyLink;
     let ok=false;
     try{await navigator.clipboard.writeText(url);ok=true;}
     catch(_){try{const ta=document.createElement('textarea');ta.value=url;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove();}catch(__){}}
     if(ok){
-      const span = cp.querySelector('span');
-      cp.classList.add('ok'); cp.querySelector('svg').outerHTML = I.check;
-      if(span) span.textContent = ui().linkCopied;
-      live.textContent = ui().linkCopied;
-      setTimeout(()=>{cp.classList.remove('ok');cp.querySelector('svg').outerHTML=I.copy;if(span)span.textContent=ui().copyLink;},1600);
+      const span=cp.querySelector('span');
+      cp.classList.add('ok');cp.querySelector('svg').outerHTML=I.check;
+      if(span)span.textContent=ui().linkCopied;
+      live.textContent=ui().linkCopied;
+      setTimeout(()=>{cp.classList.remove('ok');const s=cp.querySelector('svg');if(s)s.outerHTML=I.copy;const sp=cp.querySelector('span');if(sp)sp.textContent=ui().copyLink;},1600);
     }
     return;
   }
-  if(e.target.closest('#topBtn')){window.scrollTo({top:0,behavior:RM?'auto':'smooth'});}
+  if(e.target.closest('#topBtn')) window.scrollTo({top:0,behavior:RM?'auto':'smooth'});
 });
-/* ---------- reveal / scrollspy / progress ---------- */
-let io = null;
+/* ---------- reveal / scrollspy ---------- */
+let io=null;
 function initReveal(){
-  const els = document.querySelectorAll('.reveal:not(.in)');
-  if(RM || !('IntersectionObserver' in window)){els.forEach(el=>el.classList.add('in'));return;}
+  const els=document.querySelectorAll('.reveal:not(.in)');
+  if(RM||!('IntersectionObserver' in window)){els.forEach(el=>el.classList.add('in'));return;}
   if(io) io.disconnect();
-  io = new IntersectionObserver(entries=>{
+  io=new IntersectionObserver(entries=>{
     entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
   },{rootMargin:'0px 0px -8% 0px',threshold:.05});
   els.forEach(el=>io.observe(el));
 }
 function onScroll(){
-  const y = window.scrollY, hh = header.offsetHeight;
-  const doc = document.documentElement;
-  const max = Math.max(1, doc.scrollHeight - window.innerHeight);
-  progress.style.transform = 'scaleX('+Math.min(1,y/max)+')';
-  header.classList.toggle('scrolled', y>8);
-  let cur = null;
+  const y=window.scrollY,hh=header.offsetHeight,doc=document.documentElement;
+  const max=Math.max(1,doc.scrollHeight-window.innerHeight);
+  progress.style.transform='scaleX('+Math.min(1,y/max)+')';
+  header.classList.toggle('scrolled',y>8);
+  let cur=null;
   for(const id of SEC_IDS){
-    const el = document.getElementById(id);
-    if(el && el.getBoundingClientRect().top <= hh+90) cur = id;
+    const el=$(id);
+    if(el&&el.getBoundingClientRect().top<=hh+90) cur=id;
   }
-  if(window.innerHeight+y >= doc.scrollHeight-4) cur = SEC_IDS[SEC_IDS.length-1];
+  if(window.innerHeight+y>=doc.scrollHeight-4) cur=SEC_IDS[SEC_IDS.length-1];
   navLinks.forEach(a=>{
-    const on = a.getAttribute('href')==='#'+cur;
+    const on=a.getAttribute('href')==='#'+cur;
     a.classList.toggle('on',on);
-    if(on) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current');
+    if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');
   });
 }
 let tick=false;
@@ -785,16 +1123,12 @@ function setTheme(t){
   document.documentElement.dataset.theme=t;
   store.set('cv-theme',t);
   themeBtns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.setTheme===t)));
-  metaTheme.content = THEME_COLOR[t];
+  metaTheme.content=THEME_COLOR[t];
 }
-function setLang(l){
-  state.lang=l;
-  store.set('cv-lang',l);
-  render();
-}
+function setLang(l){state.lang=l;store.set('cv-lang',l);render();}
 themeBtns.forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.setTheme)));
 langBtns.forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.setLang)));
-document.getElementById('printBtn').addEventListener('click',()=>window.print());
+$('printBtn').addEventListener('click',()=>window.print());
 /* ---------- init ---------- */
 setTheme(state.theme);
 render();
