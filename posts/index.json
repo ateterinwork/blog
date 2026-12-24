@@ -1,21 +1,21 @@
 {
   "posts": [
-    "ai-pms.json",
-    "jira-ml-1.json",
-    "jira-ml-2.json",
-    "jira-ml-3.json",
-    "jira-ml-4.json",
-    "jira-ml-5.json",
-    "jira-ml-6.json",
-    "managementbyexception.json",
-    "aistatus.json",
-    "reversehiring.json",
-    "jobinterview.json",
-    "decembersprint.json",
-    "status.json",
-    "evaluation.json",
-    "survivorship.json",
+    "techdebt.json",
     "escalation.json",
-    "techdebt.json"
+    "survivorship.json",
+    "evaluation.json",
+    "status.json",
+    "decembersprint.json",
+    "jobinterview.json",
+    "reversehiring.json",
+    "aistatus.json",
+    "managementbyexception.json",
+    "jira-ml-6.json",
+    "jira-ml-5.json",
+    "jira-ml-4.json",
+    "jira-ml-3.json",
+    "jira-ml-2.json",
+    "jira-ml-1.json",
+    "ai-pms.json"
   ]
 }
