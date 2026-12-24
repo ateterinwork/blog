@@ -7,6 +7,13 @@
     "jira-ml-4.json",
     "jira-ml-5.json",
     "jira-ml-6.json",
+    "managementbyexception.json",
+    "aistatus.json",
+    "reverseHiring.json",
+    "jobinterview.json",
+    "decembersprint.json",
+    "status.json",
+    "evaluation.json",
     "survivorship.json",
     "escalation.json",
     "techdebt.json"

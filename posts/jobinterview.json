@@ -1,0 +1,63 @@
+{
+  "id": "jobinterview",
+  "date": "2027-01-05",
+  "image": "posts/img/1796479706010.jpg",
+  "tags": ["TPM", "DeliveryManagement", "ProjectManagement", "career", "leadership", "engineering", "FinTech"],
+  "telegram": "https://t.me/multiverse_pm",
+  "ru": {
+    "title": "Собеседование — битва Годзиллы и Кинг-Конга. Работа — полка плюшевых игрушек",
+    "body": [
+      { "t": "p", "x": "🦖 Сценарий простой — на интервью мы бьёмся как титаны: system design, «как выстроите процесс с нуля», спор про метрики и архитектуру. Два монстра ревут, показывая силу. HR впечатлён. Наняли монстра." },
+      { "t": "p", "x": "🧸 А на работе все плюшевые. Включая тебя. Знания лежат в рюкзаке неиспользованными: «мы всегда так делали», «не раскачивай», «процессы уже написаны». Руководители не слышат, специалисты в вакууме от процессов. Тебя наняли за силу — а просят быть мягким." },
+      { "t": "p", "x": "🏔️ Каждый, кто умер при восхождении на Эверест, когда-то был сильно замотивированным человеком. Мотивация была. Результат — нет. Решали условия, а не желание. Мотивация — не система безопасности." },
+      { "t": "p", "x": "📉 Какие результаты в «не том месте»:" },
+      { "t": "ul", "x": [
+        "можно быть максимально замотивированным и иметь опыт выстраивания процессов — результат будет никакой;",
+        "скиллы ржавеют: DevOps-бэкграунд, данные, инженерные диалоги не нужны там, где их не разрешают применять или не видят от этого результат;",
+        "ты видишь незамыленным глазом, где процесс хромает, рисуешь новый vsm, но это никому не надо;",
+        "через год ты — тот самый «человек со статусами», которым не хотел быть;",
+        "мотивация выгорает, резюме теряет рынок. Ты платишь карьерой за чужой комфорт."
+      ] },
+      { "t": "p", "x": "📈 Какие результаты в правильном окружении:" },
+      { "t": "ul", "x": [
+        "руководители позволяют строить, а не только отчитываться;",
+        "специалисты сильнее тебя — ты растёшь об них, а не деградируешь;",
+        "есть право пробовать: мои ML-эксперименты над Jira состоялись, потому что было место, где можно было попробовать, и за это спасибо EPAM;",
+        "технические скиллы раскрываются в управлении командами и поставкой — и дают предсказуемость, а не отчёты."
+      ] },
+      { "t": "p", "x": "🔁 В статье про Гудхарта я писал: данные рисуют, когда система их об этом просит. С людьми так же: окружение либо раскрывает, либо делает плюшевым. Нельзя перемотивировать систему, которая просит тебя быть мягким." },
+      { "t": "p", "x": "🧭 Поэтому я пробую собеседовать и компанию: можно ли здесь менять процессы — или только терпеть? есть ли руководители и специалисты сильнее меня в чём-то? инициатива поддерживается или наказуема?" },
+      { "t": "p", "x": "Трейдер выбирает рынок по ликвидности, а не по желанию торговать на полупустом стакане. Мотивация — топливо, окружение — дорога. С полным баком по болоту далеко не уедешь." },
+      { "t": "p", "x": "Выбирайте место, где разрешают быть монстром в хорошем смысле: строить, пробовать, отвечать. А не реветь на интервью и мягеть на работе." },
+      { "t": "p", "x": "А у вас был «плюшевый» период? Что помогло выйти — или пришлось менять окружение?" }
+    ]
+  },
+  "en": {
+    "title": "Interviews are a Godzilla vs King Kong battle. Work is a shelf of plush toys.",
+    "body": [
+      { "t": "p", "x": "🦖 The script is simple. In the interview we fight like titans: system design, “how would you build a process from zero”, arguments about metrics and architecture. Two monsters roar, showing strength. HR is impressed. They hired a monster." },
+      { "t": "p", "x": "🧸 But at work everyone is plush. Including you. Your knowledge lies unused in a backpack: “we have always done it this way”, “do not rock the boat”, “the processes are already written”. Managers do not listen, and specialists sit in a vacuum, cut off from processes. You were hired for strength, but they ask you to be soft." },
+      { "t": "p", "x": "🏔️ Everyone who died climbing Everest was once a highly motivated person. The motivation was there. The result was not. The conditions decided, not the desire. Motivation is not a safety system." },
+      { "t": "p", "x": "📉 What you get in the wrong place:" },
+      { "t": "ul", "x": [
+        "You can be fully motivated and have real experience building processes, and the result will still be zero;",
+        "Skills rust. A DevOps background, data, engineering conversations are not needed where nobody lets you use them or sees any result from them;",
+        "With a fresh eye you see where the process limps, you draw a new value stream map (VSM), and nobody needs it;",
+        "A year later you are that same “status person” you did not want to become;",
+        "Motivation burns out, and your resume loses market value. You pay with your career for someone else's comfort."
+      ] },
+      { "t": "p", "x": "📈 What you get in the right environment:" },
+      { "t": "ul", "x": [
+        "Managers let you build, not just report;",
+        "Specialists stronger than you: you grow by learning from them instead of degrading;",
+        "You have the right to try. My ML experiments on Jira happened because there was a place where I could try, and thanks to EPAM for that;",
+        "Technical skills open up in managing teams and delivery, and they produce predictability, not reports."
+      ] },
+      { "t": "p", "x": "🔁 In the article about Goodhart I wrote: people paint the data when the system asks them to. With people it is the same. The environment either opens you up or makes you plush. More motivation cannot fix a system that asks you to be soft." },
+      { "t": "p", "x": "🧭 So I try to interview the company too. Can you change processes here, or only endure them? Are there managers and specialists stronger than me in something? Is initiative supported or punished?" },
+      { "t": "p", "x": "Traders choose a market by liquidity, not by the desire to trade on a half-empty order book. Motivation is fuel, the environment is the road. A full tank will not get you far through a swamp." },
+      { "t": "p", "x": "Choose a place where they let you be a monster in a good sense: build, try, be accountable. Not roar in the interview and turn soft at work." },
+      { "t": "p", "x": "Did you have a “plush” period? What helped you get out, or did you have to change your environment?" }
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "managementbyexception",
+  "date": "2026-12-01",
+  "image": "posts/img/1796101980828.jpg",
+  "tags": ["TPM", "DeliveryManagement", "MLOps", "ProjectManagement", "FinTech", "MachineLearning", "ML", "python", "jira", "PMO"],
+  "series": {
+    "ru": "Jira + ML · Часть 7 · финал сезона 1",
+    "en": "Jira + ML · Part 7 · the season 1 finale"
+  },
+  "telegram": "https://t.me/multiverse_pm",
+  "ru": {
+    "title": "Управление по исключениям: я перестал обходить 200 задач руками — и вот что сломалось первым",
+    "body": [
+      { "t": "p", "x": "Часть 7 серии «Jira + ML» — финал сезона 1" },
+      { "t": "p", "x": "Сезон прошёл путь: эксперимент → чистка данных → сигналы → бейзлайн → Гудхарт → MLOps. Теперь — что изменилось в самой работе. И отдельно — что меняется, когда ты уже не PM, а руководитель проектного офиса." },
+      { "t": "p", "x": "🧑‍💻 Уровень PM. Раньше: обход двух сотен задач, ручной сбор статусов, митинг-перекличка «что по задаче X?». Теперь: дашборд из части 6, иду только к красным. Статус-митинг стал разбором исключений: не «расскажи про всё», а «что мешает?»." },
+      { "t": "p", "x": "Что сломалось первым: 🤝 Доверие. Ложные срабатывания раздражают тимлида («модель врёт»), пропущенный риск бьёт по мне («почему не подсветило?»). Лечится разговором: радар, не приговор; ложные — норма; обсуждаем задачу, не человека. 😰 Моя тревога. Отпустить ручной контроль страшнее, чем кажется. «Не смотрю всё» ≠ «не управляю». Пришлось привыкать." },
+      { "t": "p", "x": "🏢 Уровень руководителя PMO. Несколько PM в подчинении, у каждого — свои команды со своими владельцами продукта. Аутсорс или инхаус — неважно: задач много, все не обойти. И не надо." },
+      { "t": "p", "x": "Мои исключения — на этаж выше: не задачи, а проекты и стримы. Смотрю агрегаты: доля красных у PM, динамика предсказуемости, эскалации, качество модели по проектам. Разговор с PM меняется: не «покажи все задачи», а «что в красной зоне, что нужно, где зависли стыки между продактами»." },
+      { "t": "p", "x": "🕸️ Стыки — моя зона. PO разных команд тянут в разные стороны, зависимости между продуктами не видит ни один PM целиком. Это видно только сверху — и именно туда я иду по сигналам." },
+      { "t": "p", "x": "🚫 Главная ловушка: сделать дашборд рейтингом PM. Это Гудхарт из части 5 в чистом виде — PM начнут красить данные. Агрегаты — для диагностики процесса, не для оценки людей. Иначе через квартал у меня будет идеальный зелёный офис и реальные пожары." },
+      { "t": "p", "x": "🤝 Аутсорс-бонус: исключения — язык разговора с заказчиком. Не отчёт «всё зелёное», а «вот риски, вот план». Прозрачность вместо фасада." },
+      { "t": "p", "x": "Модель не заменила PM. Она изменила, на что PM смотрит. А на уровне PMO — изменила, о чём руководитель спрашивает PM. Серия статей замкнула контур: данные → сигнал → процесс → люди." },
+      { "t": "p", "x": "А что сломалось первым у вас, когда вы перестали контролировать всё руками?" }
+    ]
+  },
+  "en": {
+    "title": "Management by exception: I stopped checking 200 tasks by hand, and here is what broke first",
+    "body": [
+      { "t": "p", "x": "Part 7 of the “Jira + ML” series, the season 1 finale" },
+      { "t": "p", "x": "This season followed a full path: experiment → data cleaning → signals → baseline → Goodhart → MLOps. Now let's talk about what changed in the daily work. And separately, what changes when you are no longer a PM but the head of a project office." },
+      { "t": "p", "x": "🧑‍💻 The PM level. Before: checking two hundred tasks one by one, collecting statuses by hand, a status meeting like a roll call (“what about task X?”). Now: the dashboard from part 6, and I only go to the red ones. The status meeting became a review of exceptions. Not “tell me about everything”, but “what is blocking you?”" },
+      { "t": "p", "x": "Two things broke first. 🤝 Trust. False alarms annoy the team lead (“the model lies”). A missed risk hits me (“why did it not flag this?”). The fix is conversation. It is a radar, not a verdict. False alarms are normal. We discuss the task, not the person. 😰 My own anxiety. Letting go of manual control is scarier than it sounds. “I do not look at everything” does not mean “I do not manage”. I had to get used to it." },
+      { "t": "p", "x": "🏢 The PMO head level. Several PMs report to me. Each has their own teams with their own product owners. Outsourcing or in-house, it does not matter. There are too many tasks to check them all. And you should not." },
+      { "t": "p", "x": "My exceptions live one floor higher: not tasks, but projects and streams. I look at aggregates: the share of red tasks per PM, the predictability trend, escalations, model quality per project. The conversation with a PM changes. Not “show me all tasks”, but “what is in the red zone, what do you need, where are the handoffs between product owners stuck?”" },
+      { "t": "p", "x": "🕸️ The seams are my zone. Product owners from different teams pull in different directions. No single PM sees the dependencies between products in full. You can only see them from above, and that is exactly where I go when the signals point there." },
+      { "t": "p", "x": "🚫 The main trap is turning the dashboard into a PM rating. This is Goodhart from part 5 in pure form. PMs will start to “paint” the data. Aggregates are for diagnosing the process, not for rating people. Otherwise, in a quarter I will have a perfectly green office and real fires." },
+      { "t": "p", "x": "🤝 An outsourcing bonus: exceptions are a language for talking to the client. Not a report that says “everything is green”, but “here are the risks, here is the plan”. Transparency instead of a facade." },
+      { "t": "p", "x": "The model did not replace the PM. It changed what the PM looks at. And at the PMO level, it changed what the head asks the PM about. The series closed the loop: data → signal → process → people." },
+      { "t": "p", "x": "And what broke first for you when you stopped controlling everything by hand?" }
+    ]
+  }
+}

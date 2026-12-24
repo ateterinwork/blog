@@ -1,0 +1,35 @@
+{
+  "id": "evaluation",
+  "date": "2026-12-14",
+  "image": "posts/img/1797229386733.jpg",
+  "tags": ["TPM", "DeliveryManagement", "ProjectManagement", "FinTech", "stakeholders", "estimation", "agile"],
+  "telegram": "https://t.me/multiverse_pm",
+  "ru": {
+    "title": "Оценка — это не обязательство: как говорить с заказчиком о неопределённости и не терять доверие",
+    "body": [
+      { "t": "p", "x": "💬 Бизнес слышит «примерно две недели» — и через две недели спрашивает «где релиз?». Оценка стала обязательством, хотя никто его не подписывал. Это главный источник подорванного доверия: не сорванные сроки, а тишина вокруг них." },
+      { "t": "p", "x": "📐 Почему предварительная ≠ финальная. Предварительная оценка делается на пожеланиях: аналитики ещё не было. Команда угадывает интеграции, краевые случаи, легаси, качество данных. Аналитика превращает пожелания в спецификацию — и вскрывает то, чего не было видно: внешний API без контракта, миграцию, зависимость от соседней команды. Финальная оценка, за которую коммитится команда, появляется после аналитики. Разница между ними — не «команда медленно работала», а «мы узнали больше». Прятать эту разницу — значит врать с честным лицом." },
+      { "t": "p", "x": "🎢 Как преподносить плохие сроки. Бизнес думает, что быстрее, — это нормально: он видит пожелание, вы видите работу. Не спорьте «вы неправы», принесите факты: «на аналитике нашли X и Y, вот что это добавляет, вот варианты». Варианты обязательны: урезать scope, сдвинуть дату, принять риск. Trade-off — решение бизнеса; ваша работа — честный материал и рекомендация. Плохая новость с планом — рабочий момент. Плохая новость без плана — эскалация." },
+      { "t": "p", "x": "🔄 Оценка живёт — в обе стороны. В процессе разработки оценка может расти и уменьшаться. Вверх без предупреждения — сюрприз. Но и вниз молча — потеря: бизнес держит старую дату, а вы теряете шанс запуститься раньше или перераспределить людей. Правило: любое изменение оценки — событие, а не сноска в статусе." },
+      { "t": "p", "x": "📣 Почему тишина дороже срыва. Под вашу дату маркетинг уже подготовил акции, лендинги, анонсы партнёрам; соседние команды запланировали свои задачи. Молчаливый сдвиг ломает не ваш спринт, а чужой квартал. Цена сюрприза почти всегда выше цены плохой новости." },
+      { "t": "p", "x": "🤝 Что строит доверие. Не «всегда вовремя» — это сказка. А «без сюрпризов». И калибровка: в моём Jira-эксперименте одним из сильнейших сигналов была история «оценка vs факт» команды. Покажите заказчику его собственную историю: «на таких задачах мы обычно промахиваемся вот так». Это не оправдание, это честность с цифрой. В статье про Гудхарта я писал: данные рисуют, когда система просит зелёное." },
+      { "t": "p", "x": "🛡️ Мои правила: диапазон на старте; перекотировка после аналитики; любое изменение — событие с причиной и вариантами; плохие новости — сразу и с планом; история «оценка vs факт» — на столе." },
+      { "t": "p", "x": "Оценка — не обязательство. Обязательство — то, что команда подписала после аналитики и что вы обновляете вместе с бизнесом. Доверие — не магия дат, а предсказуемость коммуникации." },
+      { "t": "p", "x": "А как вы преподносите плохие сроки: сразу с планом — или надеетесь «догнать»?" }
+    ]
+  },
+  "en": {
+    "title": "An estimate is not a commitment: how to talk to the client about uncertainty without losing trust",
+    "body": [
+      { "t": "p", "x": "💬 The business hears “about two weeks”, and two weeks later asks “where is the release?”. The estimate became a commitment, although nobody signed it. This is the main source of broken trust: not the missed dates, but the silence around them." },
+      { "t": "p", "x": "📐 Why preliminary is not final. A preliminary estimate is made on wishes: the analysis has not happened yet. The team guesses integrations, edge cases, legacy, data quality. Analysis turns wishes into a specification and reveals what was not visible: an external API with no contract, a migration, a dependency on a neighboring team. The final estimate, the one the team commits to, appears after analysis. The difference between them is not “the team worked slowly”, it is “we learned more”. Hiding that difference means lying with a straight face." },
+      { "t": "p", "x": "🎢 How to deliver bad dates. The business thinks it is faster, and that is normal: they see a wish, you see the work. Do not argue “you are wrong”, bring facts: “in analysis we found X and Y, here is what it adds, here are the options”. Options are mandatory: cut scope, move the date, accept the risk. The trade-off is the business's decision; your job is honest material and a recommendation. Bad news with a plan is a working moment. Bad news without a plan is an escalation." },
+      { "t": "p", "x": "🔄 The estimate lives, in both directions. During development the estimate can grow and shrink. Up without warning is a surprise. But down in silence is a loss: the business keeps the old date, and you lose the chance to launch earlier or reallocate people. The rule: any change to the estimate is an event, not a footnote in a status." },
+      { "t": "p", "x": "📣 Why silence costs more than a miss. Against your date, marketing has already prepared campaigns, landing pages, partner announcements; neighboring teams have planned their tasks. A silent shift breaks not your sprint but someone else's quarter. The price of a surprise is almost always higher than the price of bad news." },
+      { "t": "p", "x": "🤝 What builds trust. Not “always on time”, that is a fairy tale. But “no surprises”. And calibration: in my Jira experiment one of the strongest signals was the team's “estimate vs actual” history. Show the client their own history: “on tasks like this we usually miss by this much”. This is not an excuse, it is honesty with a number. In the article about Goodhart I wrote: people paint the data when the system asks for green." },
+      { "t": "p", "x": "🛡️ My rules. A range at the start; a re-quote after analysis; any change is an event with a cause and options; bad news immediately and with a plan; the “estimate vs actual” history on the table." },
+      { "t": "p", "x": "An estimate is not a commitment. A commitment is what the team signed after analysis and what you update together with the business. Trust is not the magic of dates, it is the predictability of communication." },
+      { "t": "p", "x": "And how do you deliver bad dates: immediately with a plan, or hoping to “catch up”?" }
+    ]
+  }
+}

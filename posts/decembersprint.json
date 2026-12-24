@@ -1,0 +1,57 @@
+{
+  "id": "decembersprint",
+  "date": "2027-01-08",
+  "image": "posts/img/1797229386733.jpg",
+  "tags": ["TPM", "DeliveryManagement", "MLOps", "ProjectManagement", "FinTech", "MachineLearning", "ML", "python", "jira"],
+  "series": {
+    "ru": "Jira + ML · Спин-офф серии",
+    "en": "Jira + ML · spin-off series"
+  },
+  "telegram": "https://t.me/multiverse_pm",
+  "ru": {
+    "title": "Декабрьский спринт врёт: сезонность delivery, которую не видно на ретро 📉",
+    "body": [
+      { "t": "p", "x": "Спин-офф серии «Jira + ML» · декабрьский выпуск 🎄" },
+      { "t": "p", "x": "В серии я уже говорил: спринты — это временной ряд. А у временного ряда есть сезонность. Декабрь — месяц, когда метрики доставки врут дважды: один раз из-за фриза, второй — из-за очереди. 📅" },
+      { "t": "p", "x": "🧊 Как это устроено. После первой недели декабря поставки в прод фризаются. Про это знают все, включая руководство. Но разработка, аналитика и тестирование не фризаются. Работа продолжается — просто перестаёт доезжать до прода. И копится в «готово к релизу»." },
+      { "t": "p", "x": "🚦 А перед фризом — обратная картина: в первую неделю декабря все команды разом несут в прод все доработки. Безумная очередь в релизное окно: конфликты интеграций, бутылочное горлышко тестирования, инциденты и «кто успел — тот в проде». Слот на релиз становится дефицитным ресурсом, как слот в аэропорту в непогоду." },
+      { "t": "p", "x": "📉 Что происходит с метриками. Cycle time (работа) в норме: команда работает. Lead time (до прода) взрывается: задача лежит в очереди. Разрыв между ними и есть фриз. Декабрьский спринт «красный», предсказуемость падает — но команда не виновата. На ретро ищут «мотивацию» и «качество». А это структура, а не люди." },
+      { "t": "p", "x": "📈 Спринты как временной ряд. Трейдер не обвиняет стратегию в декабрьской ликвидности: календарный эффект учитывают, а не обижаются на него. Так же здесь: конец квартала, отпуска, фриз — это паттерны. Не вычленишь их — любые выводы из Q4-данных просто шум." },
+      { "t": "p", "x": "🤖 Сезонность как признак модели. В моей модели это отдельные признаки: флаг фриза, номер недели, длина очереди на релиз, WIP в «готово». Без них модель путает причины: в декабре кричит про каждую задачу, в январе уверенно ошибается на лавине из бэклога. И бейзлайн-медиана — тоже по периоду: декабрьская медиана и мартовская — разные медианы." },
+      { "t": "p", "x": "🛠 Что делаю я:" },
+      { "t": "ul", "x": [
+        "слоты релизного окна первой недели планируются заранее и распределяются, а не захватываются;",
+        "WIP режу до фриза: не успевшее уходит в январь осознанно, а не «почти готово»;",
+        "время очереди отделено от времени работы — в метриках и в модели;",
+        "декабрьское ретро — про структуру, а не про людей;",
+        "предсказуемость команды по декабрю не сужу."
+      ] },
+      { "t": "p", "x": "Декабрь — не аномалия. Это повторяющийся эксперимент, который бизнес ставит на вашем процессе каждый год. Вопрос только в том, ведёте ли вы записи." },
+      { "t": "p", "x": "Дальше — толстые хвосты: почему срывы не живут в нормальном распределении и почему средняя дата вас обманет." },
+      { "t": "p", "x": "А у вас фриз в декабре? И по кому он бьёт сильнее — по метрикам или по людям?" }
+    ]
+  },
+  "en": {
+    "title": "The December sprint lies: delivery seasonality you cannot see at the retro 📉",
+    "body": [
+      { "t": "p", "x": "A spin-off of the “Jira + ML” series, the December issue 🎄" },
+      { "t": "p", "x": "In the series I already said: sprints are a time series. And a time series has seasonality. December is the month when delivery metrics lie twice. Once because of the freeze, and once because of the queue. 📅" },
+      { "t": "p", "x": "🧊 How it works. After the first week of December, releases to prod freeze. Everyone knows this, including management. But development, analysis and testing do not freeze. The work continues, it just stops reaching prod. And it piles up in “ready for release”." },
+      { "t": "p", "x": "🚦 And before the freeze, the opposite picture. In the first week of December all teams rush everything into prod at once. A crazy queue for the release window: integration conflicts, a testing bottleneck, incidents, and “whoever made it in time is in prod”. A release slot becomes a scarce resource, like an airport slot in bad weather." },
+      { "t": "p", "x": "📉 What happens to metrics. Cycle time (the work) looks normal: the team is working. Lead time (to prod) explodes: the task sits in a queue. The gap between them is the freeze. The December sprint is “red”, predictability drops, but the team is not to blame. At the retro people look for “motivation” and “quality”. But this is structure, not people." },
+      { "t": "p", "x": "📈 Sprints as a time series. A trader does not blame the strategy for December liquidity: the calendar effect is accounted for, not resented. Same here: quarter end, vacations, the freeze are patterns. If you do not separate them, any conclusion from Q4 data is just noise." },
+      { "t": "p", "x": "🤖 Seasonality as a model feature. In my model these are separate features: a freeze flag, the week number, the release queue length, WIP in “ready”. Without them the model confuses causes: in December it screams about every task, in January it confidently fails on the backlog avalanche. And the baseline median is also by period: the December median and the March median are different medians." },
+      { "t": "p", "x": "🛠 What I do:" },
+      { "t": "ul", "x": [
+        "Release-window slots for the first week are planned and allocated in advance, not grabbed;",
+        "I cut WIP before the freeze: what does not make it goes to January deliberately, not as “almost done”;",
+        "Queue time is separated from work time, in metrics and in the model;",
+        "The December retro is about structure, not people;",
+        "I do not judge team predictability by December."
+      ] },
+      { "t": "p", "x": "December is not an anomaly. It is a repeating experiment that the business runs on your process every year. The only question is whether you keep records." },
+      { "t": "p", "x": "Next up, fat tails. Why misses do not live in a normal distribution, and why the average date deceives you." },
+      { "t": "p", "x": "Do you have a freeze in December? And who does it hit harder, the metrics or the people?" }
+    ]
+  }
+}

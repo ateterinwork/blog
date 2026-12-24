@@ -1,0 +1,71 @@
+{
+  "id": "aistatus",
+  "date": "2027-01-02",
+  "image": "posts/img/IMG_9437.JPG",
+  "tags": ["TPM", "DeliveryManagement", "ProjectManagement", "FinTech", "AI", "ML", "MLOps", "automation"],
+  "telegram": "https://t.me/multiverse_pm",
+  "ru": {
+    "title": "Я отдал ИИ протоколы и статусы: что реально автоматизировалось, а что вернулось бумерангом 🔄",
+    "body": [
+      { "t": "p", "x": "В статье «ИИ заменит проектных менеджеров» я обещал практику без полемики. Держу слово: что из рутины PM реально ушло в автоматику, а что вернулось — и почему 📝." },
+      { "t": "p", "x": "✅ Что автоматизировалось хорошо:" },
+      { "t": "ul", "x": [
+        "транскрипт встреч — почти без потерь;",
+        "черновик статус-отчёта из Jira — цифры и факты собираются сами;",
+        "поиск аномалий в метриках — машина не устаёт и не пропускает;",
+        "первичная выжимка из длинных переписок."
+      ] },
+      { "t": "p", "x": "🎙️ Отдельно: у меня есть написанная программа, которая сама записывает встречи и собирает протокол/саммари. Про неё — в следующих статьях, это отдельная история. Здесь скажу одно: запись и транскрипт ушли в автоматику отлично. А вот «кто что решил» — всё ещё проверяет человек." },
+      { "t": "p", "x": "🪃 Что вернулось бумерангом:" },
+      { "t": "ul", "x": [
+        "протокол «как понял ИИ» — перепутал владельца решения, и пришлось переслушивать встречу целиком;",
+        "статус для заказчика — красивый текст, но без контекста договорённостей;",
+        "черновик плана — выглядит уверенно, а зависимости выдуманы;",
+        "саммари переговоров — потеряло нюанс «мы не отказались, мы отложили»."
+      ] },
+      { "t": "p", "x": "📏 Главное правило, которое я вывел: если проверка черновика занимает больше, чем написание с нуля — автоматизация убыточна. Это как сделка с отрицательным матожиданием: красивая обёртка, минус на дистанции." },
+      { "t": "p", "x": "🧠 Почему так: ИИ хорошо делает то, где есть однозначный источник истины (Jira, метрики, транскрипт). И плохо — где истина в головах и договорённостях: ответственность, trade-off, «что мы на самом деле решили». Проверять галлюцинацию дороже, чем написать самому." },
+      { "t": "p", "x": "🛡️ Как я это лечу:" },
+      { "t": "ul", "x": [
+        "автоматизирую сбор фактов, не формулировку решений;",
+        "черновик — только с ссылками на источник, чтобы проверка была быстрой;",
+        "«кто решил / кто делает / к какому сроку» — всегда подтверждаю сам;",
+        "шаблон протокола жёсткий: решения отдельно от обсуждений."
+      ] },
+      { "t": "p", "x": "ИИ забрал рутину — да. Но он забрал её у того, кто умеет проверять. У остальных он забрал качество и вернул переделки. Ответственность не делегируется — ни людям, ни моделям." },
+      { "t": "p", "x": "А что у вас вернулось бумерангом после попытки автоматизировать? 🤔" }
+    ]
+  },
+  "en": {
+    "title": "I gave AI my meeting minutes and status reports: what really got automated, and what came back like a boomerang 🔄",
+    "body": [
+      { "t": "p", "x": "In the article “AI will replace project managers” I promised practice, not debate. Keeping my word: what PM routine actually moved to automation, what came back, and why 📝." },
+      { "t": "p", "x": "✅ What automated well:" },
+      { "t": "ul", "x": [
+        "Meeting transcripts, almost lossless;",
+        "A draft status report from Jira: numbers and facts collect themselves;",
+        "Anomaly detection in metrics: the machine does not get tired and does not miss things;",
+        "A first summary of long chat threads."
+      ] },
+      { "t": "p", "x": "🎙️ Separately: I have a program I wrote that records meetings and builds the minutes and summary by itself. More on it in the next articles, it is a separate story. Here I will say one thing: recording and transcription automated perfectly. But “who decided what” is still checked by a human." },
+      { "t": "p", "x": "🪃 What came back like a boomerang:" },
+      { "t": "ul", "x": [
+        "Minutes “as AI understood them”: it mixed up the owner of a decision, and I had to re-listen to the whole meeting;",
+        "A client status: beautiful text, but missing the context of our agreements;",
+        "A plan draft: looks confident, but the dependencies are invented;",
+        "A negotiation summary: it lost the nuance “we did not refuse, we postponed”."
+      ] },
+      { "t": "p", "x": "📏 The main rule I derived: if checking a draft takes longer than writing from scratch, the automation loses money. It is like a trade with negative expected value: a nice wrapper, a loss in the long run." },
+      { "t": "p", "x": "🧠 Why: AI does well where there is one clear source of truth (Jira, metrics, a transcript). It does badly where the truth lives in people's heads and agreements: responsibility, trade-offs, “what we actually decided”. Checking a hallucination costs more than writing it yourself." },
+      { "t": "p", "x": "🛡️ How I fix it:" },
+      { "t": "ul", "x": [
+        "I automate collecting facts, not wording decisions;",
+        "A draft only with links to the source, so checking is fast;",
+        "“Who decided / who does it / by when” I always confirm myself;",
+        "The minutes template is strict: decisions separate from discussions."
+      ] },
+      { "t": "p", "x": "AI took the routine, yes. But it took it from someone who knows how to check. From everyone else it took quality and returned rework. You cannot delegate responsibility, not to people and not to models." },
+      { "t": "p", "x": "And what came back like a boomerang for you after you tried to automate? 🤔" }
+    ]
+  }
+}

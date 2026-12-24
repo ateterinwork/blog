@@ -1,0 +1,45 @@
+{
+  "id": "reversehiring",
+  "date": "2027-01-04",
+  "image": "posts/img/1796365124403.jpg",
+  "tags": ["TPM", "DeliveryManagement", "ProjectManagement", "FinTech", "AI", "ML", "MLOps", "hiring"],
+  "telegram": "https://t.me/multiverse_pm",
+  "ru": {
+    "title": "Обратный найм: кого банки будут искать вместо «человека со статусами»",
+    "body": [
+      { "t": "p", "x": "В статье «ИИ заменит проектных менеджеров» я описал, что происходит, когда сокращают не работу, а функцию. Продолжаю: кто и кого будет нанимать обратно — и когда." },
+      { "t": "p", "x": "⏳ Когда. Не завтра. Моя оценка — вторая половина следующего года, ближе к концу. И то не факт: всё упирается в рынок, геополитику и новые налоги. Решения налоговой уже забирают прибыль даже у крупных корпораций — а значит, бюджеты на «обратный найм» будут считать дважды. Банки вернутся к роли не от осознания, а когда посчитают цену потерянной предсказуемости: инциденты, переделки, сорванный time-to-market. Вопрос CJO «почему из сотни инициатив до прода доезжают единицы?» однажды прозвучит вслух." },
+      { "t": "p", "x": "🧬 Кого будут искать. Не «человека со статусами» — его как раз заменили. Портрет новой роли:" },
+      { "t": "ul", "x": [
+        "строит процессы, а не обходит задачи;",
+        "читает ML-сигналы и понимает их ограничения;",
+        "говорит с инженерией на равных;",
+        "несёт ответственность за trade-off «scope — срок — качество»."
+      ] },
+      { "t": "p", "x": "📈 Требования вырастут. Технические навыки у PM уже сейчас не роскошь. Дальше — больше: AI внедряется в бизнес на каждом этапе, ML-модели стоят в каждом процессе. Рынок навыков растёт, технологии появляются быстрее, чем успеваешь обновлять резюме. PM без data-грамотности станет тем самым «человеком со статусами» — только с новым инструментом." },
+      { "t": "p", "x": "🏋️ И главное: с приходом AI с людей начали требовать больше. Во всех сферах. Один человек теперь должен выдавать объём целого отдела — особенно в ИТ. PM с AI — это аналитик, отчётность, половина data scientist и переговорщик в одном лице. Планка поднялась для всех, не только для PM." },
+      { "t": "p", "x": "🎯 Что качать уже сейчас: процессы, данные, инженерный кругозор, переговоры, работу с AI и умение применять ML в работе менеджера — понимать, куда его можно встроить в процесс SDLC. Ответственность не автоматизируется — и именно она будет в дефиците." },
+      { "t": "p", "x": "ИИ не заменяет того, кто отвечает. Он усиливает того, кто умеет строить процессы. Обратный найм придёт именно за такими." },
+      { "t": "p", "x": "А вы уже видите первые сигналы обратного найма — или пока только оптимизацию?" }
+    ]
+  },
+  "en": {
+    "title": "Reverse hiring: who banks will look for instead of the “status person”",
+    "body": [
+      { "t": "p", "x": "In the article “AI will replace project managers” I described what happens when a company cuts the function, not the work. Continuing: who will hire whom back, and when." },
+      { "t": "p", "x": "⏳ When. Not tomorrow. My estimate is the second half of next year, closer to the end. And even that is not guaranteed. Everything depends on the market, geopolitics and new taxes. Tax decisions already take profit even from large corporations, so budgets for “reverse hiring” will be counted twice. Banks will return to the role not from awareness, but when they calculate the price of lost predictability: incidents, rework, missed time-to-market. The CJO question “why do only a few of a hundred initiatives reach production?” will one day be asked out loud." },
+      { "t": "p", "x": "🧬 Who they will look for. Not the “status person”. That is exactly who was replaced. The new role looks like this:" },
+      { "t": "ul", "x": [
+        "Builds processes instead of walking through tasks;",
+        "Reads ML signals and understands their limits;",
+        "Talks to engineering as an equal;",
+        "Owns the trade-off between scope, deadline and quality."
+      ] },
+      { "t": "p", "x": "📈 Requirements will grow. Technical skills for a PM are not a luxury today. They will matter even more. AI is being embedded into business at every stage, and ML models sit inside every process. The skills market grows, and new technologies appear faster than you can update your resume. A PM without data literacy will become that same “status person”, only with a new tool." },
+      { "t": "p", "x": "🏋️ And the main thing: with AI, companies started to demand more from people. In every field. One person now has to deliver the volume of a whole department, especially in IT. A PM with AI is an analyst, a reporting owner, half a data scientist and a negotiator in one person. The bar rose for everyone, not only for PMs." },
+      { "t": "p", "x": "🎯 I would build these skills right now: processes, data, engineering breadth, negotiation, working with AI, and knowing where ML fits into the SDLC and into a manager's daily work. Responsibility is not automated, and that is exactly what will be in short supply." },
+      { "t": "p", "x": "AI does not replace the person who is accountable. It amplifies the person who can build processes. Reverse hiring will come for exactly those people." },
+      { "t": "p", "x": "Do you already see the first signals of reverse hiring, or so far only optimization?" }
+    ]
+  }
+}

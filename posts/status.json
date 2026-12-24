@@ -1,0 +1,49 @@
+{
+  "id": "status",
+  "date": "2026-12-24",
+  "image": "posts/img/1796886015387.jpg",
+  "tags": ["TPM", "DeliveryManagement", "ProjectManagement", "FinTech", "stakeholders", "reporting", "leadership"],
+  "telegram": "https://t.me/multiverse_pm",
+  "ru": {
+    "title": "Статус, который дочитывают: отчётность для C-level как продукт",
+    "body": [
+      { "t": "p", "x": "Я видел статусы, которые дочитывают, и статусы, которые долистывают. Разница не в шрифте. Первые сделаны как продукт, вторые — как свалка работ." },
+      { "t": "p", "x": "🧠 У статуса есть пользователь. Это CJO или CEO, у которого 30 секунд между встречами. Сценарий: понять, где риск, и принять решение. Метрика успеха: решение принято, а не «прочитано». Если статус не ведёт к решению — это шум, каким бы красивым он ни был." },
+      { "t": "p", "x": "📄 Одна страница. Не потому что лень, а потому что уважение к сценарию:" },
+      { "t": "ul", "x": [
+        "3–5 строк: где мы против плана — предсказуемость, не velocity;",
+        "честные красные: что под риском и почему, в деньгах и сроках;",
+        "решение, которое нужно от читателя;",
+        "зелёное — коротко, без героизма."
+      ] },
+      { "t": "p", "x": "🔴 Красный — не признание, а сигнал. В финале сезона 1 я писал про управление по исключениям: я иду к красным. Наверх — то же: C-level не нужны все задачи, ему нужны исключения и цена. Если наказывать за красное, получишь зелёный фасад и реальные пожары — Гудхарт в чистом виде. Красный с планом, показанный рано, дешевле зелёного с сюрпризом." },
+      { "t": "p", "x": "🎯 Решение вместо перечня. «Сделано X, в работе Y» — перечень работ. C-level читает другое: «что тебе нужно от меня?» Каждый статус заканчивается запросом: утверди trade-off, сними блокер, выбери между scope и датой. Нет запроса — это FYI, и ему место на дашборде, а не в письме." },
+      { "t": "p", "x": "🤖 Факты — машине, смысл — человеку. Цифры и метрики собирает автоматика, я формулирую риск и решение. Машина даёт числа, человек — ответственность. Та же граница, что в статье про ИИ-рутину." },
+      { "t": "p", "x": "🧪 Проверяю статус как продукт: читатель принимает решение за минуту? Он спрашивает про красные, а не «что значит эта строка»? Если статус порождает вопросы про форму — продукт плохой." },
+      { "t": "p", "x": "Помните вопрос CJO «почему из сотни инициатив до прода доезжают единицы?» Он звучит, когда статусы не отвечают на него. Статус-продукт отвечает: вот воронка, вот где теряем, вот решение." },
+      { "t": "p", "x": "Статус — не отчёт о работе. Это интерфейс для решений." },
+      { "t": "p", "x": "А ваш статус заканчивается решением — или перечнем работ?" }
+    ]
+  },
+  "en": {
+    "title": "A status that gets read to the end: C-level reporting as a product",
+    "body": [
+      { "t": "p", "x": "I have seen statuses that people read to the end, and statuses that people scroll past. The difference is not the font. The first are built like a product, the second like a dump of work." },
+      { "t": "p", "x": "🧠 A status has a user. It is the CJO or CEO with 30 seconds between meetings. The use case: understand where the risk is and make a decision. The success metric: a decision made, not “read”. If a status does not lead to a decision, it is noise, however beautiful it is." },
+      { "t": "p", "x": "📄 One page. Not because of laziness, but out of respect for the use case:" },
+      { "t": "ul", "x": [
+        "3–5 lines: where we are against plan, predictability not velocity;",
+        "Honest reds: what is at risk and why, in money and dates;",
+        "The decision you need from the reader;",
+        "Green kept short, no heroics."
+      ] },
+      { "t": "p", "x": "🔴 Red is not a confession, it is a signal. In the season 1 finale I wrote about management by exception: I go to the reds. Upward it is the same: C-level does not need every task, they need the exceptions and the price. If you punish red, you get a green facade and real fires, Goodhart in pure form. A red with a plan, shown early, is cheaper than a green with a surprise." },
+      { "t": "p", "x": "🎯 A decision instead of a list. “Done X, in progress Y” is a list of work. C-level reads something else: “what do you need from me?” Every status ends with an ask: approve the trade-off, remove the blocker, choose between scope and date. No ask means it is an FYI, and it belongs on a dashboard, not in an email." },
+      { "t": "p", "x": "🤖 Facts to the machine, meaning to the human. Automation collects the numbers and metrics, I formulate the risk and the decision. The machine gives numbers, the human gives accountability. The same boundary as in the article about AI routine." },
+      { "t": "p", "x": "🧪 I test the status like a product. Does the reader make a decision in a minute? Do they ask about the reds, not “what does this line mean?” If a status produces questions about the form, the product is bad." },
+      { "t": "p", "x": "Remember the CJO question “why do only a few of a hundred initiatives reach production?” It gets asked when statuses do not answer it. A status-as-product answers it. Here is the funnel, here is where we lose, here is the decision." },
+      { "t": "p", "x": "A status is not a work report. It is an interface for decisions." },
+      { "t": "p", "x": "Does your status end with a decision, or with a list of work?" }
+    ]
+  }
+}
