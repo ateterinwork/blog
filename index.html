@@ -2,7 +2,7 @@
 <html lang="en" data-theme="terminal">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Multiverse PM in Fintech — delivery, engineering & business</title>
 <meta name="description" id="metaDesc" content="At the intersection of engineering and business. How to manage technical projects, understand developers and talk to business.">
 <meta name="theme-color" id="metaTheme" content="#0a0f0c">
@@ -10,6 +10,14 @@
 <meta property="og:description" content="At the intersection of engineering and business. How to manage technical projects, understand developers and talk to business.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="hero.png">
+<!-- PWA -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Multiverse PM">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a0f0c'/%3E%3Cpath d='M14 20l12 12-12 12' stroke='%2341e08b' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M34 44h16' stroke='%2341e08b' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -77,7 +85,7 @@ html[data-theme="light"]{
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 html.lock{overflow:hidden}
-body{font-family:var(--font-body);font-size:var(--fs);line-height:1.6;color:var(--text);background:var(--bg);min-height:100vh;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;transition:background-color .35s,color .35s}
+body{font-family:var(--font-body);font-size:var(--fs);line-height:1.6;color:var(--text);background:var(--bg);min-height:100vh;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;transition:background-color .35s,color .35s;padding-bottom:env(safe-area-inset-bottom)}
 body::before{content:"";position:fixed;inset:0;background:var(--bg-fx);pointer-events:none;z-index:0}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;opacity:var(--grain);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E")}
 main,footer{position:relative;z-index:1}
@@ -266,6 +274,16 @@ html[data-theme="terminal"] .sec h2::before{content:"❯ ";color:var(--accent)}
 .modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid var(--border)}
 .modal-nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap}
 .copy.ok{border-color:var(--ok);color:var(--ok)}
+/* ============ TOASTS (PWA) ============ */
+.toasts{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:120;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:min(94vw,560px)}
+.toast{pointer-events:auto;display:flex;gap:10px;align-items:center;background:var(--bg-elev);border:1px solid var(--border-strong);border-radius:var(--btn-r);padding:10px 14px;font:600 12.5px var(--font-mono);color:var(--text);box-shadow:var(--lift);animation:toastIn .3s cubic-bezier(.2,.7,.3,1) both;width:100%}
+.toast>span{flex:1;line-height:1.45}
+.toast .ic{color:var(--accent-3);flex:none}
+.toast.warn .ic{color:var(--accent-2)}
+.toast.err .ic{color:var(--danger)}
+.toast.ok .ic{color:var(--ok)}
+.toast.out{opacity:0;transform:translateY(8px);transition:.25s}
+@keyframes toastIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 /* ============ FOOTER ============ */
 .site-footer{margin-top:64px;border-top:1px solid var(--border)}
 .foot-in{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding-top:20px;padding-bottom:44px}
@@ -317,7 +335,7 @@ html[data-theme="terminal"] .sec h2::before{content:"❯ ";color:var(--accent)}
 /* ============ PRINT ============ */
 @media print{
   html[data-theme]{--bg:#fff;--bg-elev:#fff;--bg-inset:#fff;--text:#111;--muted:#333;--faint:#555;--accent:#1a4fd6;--accent-2:#8a5f0a;--accent-3:#0d6b4c;--ok:#0d6b4c;--border:#bbb;--border-strong:#999;--header-bg:#fff;--grain:0;--li:"•";--fs:12px;--font-body:"Inter",system-ui,sans-serif;--font-head:var(--font-body);--pill-r:4px;--card-r:6px}
-  body::before,body::after,.progress,.controls,.nav,.cursor,.top-btn,.foot-links a,.dots,.modal,.pager,.hero-art,.post-cover,.skel,.contact-primary,.tag-filter,.tag-toggle{display:none!important}
+  body::before,body::after,.progress,.controls,.nav,.cursor,.top-btn,.foot-links a,.dots,.modal,.pager,.hero-art,.post-cover,.skel,.contact-primary,.tag-filter,.tag-toggle,.toasts{display:none!important}
   .site-header{position:static;border:none;backdrop-filter:none;box-shadow:none}
   .brand-path,.m-cli{display:none!important}
   .brand-name,.m-at{display:inline!important}
@@ -360,6 +378,7 @@ html[data-theme="terminal"] .sec h2::before{content:"❯ ";color:var(--accent)}
         <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
         <button type="button" data-set-lang="ru" aria-pressed="false">RU</button>
       </div>
+      <button type="button" class="btn" id="installBtn" hidden title="Install as app" aria-label="Install as app" data-i18n-title="installT" data-i18n-aria="installT"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 8v6"/><polyline points="9 11 12 14 15 11"/><line x1="10" y1="18" x2="14" y2="18"/></svg><span class="btn-label" data-i18n="install">Install</span></button>
       <a class="btn btn-primary" href="https://t.me/multiverse_pm" target="_blank" rel="noopener noreferrer" title="Subscribe on Telegram" aria-label="Subscribe on Telegram" data-i18n-title="subscribeT" data-i18n-aria="subscribeT"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg><span class="btn-label" data-i18n="subscribe">Subscribe</span></a>
       <button type="button" class="btn" id="printBtn" title="Print or save as PDF" aria-label="Print or save as PDF" data-i18n-title="printT" data-i18n-aria="printT"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
     </div>
@@ -389,13 +408,14 @@ html[data-theme="terminal"] .sec h2::before{content:"❯ ";color:var(--accent)}
   </div>
 </div>
 
+<div class="toasts" id="toasts"></div>
 <div class="sr" aria-live="polite" id="live"></div>
 
 <script>
 "use strict";
 /* ---------- constants ---------- */
 const CHANNEL = 'https://t.me/multiverse_pm';
-const PAGE_SIZE = 8;
+const PAGE_SIZE = 4;
 const TOP_TAGS = 6;
 const svg = p => '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
 const I = {
@@ -415,7 +435,10 @@ const I = {
   user: svg('<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>'),
   list: svg('<line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>'),
   filter: svg('<polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>'),
-  hash: svg('<line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/>')
+  hash: svg('<line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/>'),
+  wifi: svg('<path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/>'),
+  wifioff: svg('<line x1="1" y1="1" x2="23" y2="23"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/><path d="M10.71 5.05A16 16 0 0 1 22.58 9"/><path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/>'),
+  refresh: svg('<polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>')
 };
 /* ---------- UI strings ---------- */
 const UI = {
@@ -439,7 +462,10 @@ const UI = {
     allTags:"All",filterEmpty:"No posts with this tag.",resetFilter:"Reset filter",
     skipped:"Skipped (file missing or invalid):",position:"position",
     moreTpl:"+{n} more",collapse:"Collapse",showAllTags:"Show all tags",collapseTags:"Collapse tag list",
-    topTags:"top 8 by usage",tagsTotal:"tags total"},
+    install:"Install",installT:"Install as app",installed:"App installed",
+    updateAvail:"A new version is available",updateNow:"Update",
+    offlineMsg:"Offline — showing saved posts",onlineMsg:"Back online",
+    iosHint:"iOS: tap Share → “Add to Home Screen” to install the app",dismiss:"Close"},
   ru:{nav:{posts:"Посты",about:"О канале",subscribe:"Подписка"},
     subscribe:"Подписаться",subscribeT:"Подписаться на Telegram-канал",readPosts:"Читать посты",printT:"Распечатать или сохранить в PDF",
     themeT:{terminal:"Тема Terminal",dark:"Тёмная тема",light:"Светлая тема"},
@@ -460,7 +486,10 @@ const UI = {
     allTags:"Все",filterEmpty:"Нет постов с этим тегом.",resetFilter:"Сбросить фильтр",
     skipped:"Пропущены (файл не найден или повреждён):",position:"позиция",
     moreTpl:"Ещё {n}",collapse:"Свернуть",showAllTags:"Показать все теги",collapseTags:"Свернуть список тегов",
-    topTags:"топ-8 по частоте",tagsTotal:"тегов всего"}
+    install:"Установить",installT:"Установить как приложение",installed:"Приложение установлено",
+    updateAvail:"Доступна новая версия",updateNow:"Обновить",
+    offlineMsg:"Нет сети — показаны сохранённые посты",onlineMsg:"Снова в сети",
+    iosHint:"iOS: нажмите «Поделиться» → «На экран “Домой”», чтобы установить приложение",dismiss:"Закрыть"}
 };
 /* ---------- state ---------- */
 const store = {
@@ -501,6 +530,28 @@ const pad2 = n => String(n).padStart(2,'0');
 function escHTML(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function escAttr(s){return escHTML(s);}
 function escXML(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+/* ---------- toasts ---------- */
+function toast(msg, kind, actionLabel, actionFn, sticky){
+  const box = document.getElementById('toasts');
+  const el = document.createElement('div');
+  el.className = 'toast'+(kind?' '+kind:'');
+  const icon = kind==='err'||kind==='warn' ? I.wifioff : kind==='ok' ? I.wifi : I.refresh;
+  el.innerHTML = icon+'<span>'+escHTML(msg)+'</span>';
+  let t = null;
+  function remove(){ el.classList.add('out'); setTimeout(()=>el.remove(),260); if(t) clearTimeout(t); }
+  if(actionLabel){
+    const b = document.createElement('button'); b.type='button'; b.className='btn btn-sm'; b.textContent=actionLabel;
+    b.addEventListener('click',()=>{ if(actionFn) actionFn(); remove(); });
+    el.appendChild(b);
+  }
+  const close = document.createElement('button'); close.type='button'; close.className='btn btn-sm'; close.textContent='✕';
+  close.setAttribute('aria-label', ui().dismiss); close.title = ui().dismiss;
+  close.addEventListener('click', remove);
+  el.appendChild(close);
+  box.appendChild(el);
+  if(!sticky) t = setTimeout(remove, 4200);
+  return {remove, el};
+}
 /* ---------- tags ---------- */
 function tagsOf(p){return Array.isArray(p.tags)?p.tags:[];}
 function tagStats(){
@@ -614,7 +665,6 @@ function postsSectionBody(){
   return '<p class="order-note">'+I.list+'<span>'+escHTML(u.orderNote)+' <b>'+escHTML(u.orderFile)+'</b></span></p>'
     +'<div class="tag-filter" id="tagFilter" role="group" aria-label="'+escAttr(u.topics)+'"></div><div id="postsZone"></div>';
 }
-/* --- блок хештегов ПЕРЕД списком статей: топ-8 + раскрытие --- */
 function renderTagFilter(){
   const box = document.getElementById('tagFilter');
   if(!box) return;
@@ -630,7 +680,6 @@ function renderTagFilter(){
   }
   box.innerHTML = html;
 }
-/* --- блок хештегов ПОСЛЕ списка статей (в «О канале»): топ-8 + раскрытие --- */
 function aboutTagsHTML(){
   const u = ui(), stats = tagStats();
   if(!stats.length) return '<div class="stack" id="aboutTags"><span class="stack-l">'+escHTML(u.topics)+':</span><span class="tag">…</span></div>';
@@ -769,7 +818,7 @@ function focusToggle(block){
   const el=scope.querySelector('[data-tags-toggle="'+block+'"]');
   if(el) el.focus();
 }
-/* ---------- loading: порядок берётся из index.json и НЕ меняется ---------- */
+/* ---------- loading ---------- */
 async function fetchJSON(url){
   const r = await fetch(url,{cache:'no-cache'});
   if(!r.ok) throw new Error(url+' → HTTP '+r.status);
@@ -826,7 +875,7 @@ async function loadPosts(){
       ids.add(p.id); ok.push(p);
     });
     if(!ok.length) throw new Error('ни один файл статьи не загрузился ('+order.length+' записей в index.json)');
-    POSTS = ok;                       /* ← порядок массива index.json сохранён как есть */
+    POSTS = ok;
     state.skipped = failed;
     state.postsStatus = 'ready';
     if(state.tag && !POSTS.some(p=>tagsOf(p).indexOf(state.tag)!==-1)) state.tag='';
@@ -912,7 +961,6 @@ document.addEventListener('click',async e=>{
       state.aboutTagsExpanded = !state.aboutTagsExpanded;
       renderAbout(true); syncTagChips(); focusToggle('about');
     }
-    live.textContent = (block==='filter'?state.tagsExpanded:state.aboutTagsExpanded) ? ui().showAllTags : ui().collapseTags;
     return;
   }
   const tagBtn = e.target.closest('[data-tag]');
@@ -1002,10 +1050,57 @@ function setLang(l){
 themeBtns.forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.setTheme)));
 langBtns.forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.setLang)));
 document.getElementById('printBtn').addEventListener('click',()=>window.print());
+/* ---------- PWA: install, offline, updates ---------- */
+function pwaInit(){
+  const installBtn = document.getElementById('installBtn');
+  let deferred = null;
+  const standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(!standalone) installBtn.hidden=false;});
+  window.addEventListener('appinstalled',()=>{installBtn.hidden=true;toast(ui().installed,'ok');});
+  installBtn.addEventListener('click',async()=>{
+    if(!deferred){installBtn.hidden=true;return;}
+    deferred.prompt();
+    const res = await deferred.userChoice;
+    if(res && res.outcome==='accepted') installBtn.hidden=true;
+    deferred=null;
+  });
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  if(isIOS && !standalone && !store.get('mp-ios-hint')){
+    setTimeout(()=>{store.set('mp-ios-hint','1');toast(ui().iosHint,'info',null,null,true);},1200);
+  }
+  let offlineToast = null;
+  window.addEventListener('offline',()=>{if(!offlineToast) offlineToast = toast(ui().offlineMsg,'warn',null,null,true);});
+  window.addEventListener('online',()=>{if(offlineToast){offlineToast.remove();offlineToast=null;} toast(ui().onlineMsg,'ok');});
+  if('serviceWorker' in navigator){
+    let updateToast = null;
+    const showUpdate = reg=>{
+      if(updateToast) return;
+      updateToast = toast(ui().updateAvail,'info',ui().updateNow,()=>{
+        navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload(),{once:true});
+        if(reg.waiting) reg.waiting.postMessage({type:'SKIP_WAITING'});
+      },true);
+    };
+    window.addEventListener('load',()=>{
+      navigator.serviceWorker.register('sw.js').then(reg=>{
+        if(reg.waiting && navigator.serviceWorker.controller) showUpdate(reg);
+        reg.addEventListener('updatefound',()=>{
+          const nw = reg.installing; if(!nw) return;
+          nw.addEventListener('statechange',()=>{
+            if(nw.state==='installed' && navigator.serviceWorker.controller) showUpdate(reg);
+          });
+        });
+      }).catch(err=>{if(window.console) console.warn('[pwa] SW register failed:',err);});
+    });
+    navigator.serviceWorker.addEventListener('message',e=>{
+      if(e.data && e.data.type==='SW_ACTIVATED' && updateToast){updateToast.remove();updateToast=null;}
+    });
+  }
+}
 /* ---------- init ---------- */
 setTheme(state.theme);
 render();
 loadPosts();
+pwaInit();
 </script>
 </body>
 </html>
