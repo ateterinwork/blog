@@ -83,7 +83,7 @@ html[data-theme="light"]{
 }
 /* ============ BASE ============ */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;--hh:64px}
 html.lock{overflow:hidden}
 body{font-family:var(--font-body);font-size:var(--fs);line-height:1.6;color:var(--text);background:var(--bg);min-height:100vh;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;transition:background-color .35s,color .35s;padding-bottom:env(safe-area-inset-bottom)}
 body::before{content:"";position:fixed;inset:0;background:var(--bg-fx);pointer-events:none;z-index:0}
@@ -106,7 +106,7 @@ ul{list-style:none}
 .progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:90;background:linear-gradient(90deg,var(--accent),var(--accent-2));transform:scaleX(0);transform-origin:0 50%}
 .site-header{position:sticky;top:0;z-index:50;background:var(--header-bg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--border);transition:background-color .35s,border-color .35s,box-shadow .3s}
 .site-header.scrolled{box-shadow:var(--header-shadow)}
-.header-in{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.header-in{display:flex;align-items:center;gap:14px;row-gap:8px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
 .dots{display:none;gap:6px;margin-right:2px}
 .dots i{width:10px;height:10px;border-radius:50%;display:block}
@@ -121,13 +121,13 @@ html[data-theme="terminal"] .m-at{display:none}
 html[data-theme="terminal"] .brand-path{display:inline}
 html[data-theme="terminal"] .brand-name{display:none}
 .brand-name{font:600 14px var(--font-head);white-space:nowrap}
-.nav{display:flex;gap:12px;margin-left:6px}
+.nav{display:flex;gap:10px;margin-left:4px}
 .nav a{position:relative;font:500 12.5px var(--font-mono);letter-spacing:.02em;color:var(--muted);padding:6px 1px;transition:color .2s}
 .nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:2px;background:var(--accent);transition:right .25s}
 .nav a:hover{color:var(--text)}
 .nav a.on{color:var(--accent)}
 .nav a.on::after,.nav a:hover::after{right:0}
-.controls{margin-left:auto;display:flex;align-items:center;gap:10px}
+.controls{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .seg{display:flex;gap:3px;padding:3px;background:var(--bg-elev);border:1px solid var(--border);border-radius:var(--btn-r);transition:background-color .3s,border-color .3s}
 .seg button{border:0;background:transparent;color:var(--muted);width:32px;height:30px;display:grid;place-items:center;border-radius:calc(var(--btn-r) - 3px);cursor:pointer;transition:background-color .2s,color .2s}
 .seg button:hover{color:var(--text)}
@@ -138,6 +138,9 @@ html[data-theme="terminal"] .brand-name{display:none}
 .btn-primary{background:var(--accent);border-color:var(--accent);color:var(--sel-fg)}
 .btn-primary .ic{color:inherit}
 .btn-primary:hover{color:var(--sel-fg);border-color:var(--accent);filter:brightness(1.07);transform:translateY(-1px);box-shadow:var(--lift)}
+.btn-cv{border-color:var(--border-strong);color:var(--accent-2)}
+.btn-cv .ic{color:var(--accent-2)}
+.btn-cv:hover{border-color:var(--accent-2);color:var(--accent-2);background:var(--accent-2-soft);transform:translateY(-1px)}
 .btn-big{padding:12px 18px;font-size:14px}
 .btn:disabled{opacity:.4;cursor:default;transform:none;box-shadow:none}
 /* ============ HERO ============ */
@@ -171,7 +174,7 @@ html[data-theme="terminal"] .cursor{display:inline-block}
 .hero-fallback svg{width:70%;height:auto}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 /* ============ SECTIONS ============ */
-.sec,#top{scroll-margin-top:96px}
+.sec,#top{scroll-margin-top:calc(var(--hh,64px) + 26px)}
 .sec{margin-top:56px}
 .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:10px}
 .sec-head::after{content:"";flex:1;height:1px;background:var(--border);align-self:center}
@@ -291,9 +294,11 @@ html[data-theme="terminal"] .sec h2::before{content:"❯ ";color:var(--accent)}
 .foot-links{display:flex;align-items:center;gap:8px}
 .foot-links a{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--border);border-radius:var(--btn-r);background:var(--bg-elev);color:var(--muted);transition:border-color .2s,color .2s}
 .foot-links a:hover{border-color:var(--accent);color:var(--accent)}
-.mini-links{display:flex;gap:8px;margin-top:12px}
-.mini-links a{width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--border);border-radius:var(--btn-r);background:var(--bg-inset);color:var(--muted);transition:border-color .2s,color .2s}
-.mini-links a:hover{border-color:var(--accent);color:var(--accent)}
+.mini-links{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.mini-links a{width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--border);border-radius:var(--btn-r);background:var(--bg-inset);color:var(--muted);transition:border-color .2s,color .2s,transform .18s}
+.mini-links a:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+.mini-links a.cv-link{color:var(--accent-2)}
+.mini-links a.cv-link:hover{border-color:var(--accent-2);color:var(--accent-2)}
 /* ============ MOTION ============ */
 .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.2,.7,.3,1),transform .6s cubic-bezier(.2,.7,.3,1),background-color .3s,border-color .3s;transition-delay:var(--d,0ms)}
 .reveal.in{opacity:1;transform:none}
@@ -380,6 +385,7 @@ html[data-theme="terminal"] .sec h2::before{content:"❯ ";color:var(--accent)}
       </div>
       <button type="button" class="btn" id="installBtn" hidden title="Install as app" aria-label="Install as app" data-i18n-title="installT" data-i18n-aria="installT"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 8v6"/><polyline points="9 11 12 14 15 11"/><line x1="10" y1="18" x2="14" y2="18"/></svg><span class="btn-label" data-i18n="install">Install</span></button>
       <a class="btn btn-primary" href="https://t.me/multiverse_pm" target="_blank" rel="noopener noreferrer" title="Subscribe on Telegram" aria-label="Subscribe on Telegram" data-i18n-title="subscribeT" data-i18n-aria="subscribeT"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg><span class="btn-label" data-i18n="subscribe">Subscribe</span></a>
+      <a class="btn btn-cv" id="cvBtn" href="https://ateterinwork.github.io/cv_/" target="_blank" rel="noopener noreferrer" title="CV / Resume" aria-label="CV / Resume" data-i18n-title="cvT" data-i18n-aria="cvT"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg><span class="btn-label" data-i18n="cv">CV</span></a>
       <button type="button" class="btn" id="printBtn" title="Print or save as PDF" aria-label="Print or save as PDF" data-i18n-title="printT" data-i18n-aria="printT"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
     </div>
   </div>
@@ -390,7 +396,7 @@ html[data-theme="terminal"] .sec h2::before{content:"❯ ";color:var(--accent)}
     <div class="nojs">
       <p><strong>Multiverse PM in Fintech</strong></p>
       <p style="margin-top:8px">At the intersection of engineering and business. / На стыке инженерии и бизнеса.</p>
-      <p style="margin-top:8px">Enable JavaScript to read the archive / Включите JavaScript для чтения архива. · <a href="https://t.me/multiverse_pm">t.me/multiverse_pm</a></p>
+      <p style="margin-top:8px">Enable JavaScript to read the archive / Включите JavaScript для чтения архива. · <a href="https://t.me/multiverse_pm">t.me/multiverse_pm</a> · <a href="https://ateterinwork.github.io/cv_/">CV</a></p>
     </div>
   </noscript>
 </main>
@@ -415,7 +421,8 @@ html[data-theme="terminal"] .sec h2::before{content:"❯ ";color:var(--accent)}
 "use strict";
 /* ---------- constants ---------- */
 const CHANNEL = 'https://t.me/multiverse_pm';
-const PAGE_SIZE = 4;
+const CV_URL  = 'https://ateterinwork.github.io/cv_/';
+const PAGE_SIZE = 8;
 const TOP_TAGS = 6;
 const svg = p => '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
 const I = {
@@ -424,6 +431,7 @@ const I = {
   globe: svg('<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>'),
   linkedin: svg('<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4V9h4v1.5A6 6 0 0 1 16 8z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>'),
   mail: svg('<rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/>'),
+  cv: svg('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/>'),
   down: svg('<line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/>'),
   up: svg('<line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/>'),
   left: svg('<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>'),
@@ -444,6 +452,7 @@ const I = {
 const UI = {
   en:{nav:{posts:"Posts",about:"About",subscribe:"Subscribe"},
     subscribe:"Subscribe",subscribeT:"Subscribe on Telegram",readPosts:"Read posts",printT:"Print or save as PDF",
+    cv:"CV",cvT:"CV / Resume",
     themeT:{terminal:"Terminal theme",dark:"Dark theme",light:"Light theme"},
     themeGroup:"Color theme",langGroup:"Language",sectionsNav:"Sections",top:"Back to top",
     close:"Close",prev:"Previous",next:"Next",openTg:"Open in Telegram",copyLink:"Copy article link",linkCopied:"Link copied",
@@ -468,6 +477,7 @@ const UI = {
     iosHint:"iOS: tap Share → “Add to Home Screen” to install the app",dismiss:"Close"},
   ru:{nav:{posts:"Посты",about:"О канале",subscribe:"Подписка"},
     subscribe:"Подписаться",subscribeT:"Подписаться на Telegram-канал",readPosts:"Читать посты",printT:"Распечатать или сохранить в PDF",
+    cv:"CV",cvT:"CV / Резюме",
     themeT:{terminal:"Тема Terminal",dark:"Тёмная тема",light:"Светлая тема"},
     themeGroup:"Цветовая тема",langGroup:"Язык",sectionsNav:"Разделы",top:"Наверх",
     close:"Закрыть",prev:"Предыдущая",next:"Следующая",openTg:"Открыть в Telegram",copyLink:"Скопировать ссылку на статью",linkCopied:"Ссылка скопирована",
@@ -504,6 +514,7 @@ const state = {
 };
 let POSTS = [];            /* порядок строго = порядок массива posts в index.json */
 let lastFocus = null;
+let lastHH = 0;
 const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const THEME_COLOR = {terminal:'#0a0f0c',dark:'#0e131b',light:'#f6f5f1'};
 const app = document.getElementById('app');
@@ -649,6 +660,7 @@ function heroHTML(){
     +'<div class="contacts">'
     +'<a class="contact contact-primary" href="'+CHANNEL+'" target="_blank" rel="noopener noreferrer">'+I.send+'<span>'+escHTML(u.subscribe)+'</span></a>'
     +'<a class="contact" href="#posts">'+I.down+'<span>'+escHTML(u.readPosts)+'</span></a>'
+    +'<a class="contact" href="'+CV_URL+'" target="_blank" rel="noopener noreferrer">'+I.cv+'<span>'+escHTML(u.cv)+'</span></a>'
     +'<a class="contact" href="https://www.linkedin.com/in/andrew-teterin-tpm" target="_blank" rel="noopener noreferrer">'+I.linkedin+'<span>in/andrew-teterin-tpm</span></a>'
     +'</div></div>'
     +'<figure class="hero-art"><div class="hero-art-bar"><i></i><i></i><i></i><span>~/multiverse_pm/hero.png</span></div>'
@@ -753,6 +765,7 @@ function aboutHTML(){
     +'<a href="https://t.me/TeterinAndrey" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram">'+I.send+'</a>'
     +'<a href="https://www.linkedin.com/in/andrew-teterin-tpm" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">'+I.linkedin+'</a>'
     +'<a href="mailto:ateterin.work@gmail.com" aria-label="Email" title="Email">'+I.mail+'</a>'
+    +'<a class="cv-link" href="'+CV_URL+'" target="_blank" rel="noopener noreferrer" aria-label="'+escAttr(u.cvT)+'" title="'+escAttr(u.cvT)+'">'+I.cv+'</a>'
     +'</div></div></div>'+metrics;
 }
 function renderAbout(instant){
@@ -1014,6 +1027,7 @@ function initReveal(){
 }
 function onScroll(){
   const y = window.scrollY, hh = header.offsetHeight;
+  if(hh !== lastHH){ lastHH = hh; document.documentElement.style.setProperty('--hh', hh+'px'); }
   const doc = document.documentElement;
   const max = Math.max(1, doc.scrollHeight - window.innerHeight);
   progress.style.transform = 'scaleX('+Math.min(1,y/max)+')';
@@ -1041,6 +1055,7 @@ function setTheme(t){
   store.set('cv-theme',t);
   themeBtns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.setTheme===t)));
   metaTheme.content = THEME_COLOR[t];
+  queueScroll();
 }
 function setLang(l){
   state.lang=l;
@@ -1055,13 +1070,16 @@ function pwaInit(){
   const installBtn = document.getElementById('installBtn');
   let deferred = null;
   const standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
-  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(!standalone) installBtn.hidden=false;});
-  window.addEventListener('appinstalled',()=>{installBtn.hidden=true;toast(ui().installed,'ok');});
+  window.addEventListener('beforeinstallprompt',e=>{
+    e.preventDefault(); deferred=e;
+    if(!standalone){ installBtn.hidden=false; queueScroll(); }
+  });
+  window.addEventListener('appinstalled',()=>{installBtn.hidden=true;queueScroll();toast(ui().installed,'ok');});
   installBtn.addEventListener('click',async()=>{
-    if(!deferred){installBtn.hidden=true;return;}
+    if(!deferred){installBtn.hidden=true;queueScroll();return;}
     deferred.prompt();
     const res = await deferred.userChoice;
-    if(res && res.outcome==='accepted') installBtn.hidden=true;
+    if(res && res.outcome==='accepted'){installBtn.hidden=true;queueScroll();}
     deferred=null;
   });
   const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
