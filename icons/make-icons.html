@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multiverse PM — генератор иконок PWA</title>
+<style>
+body{background:#0a0f0c;color:#d9e4dc;font:14px/1.6 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;margin:0;padding:32px}
+h1{font-size:20px;color:#41e08b;margin:0 0 6px}
+p{color:#8ba295;max-width:70ch}
+.row{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;margin-top:20px}
+.cell{border:1px solid #2c4434;border-radius:8px;padding:14px;background:#0f1512;text-align:center}
+.cell canvas{display:block;margin:0 auto 10px;background:#0c110e;border-radius:6px}
+.cell b{display:block;font-size:12px;margin-bottom:10px}
+button{background:#41e08b;border:0;color:#06130b;font:700 13px inherit;font-family:inherit;padding:9px 14px;border-radius:7px;cursor:pointer}
+button:hover{filter:brightness(1.08)}
+button.ghost{background:transparent;color:#41e08b;border:1px solid #41e08b}
+.actions{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap}
+code{color:#59c2ff}
+</style>
+</head>
+<body>
+<h1>&gt;_ Генератор иконок PWA</h1>
+<p>Рисует логотип на canvas и отдаёт PNG нужных размеров. Скачайте файлы и положите в папку <code>icons/</code> рядом с <code>index.html</code> (имена уже правильные).</p>
+<div class="row" id="row"></div>
+<div class="actions">
+  <button id="all">Скачать все (4 файла)</button>
+  <button class="ghost" id="reload">Перерисовать</button>
+</div>
+<p style="margin-top:22px">Проверка установки: DevTools → Application → Manifest → «Install». Для гарантированного install-промпта Chrome нужны PNG 192 и 512 — они здесь есть.</p>
+<script>
+const JOBS = [
+  {name:'icon-192.png',        size:192, maskable:false, radius:.1875},
+  {name:'icon-512.png',        size:512, maskable:false, radius:.1875},
+  {name:'icon-maskable-512.png',size:512, maskable:true,  radius:0},
+  {name:'apple-touch-icon.png',size:180, maskable:false, radius:.22}
+];
+function roundRect(x, X, Y, W, H, R){
+  x.beginPath();
+  if (x.roundRect) { x.roundRect(X, Y, W, H, R); return; }
+  x.moveTo(X+R, Y); x.arcTo(X+W, Y, X+W, Y+H, R); x.arcTo(X+W, Y+H, X, Y+H, R);
+  x.arcTo(X, Y+H, X, Y, R); x.arcTo(X, Y, X+W, Y, R); x.closePath();
+}
+function draw(size, maskable, radius){
+  const c = document.createElement('canvas'); c.width = c.height = size;
+  const x = c.getContext('2d');
+  x.fillStyle = '#0a0f0c';
+  roundRect(x, 0, 0, size, size, size*radius); x.fill();
+  const k = (size/512) * (maskable ? .78 : 1);   /* maskable: контент в safe-zone */
+  x.save(); x.translate(size/2, size/2); x.scale(k, k); x.translate(-256, -256);
+  x.strokeStyle = '#41e08b';
+  x.globalAlpha = .35; x.lineWidth = 18; x.beginPath(); x.arc(256,256,150,0,Math.PI*2); x.stroke();
+  x.globalAlpha = .6;  x.lineWidth = 14; x.beginPath(); x.arc(256,256,110,0,Math.PI*2); x.stroke();
+  x.globalAlpha = 1;   x.lineWidth = 34; x.lineCap = 'round'; x.lineJoin = 'round';
+  x.beginPath(); x.moveTo(176,196); x.lineTo(260,280); x.lineTo(176,364); x.stroke();
+  x.beginPath(); x.moveTo(286,364); x.lineTo(382,364); x.stroke();
+  x.restore();
+  return c;
+}
+function render(){
+  const row = document.getElementById('row'); row.innerHTML = '';
+  JOBS.forEach(j => {
+    const cell = document.createElement('div'); cell.className = 'cell';
+    const canvas = draw(j.size, j.maskable, j.radius);
+    const view = document.createElement('canvas');
+    const vs = j.size > 200 ? 160 : Math.min(j.size, 120);
+    view.width = view.height = vs;
+    view.getContext('2d').drawImage(canvas, 0, 0, vs, vs);
+    const b = document.createElement('b'); b.textContent = j.name + ' · ' + j.size + 'px' + (j.maskable ? ' · maskable' : '');
+    const btn = document.createElement('button'); btn.textContent = 'Скачать';
+    btn.addEventListener('click', () => download(j.name, canvas));
+    cell.appendChild(view); cell.appendChild(b); cell.appendChild(btn);
+    row.appendChild(cell);
+  });
+}
+function download(name, canvas){
+  canvas.toBlob(blob => {
+    const u = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = u; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(u), 600);
+  }, 'image/png');
+}
+document.getElementById('all').addEventListener('click', () => {
+  JOBS.forEach((j, i) => setTimeout(() => download(j.name, draw(j.size, j.maskable, j.radius)), i * 350));
+});
+document.getElementById('reload').addEventListener('click', render);
+render();
+</script>
+</body>
+</html>
