@@ -1,0 +1,127 @@
+{
+  "id": "metodologiya-pod-zadachu-a-ne-pod-modu",
+  "date": "2026-12-29",
+  "image": "posts/img/1798563790713.png",
+  "tags": [
+    "DeliveryManagement",
+    "ProjectManagement",
+    "Fintech",
+    "AgileDelivery",
+    "Leadership"
+  ],
+  "telegram": "https://t.me/multiverse_pm",
+  "ru": {
+    "title": "Методология под задачу, а не под моду",
+    "body": [
+      {
+        "t": "p",
+        "x": "Три-четыре года назад я мог спорить о фреймворках часами. Сейчас перестал, потому что перестал считать это предметом гордости. Вопрос «какая методология правильная» я читаю как вопрос «какую работу вы собираетесь делать»."
+      },
+      {
+        "t": "p",
+        "x": "Именно об этом гудел рынок последние годы, Kanban против Scrum, сертифицированные роли, споры о том, что наконец внедрять. Сегодня в вакансиях по региону эти слова почти не встречаются. Просят другое. Предсказуемость поставки, управление зависимостями, поток, разговор со стейкхолдерами уровня C-level. Фреймворк вернулся в статус инструмента."
+      },
+      {
+        "t": "p",
+        "x": "В банковском и энтерпрайз-контексте чистого случая почти не бывает. В a top-4 private digital bank, где я работал, сосуществовали три контура, и каждый был по-своему прав."
+      },
+      {
+        "t": "p",
+        "x": "Как я это разбираю."
+      },
+      {
+        "t": "ul",
+        "x": [
+          "Проект имеет чёткие границы. Scope, срок, бюджет, критерии приёмки. Такой слой идёт по waterfall, и он нужен бизнесу, который мыслит вехами и деньгами.",
+          "Фича с проверяемым результатом живёт в Scrum. Итерация, демо, согласованное определение готовности, обратная связь от бизнеса каждые пару недель.",
+          "Поток без проекта (инциденты, мелкие доработки, регулярные регуляторные запросы) идёт по Kanban. WIP-лимиты там нужны не для красоты, чтобы очередь не превращалась в свалку, а человек не держал в руках семь начатых дел одновременно."
+        ]
+      },
+      {
+        "t": "quote",
+        "x": "Методология подбирается под тип работы, а не наоборот."
+      },
+      {
+        "t": "p",
+        "x": "Дальше работают простые триггеры. Есть жёсткая дата или контракт, значит планируем вехами. Результат можно показать пользователю, значит итерируемся. Работа повторяется, значит считаем поток, а не план."
+      },
+      {
+        "t": "p",
+        "x": "Что изменилось. Команды перестали обсуждать методологию и начали обсуждать сроки и зависимости, что куда полезнее. Отчётность для бизнеса осталась на его языке (вехи, риски, расходы), а команда не производит статусы ради статусов."
+      },
+      {
+        "t": "p",
+        "x": "Три вывода, которые у меня остались."
+      },
+      {
+        "t": "ul",
+        "x": [
+          "Методология не входит в профессиональную идентичность. Она в наборе инструментов, как метр или шканц.",
+          "Гибрид ломается не от смешения подходов, а когда у частей разное понимание слова «готово» и разные календари. Один definition of done, один календарь, одна точка правды для стейкхолдера.",
+          "Ценность руководителя доставки не внутри фреймворка, а в стыках. Там, где у одной команды waterfall, у другой итерации, а у третьей поток."
+        ]
+      },
+      {
+        "t": "p",
+        "x": "А как у вас? Если вы держите проектный слой и продуктовые команды одновременно, разделение контуров выдерживает или живёте в одном процессе и следите, чтобы не развалилось? Напишите в комментариях, любопытно сравнить."
+      }
+    ]
+  },
+  "en": {
+    "title": "Methodology for the task, not for the framework",
+    "body": [
+      {
+        "t": "p",
+        "x": "Three or four years ago I could argue about frameworks for hours. Now I don't, because I stopped seeing it as something to be proud of. I read the question \"which methodology is right\" as the question \"what kind of work are you planning to do\"."
+      },
+      {
+        "t": "p",
+        "x": "This is exactly what the market has been buzzing about in recent years: Kanban versus Scrum, certified roles, debates about what to roll out finally. Today these words almost never appear in job postings in the region. Employers ask for something else. Predictable delivery, dependency management, flow, conversations with C-level stakeholders. The framework has gone back to being a tool."
+      },
+      {
+        "t": "p",
+        "x": "In banking and enterprise contexts, there is almost no such thing as a pure case. At a top-4 private digital bank where I worked, three layers coexisted, and each one was right in its own way."
+      },
+      {
+        "t": "p",
+        "x": "Here is how I break it down."
+      },
+      {
+        "t": "ul",
+        "x": [
+          "A project with clear boundaries. Scope, deadline, budget, acceptance criteria. This layer runs on waterfall, and the business needs it because it thinks in milestones and money.",
+          "A feature with a verifiable result lives in Scrum. An iteration, a demo, an agreed definition of done, feedback from the business every couple of weeks.",
+          "Flow without a project (incidents, small improvements, regular regulatory requests) runs on Kanban. WIP limits there are not for decoration: they keep the queue from turning into a dump, and they stop a person from holding seven started tasks at once."
+        ]
+      },
+      {
+        "t": "quote",
+        "x": "You pick the methodology based on the type of work, not the other way around."
+      },
+      {
+        "t": "p",
+        "x": "Then simple triggers kick in. There is a hard date or a contract, so we plan in milestones. The result can be shown to a user, so we iterate. The work repeats, so we measure flow instead of a plan."
+      },
+      {
+        "t": "p",
+        "x": "What changed. Teams stopped discussing methodology and started discussing timelines and dependencies, which is far more useful. Reporting for the business stayed in its language (milestones, risks, spend), and the team no longer produces status reports for the sake of status reports."
+      },
+      {
+        "t": "p",
+        "x": "Three takeaways I am left with."
+      },
+      {
+        "t": "ul",
+        "x": [
+          "Methodology is not part of your professional identity. It is part of your toolset, like a tape measure or a level.",
+          "A hybrid does not break because you mix approaches. It breaks when the parts have different ideas of the word \"done\" and different calendars. One definition of done, one calendar, one source of truth for the stakeholder.",
+          "The value of a delivery leader is not inside the framework, but at the seams. Where one team runs waterfall, another runs iterations, and a third runs flow."
+        ]
+      },
+      {
+        "t": "p",
+        "x": "What about you? If you keep a project layer and product teams at the same time, does the separation of layers hold up, or do you live in one process and watch it so it doesn't fall apart? Write in the comments, I would be curious to compare."
+      }
+    ]
+  }
+}
