@@ -274,7 +274,16 @@ html[data-theme="terminal"] .sec h2::before{content:"❯ ";color:var(--accent)}
 .modal-cover svg,.modal-cover img{display:block;width:100%;height:auto}
 .post-p{margin-top:12px;line-height:1.7;font-size:.95rem}
 .post-h{margin-top:18px;font:700 .98rem var(--font-head)}
-.modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid var(--border)}
+/* --- direct link builder --- */
+.modal-link{margin-top:22px;padding:14px 16px;border:1px dashed var(--border-strong);border-radius:var(--card-r);background:var(--bg-inset)}
+.ml-label{display:flex;align-items:center;gap:7px;font:600 11px var(--font-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:9px}
+.ml-label .ic{width:14px;height:14px;color:var(--accent-3)}
+.ml-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.link-input{flex:1;min-width:220px;background:var(--bg-elev);border:1px solid var(--border);border-radius:var(--btn-r);color:var(--accent-3);padding:8px 11px;font:500 12px var(--font-mono);transition:border-color .2s}
+.link-input:focus{border-color:var(--accent);outline:none}
+.ml-hint{margin-top:8px;font:500 11px var(--font-mono);color:var(--faint);line-height:1.5}
+.ml-hint code{color:var(--accent-2)}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px solid var(--border)}
 .modal-nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap}
 .copy.ok{border-color:var(--ok);color:var(--ok)}
 /* ============ TOASTS (PWA) ============ */
@@ -329,6 +338,8 @@ html[data-theme="terminal"] .sec h2::before{content:"❯ ";color:var(--accent)}
   .btn{padding:7px 8px}
   .modal{padding:2vh 8px}
   .modal-in{padding:16px}
+  .modal-link{padding:12px}
+  .link-input{min-width:100%;font-size:11px}
   .pager-status{width:100%;margin-left:0}
 }
 @media(max-width:380px){#printBtn{display:none}}
@@ -422,8 +433,8 @@ html[data-theme="terminal"] .sec h2::before{content:"❯ ";color:var(--accent)}
 /* ---------- constants ---------- */
 const CHANNEL = 'https://t.me/multiverse_pm';
 const CV_URL  = 'https://ateterinwork.github.io/cv_/';
-const PAGE_SIZE = 8;
-const TOP_TAGS = 6;
+const PAGE_SIZE = 4;
+const TOP_TAGS = 8;
 const svg = p => '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
 const I = {
   send: svg('<line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>'),
@@ -432,6 +443,8 @@ const I = {
   linkedin: svg('<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4V9h4v1.5A6 6 0 0 1 16 8z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>'),
   mail: svg('<rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/>'),
   cv: svg('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/>'),
+  link: svg('<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>'),
+  external: svg('<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>'),
   down: svg('<line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/>'),
   up: svg('<line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/>'),
   left: svg('<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>'),
@@ -455,7 +468,9 @@ const UI = {
     cv:"CV",cvT:"CV / Resume",
     themeT:{terminal:"Terminal theme",dark:"Dark theme",light:"Light theme"},
     themeGroup:"Color theme",langGroup:"Language",sectionsNav:"Sections",top:"Back to top",
-    close:"Close",prev:"Previous",next:"Next",openTg:"Open in Telegram",copyLink:"Copy article link",linkCopied:"Link copied",
+    close:"Close",prev:"Previous",next:"Next",openTg:"Open in Telegram",copyLink:"Copy link",linkCopied:"Link copied",
+    linkLabel:"Direct link to this article",openNew:"Open",linkHint:"Format: <code>index.html?post={id}</code> — the id comes from the article JSON.",
+    notFound:"Article not found: {id}",
     minRead:"min read",read:"Read",page:"Page",of:"of",postsWord:"posts",
     loading:"Loading posts…",errT:"Couldn't load the posts",errX:"Articles are loaded from files via fetch — open the site through a web server (GitHub Pages or a local server), not as a local file.",retry:"Retry",
     topics:"Topics",chanCard:"Channel",authorCard:"Author",archNote:"This page is a web archive of the channel's text posts: read without Telegram, share links to articles.",
@@ -480,7 +495,9 @@ const UI = {
     cv:"CV",cvT:"CV / Резюме",
     themeT:{terminal:"Тема Terminal",dark:"Тёмная тема",light:"Светлая тема"},
     themeGroup:"Цветовая тема",langGroup:"Язык",sectionsNav:"Разделы",top:"Наверх",
-    close:"Закрыть",prev:"Предыдущая",next:"Следующая",openTg:"Открыть в Telegram",copyLink:"Скопировать ссылку на статью",linkCopied:"Ссылка скопирована",
+    close:"Закрыть",prev:"Предыдущая",next:"Следующая",openTg:"Открыть в Telegram",copyLink:"Копировать ссылку",linkCopied:"Ссылка скопирована",
+    linkLabel:"Прямая ссылка на статью",openNew:"Открыть",linkHint:"Формат: <code>index.html?post={id}</code> — id берётся из JSON статьи.",
+    notFound:"Статья не найдена: {id}",
     minRead:"мин чтения",read:"Читать",page:"Стр.",of:"из",postsWord:"постов",
     loading:"Загружаю посты…",errT:"Не удалось загрузить посты",errX:"Статьи подтягиваются из файлов через fetch — откройте сайт через веб-сервер (GitHub Pages или локальный сервер), а не как локальный файл.",retry:"Повторить",
     topics:"Темы",chanCard:"Канал",authorCard:"Автор",archNote:"Эта страница — веб-архив текстовых постов канала: читайте без Telegram, делитесь ссылками на статьи.",
@@ -541,6 +558,55 @@ const pad2 = n => String(n).padStart(2,'0');
 function escHTML(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function escAttr(s){return escHTML(s);}
 function escXML(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+/* ============================================================
+   DEEP LINKS:  index.html?post=<id>   (id из JSON статьи)
+   ============================================================ */
+function articleURL(id){
+  const u = new URL(location.href);
+  u.hash = '';
+  u.search = '';
+  if(/\/$/.test(u.pathname)) u.pathname += 'index.html';
+  else if(!/\.html?$/i.test(u.pathname)) u.pathname = u.pathname.replace(/\/?$/,'/index.html');
+  u.searchParams.set('post', id);
+  return u.toString();
+}
+function routePostId(){
+  const q = new URLSearchParams(location.search).get('post');
+  if(q && q.trim()) return q.trim();
+  const m = location.hash.match(/^#post-(.+)$/);
+  return m ? decodeURIComponent(m[1]) : null;
+}
+function setRoute(id, push){
+  const u = new URL(articleURL(id));
+  const target = u.pathname + u.search;
+  try{
+    if(push) history.pushState({post:id},'',target);
+    else history.replaceState({post:id},'',target);
+  }catch(e){}
+}
+function clearRoute(){
+  const u = new URL(location.href);
+  let changed = false;
+  if(u.searchParams.has('post')){ u.searchParams.delete('post'); changed = true; }
+  if(/^#post-/.test(u.hash)){ u.hash=''; changed = true; }
+  if(changed){ try{ history.replaceState(null,'',u.pathname+(u.search||'')+(u.hash||'')); }catch(e){} }
+}
+function applyRoute(){
+  const id = routePostId();
+  if(id && POSTS.some(p=>p.id===id)){
+    openModal(id);
+    /* старый формат #post-id нормализуем в ?post=id */
+    if(!new URLSearchParams(location.search).has('post')) setRoute(id,false);
+    return;
+  }
+  if(id && state.postsStatus==='ready'){
+    toast(ui().notFound.replace('{id}', id), 'warn');
+    clearRoute();
+  }
+  closeModal();
+}
+window.addEventListener('hashchange',applyRoute);
+window.addEventListener('popstate',applyRoute);
 /* ---------- toasts ---------- */
 function toast(msg, kind, actionLabel, actionFn, sticky){
   const box = document.getElementById('toasts');
@@ -707,7 +773,7 @@ function aboutTagsHTML(){
 }
 function cardHTML(p,k){
   const L = loc(p), u = ui(), pos = POSTS.indexOf(p)+1;
-  return '<a class="post-card reveal" href="#post-'+escAttr(p.id)+'" style="--d:'+Math.min(k*70,280)+'ms">'
+  return '<a class="post-card reveal" data-post-id="'+escAttr(p.id)+'" href="'+escAttr(articleURL(p.id))+'" style="--d:'+Math.min(k*70,280)+'ms">'
     +'<div class="post-cover"><span class="post-num" title="'+escAttr(u.position+' '+pos)+'">'+pad2(pos)+'</span>'+coverHTML(p,false)+'</div>'
     +'<div class="post-body">'
     +'<div class="post-meta"><span>'+escHTML(fmtDate(p.date))+'</span><span>·</span><span>'+readMin(p)+' '+escHTML(u.minRead)+'</span>'+(p.series&&p.series[state.lang]?'<span class="post-series">'+escHTML(p.series[state.lang])+'</span>':'')+'</div>'
@@ -894,7 +960,7 @@ async function loadPosts(){
     if(state.tag && !POSTS.some(p=>tagsOf(p).indexOf(state.tag)!==-1)) state.tag='';
     renderTagFilter(); renderPosts(); renderAbout();
     onScroll();
-    syncHash();
+    applyRoute();
   }catch(e){
     state.postsStatus='error';
     state.errMsg = e && e.message ? e.message : String(e);
@@ -904,6 +970,7 @@ async function loadPosts(){
 /* ---------- modal ---------- */
 function renderModal(p){
   const u = ui(), L = loc(p), i = POSTS.indexOf(p);
+  const url = articleURL(p.id);
   mhTitle.textContent = '~/posts/'+p.id+'.json';
   mhPos.textContent = pad2(i+1)+' / '+pad2(POSTS.length);
   const prev = POSTS[i-1], next = POSTS[i+1];
@@ -913,13 +980,22 @@ function renderModal(p){
     +tagsOf(p).map(t=>'<span class="post-tag">#'+escHTML(t)+'</span>').join('')+'</div>'
     +'<div class="modal-cover">'+coverHTML(p,true)+'</div>'
     +L.body.map(blockHTML).join('')
+    /* --- генератор прямой ссылки --- */
+    +'<div class="modal-link">'
+    +'<div class="ml-label">'+I.link+'<span>'+escHTML(u.linkLabel)+'</span></div>'
+    +'<div class="ml-row">'
+    +'<input class="link-input" type="text" readonly data-link-input value="'+escAttr(url)+'" aria-label="'+escAttr(u.linkLabel)+'">'
+    +'<button type="button" class="btn copy" data-copy-link="'+escAttr(p.id)+'" title="'+escAttr(u.copyLink)+'">'+I.copy+'<span>'+escHTML(u.copyLink)+'</span></button>'
+    +'<a class="btn" href="'+escAttr(url)+'" target="_blank" rel="noopener noreferrer" title="'+escAttr(u.openNew)+'">'+I.external+'<span>'+escHTML(u.openNew)+'</span></a>'
+    +'</div>'
+    +'<p class="ml-hint">'+u.linkHint.replace('{id}','<code>'+escHTML(p.id)+'</code>')+'</p>'
+    +'</div>'
     +'<div class="modal-actions">'
     +'<a class="btn btn-primary" href="'+escAttr(p.telegram||CHANNEL)+'" target="_blank" rel="noopener noreferrer">'+I.send+'<span>'+escHTML(u.openTg)+'</span></a>'
-    +'<button type="button" class="btn copy" data-copy-link="'+escAttr(p.id)+'" title="'+escAttr(u.copyLink)+'" aria-label="'+escAttr(u.copyLink)+'">'+I.copy+'<span>'+escHTML(u.copyLink)+'</span></button>'
     +'</div>'
     +'<div class="modal-nav">'
-    +(prev?'<a class="btn" href="#post-'+escAttr(prev.id)+'" title="'+escAttr(loc(prev).title)+'">'+I.left+'<span>'+escHTML(u.prev)+'</span></a>':'<span></span>')
-    +(next?'<a class="btn" href="#post-'+escAttr(next.id)+'" title="'+escAttr(loc(next).title)+'"><span>'+escHTML(u.next)+'</span>'+I.right+'</a>':'<span></span>')
+    +(prev?'<a class="btn" data-post-id="'+escAttr(prev.id)+'" href="'+escAttr(articleURL(prev.id))+'" title="'+escAttr(loc(prev).title)+'">'+I.left+'<span>'+escHTML(u.prev)+'</span></a>':'<span></span>')
+    +(next?'<a class="btn" data-post-id="'+escAttr(next.id)+'" href="'+escAttr(articleURL(next.id))+'" title="'+escAttr(loc(next).title)+'"><span>'+escHTML(u.next)+'</span>'+I.right+'</a>':'<span></span>')
     +'</div>';
   modalBox.scrollTop = 0;
 }
@@ -940,22 +1016,16 @@ function closeModal(){
   modal.classList.remove('open');
   modal.setAttribute('aria-hidden','true');
   document.documentElement.classList.remove('lock');
-  if(location.hash.startsWith('#post-')) history.replaceState(null,'',location.pathname+location.search);
+  clearRoute();
   if(lastFocus && lastFocus.focus) lastFocus.focus();
 }
-function syncHash(){
-  const m = location.hash.match(/^#post-(.+)$/);
-  if(m && POSTS.some(p=>p.id===m[1])) openModal(m[1]);
-  else closeModal();
-}
-window.addEventListener('hashchange',syncHash);
 modalClose.addEventListener('click',closeModal);
 modal.addEventListener('click',e=>{if(e.target===modal) closeModal();});
 document.addEventListener('keydown',e=>{
   if(!state.modalId) return;
   if(e.key==='Escape'){closeModal();return;}
   if(e.key==='Tab'){
-    const f = Array.from(modalBox.querySelectorAll('a[href],button:not([disabled])'));
+    const f = Array.from(modalBox.querySelectorAll('a[href],button:not([disabled]),input'));
     if(!f.length) return;
     const first=f[0], last=f[f.length-1];
     if(e.shiftKey && document.activeElement===first){e.preventDefault();last.focus();}
@@ -964,6 +1034,18 @@ document.addEventListener('keydown',e=>{
 });
 /* ---------- delegated clicks ---------- */
 document.addEventListener('click',async e=>{
+  /* переход к статье: канонический ?post=id без перезагрузки */
+  const postLink = e.target.closest('a[data-post-id]');
+  if(postLink && e.button===0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey){
+    e.preventDefault();
+    const id = postLink.dataset.postId;
+    const wasOpen = !!state.modalId;
+    openModal(id);
+    setRoute(id, !wasOpen);
+    return;
+  }
+  const inp = e.target.closest('[data-link-input]');
+  if(inp){ inp.select(); return; }
   const tog = e.target.closest('[data-tags-toggle]');
   if(tog){
     const block = tog.dataset.tagsToggle;
@@ -999,7 +1081,7 @@ document.addEventListener('click',async e=>{
   if(e.target.closest('[data-retry]')){loadPosts();return;}
   const cp = e.target.closest('[data-copy-link]');
   if(cp){
-    const url = location.href.split('#')[0]+'#post-'+cp.dataset.copyLink;
+    const url = articleURL(cp.dataset.copyLink);
     let ok=false;
     try{await navigator.clipboard.writeText(url);ok=true;}
     catch(_){try{const ta=document.createElement('textarea');ta.value=url;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove();}catch(__){}}
@@ -1007,7 +1089,9 @@ document.addEventListener('click',async e=>{
       const span = cp.querySelector('span');
       cp.classList.add('ok'); cp.querySelector('svg').outerHTML = I.check;
       if(span) span.textContent = ui().linkCopied;
-      live.textContent = ui().linkCopied;
+      live.textContent = ui().linkCopied+' — '+url;
+      const box = cp.closest('.ml-row'); const field = box && box.querySelector('[data-link-input]');
+      if(field){ field.focus(); field.select(); }
       setTimeout(()=>{cp.classList.remove('ok');const s=cp.querySelector('svg');if(s)s.outerHTML=I.copy;const sp=cp.querySelector('span');if(sp)sp.textContent=ui().copyLink;},1600);
     }
     return;
