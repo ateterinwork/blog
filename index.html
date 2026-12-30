@@ -7,14 +7,9 @@
 <meta name="description" id="metaDesc" content="At the intersection of engineering and business. How to manage technical projects, understand developers and talk to business.">
 <meta name="theme-color" id="metaTheme" content="#0a0f0c">
 <meta property="og:title" content="Multiverse PM in Fintech">
-<meta property="og:description" id="metaOgDesc" content="At the intersection of engineering and business. How to manage technical projects, understand developers and talk to business.">
+<meta property="og:description" content="At the intersection of engineering and business. How to manage technical projects, understand developers and talk to business.">
 <meta property="og:type" content="website">
-<meta property="og:image" id="metaOgImage" content="hero.jpg">
-<meta property="og:url" id="metaOgUrl" content="">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" id="metaTwTitle" content="Multiverse PM in Fintech">
-<meta name="twitter:description" id="metaTwDesc" content="At the intersection of engineering and business.">
-<meta name="twitter:image" id="metaTwImage" content="hero.jpg">
+<meta property="og:image" content="hero.png">
 <!-- PWA -->
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
@@ -282,16 +277,24 @@ html[data-theme="terminal"] .sec h2::before{content:"❯ ";color:var(--accent)}
 .modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid var(--border)}
 .modal-nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap}
 .copy.ok{border-color:var(--ok);color:var(--ok)}
-/* ============ CHANNEL SIGNATURE (auto-appended in modal) ============ */
-.channel-signature{
-  margin-top:32px;
-  padding-top:16px;
+/* ============ CHANNEL SIGNATURE (in article modal) ============ */
+.channel-sig{
+  margin-top:26px;padding-top:14px;
   border-top:1px dashed var(--border-strong);
-  font:500 13px/1.9 var(--font-mono);
-  color:var(--muted);
 }
-.channel-signature a{color:var(--accent);text-decoration:none;transition:color .2s,text-decoration .2s}
-.channel-signature a:hover{color:var(--accent-2);text-decoration:underline}
+.channel-sig-list{
+  display:flex;flex-direction:column;gap:2px;
+}
+.channel-sig-item{
+  display:inline-flex;align-items:center;gap:9px;
+  font:500 13px var(--font-mono);color:var(--muted);
+  padding:4px 2px;border-radius:4px;
+  transition:color .2s,background-color .2s,transform .18s;
+  width:max-content;max-width:100%;
+}
+.channel-sig-item:hover{color:var(--accent);background:var(--accent-soft);transform:translateX(2px)}
+.channel-sig-item .ic{color:var(--accent-3);flex:none;width:15px;height:15px}
+.channel-sig-item span{overflow:hidden;text-overflow:ellipsis}
 /* ============ TOASTS (PWA) ============ */
 .toasts{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:120;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:min(94vw,560px)}
 .toast{pointer-events:auto;display:flex;gap:10px;align-items:center;background:var(--bg-elev);border:1px solid var(--border-strong);border-radius:var(--btn-r);padding:10px 14px;font:600 12.5px var(--font-mono);color:var(--text);box-shadow:var(--lift);animation:toastIn .3s cubic-bezier(.2,.7,.3,1) both;width:100%}
@@ -345,6 +348,7 @@ html[data-theme="terminal"] .sec h2::before{content:"❯ ";color:var(--accent)}
   .modal{padding:2vh 8px}
   .modal-in{padding:16px}
   .pager-status{width:100%;margin-left:0}
+  .channel-sig-item{font-size:12.5px}
 }
 @media(max-width:380px){#printBtn{display:none}}
 @media(prefers-reduced-motion:reduce){
@@ -437,9 +441,9 @@ html[data-theme="terminal"] .sec h2::before{content:"❯ ";color:var(--accent)}
 /* ---------- constants ---------- */
 const CHANNEL = 'https://t.me/multiverse_pm';
 const CHANNEL_EN = 'https://t.me/multiverse_pm_eng';
-const CV_URL  = 'https://ateterinwork.github.io/cv_/';
 const SITE_URL = 'https://ateterinwork.github.io/blog/';
 const LINKEDIN_URL = 'https://www.linkedin.com/in/andrew-teterin-tpm';
+const CV_URL  = 'https://ateterinwork.github.io/cv_/';
 const PAGE_SIZE = 4;
 const TOP_TAGS = 8;
 const svg = p => '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
@@ -450,6 +454,7 @@ const I = {
   linkedin: svg('<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4V9h4v1.5A6 6 0 0 1 16 8z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>'),
   mail: svg('<rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/>'),
   cv: svg('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/>'),
+  blog: svg('<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>'),
   down: svg('<line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/>'),
   up: svg('<line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/>'),
   left: svg('<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>'),
@@ -492,7 +497,8 @@ const UI = {
     install:"Install",installT:"Install as app",installed:"App installed",
     updateAvail:"A new version is available",updateNow:"Update",
     offlineMsg:"Offline — showing saved posts",onlineMsg:"Back online",
-    iosHint:"iOS: tap Share → “Add to Home Screen” to install the app",dismiss:"Close"},
+    iosHint:"iOS: tap Share → “Add to Home Screen” to install the app",dismiss:"Close",
+    sig:{ruTgName:"Multiverse PM in Fintech RU version",enTgName:"Multiverse PM in Fintech",liName:"I in LinkedIn",siteName:"Multiverse PM in Fintech"}},
   ru:{nav:{posts:"Посты",about:"О канале",subscribe:"Подписка"},
     subscribe:"Подписаться",subscribeT:"Подписаться на Telegram-канал",readPosts:"Читать посты",printT:"Распечатать или сохранить в PDF",
     cv:"CV",cvT:"CV / Резюме",
@@ -517,7 +523,8 @@ const UI = {
     install:"Установить",installT:"Установить как приложение",installed:"Приложение установлено",
     updateAvail:"Доступна новая версия",updateNow:"Обновить",
     offlineMsg:"Нет сети — показаны сохранённые посты",onlineMsg:"Снова в сети",
-    iosHint:"iOS: нажмите «Поделиться» → «На экран “Домой”», чтобы установить приложение",dismiss:"Закрыть"}
+    iosHint:"iOS: нажмите «Поделиться» → «На экран “Домой”», чтобы установить приложение",dismiss:"Закрыть",
+    sig:{ruTgName:"Multiverse PM in Fintech",enTgName:"Multiverse PM in Fintech Eng version",liName:"Я в LinkedIn",siteName:"Multiverse PM in Fintech"}}
 };
 /* ---------- state ---------- */
 const store = {
@@ -530,7 +537,7 @@ const state = {
   page: 1, postsStatus: 'loading', modalId: null, tag: '', skipped: [], errMsg: '',
   tagsExpanded: false, aboutTagsExpanded: false
 };
-let POSTS = [];            /* порядок строго = порядок массива posts в index.json */
+let POSTS = [];
 let lastFocus = null;
 let lastHH = 0;
 const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -542,12 +549,6 @@ const progress = document.getElementById('progress');
 const live = document.getElementById('live');
 const metaTheme = document.getElementById('metaTheme');
 const metaDesc = document.getElementById('metaDesc');
-const metaOgDesc = document.getElementById('metaOgDesc');
-const metaOgImage = document.getElementById('metaOgImage');
-const metaOgUrl = document.getElementById('metaOgUrl');
-const metaTwTitle = document.getElementById('metaTwTitle');
-const metaTwDesc = document.getElementById('metaTwDesc');
-const metaTwImage = document.getElementById('metaTwImage');
 const modal = document.getElementById('modal');
 const modalIn = document.getElementById('modalIn');
 const modalBox = document.getElementById('modalBox');
@@ -565,50 +566,6 @@ const pad2 = n => String(n).padStart(2,'0');
 function escHTML(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function escAttr(s){return escHTML(s);}
 function escXML(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
-/* ---------- base URL helper (for og:image absolute URLs) ---------- */
-function siteBase(){
-  try{
-    const u = new URL(location.href);
-    u.search = ''; u.hash = '';
-    return u.href.replace(/[^/]*$/, '');   /* каталог, где лежит index.html */
-  }catch(e){ return location.origin + '/'; }
-}
-function absoluteImg(src){
-  if(!src) return new URL('hero.jpg', siteBase()).href;
-  try{ return new URL(src, siteBase()).href; }catch(e){ return src; }
-}
-/* ---------- default meta (restore on close) ---------- */
-const DEFAULT_META = {
-  title: 'Multiverse PM in Fintech — delivery, engineering & business',
-  desc: 'At the intersection of engineering and business. How to manage technical projects, understand developers and talk to business.',
-  image: 'hero.jpg'
-};
-function setMeta(title, desc, image, url){
-  document.title = title;
-  metaDesc.content = desc;
-  metaOgDesc.content = desc;
-  metaTwTitle.content = title;
-  metaTwDesc.content = desc;
-  const imgUrl = image ? absoluteImg(image) : absoluteImg(DEFAULT_META.image);
-  metaOgImage.content = imgUrl;
-  metaTwImage.content = imgUrl;
-  metaOgUrl.content = url || (location.origin + location.pathname);
-}
-function updateMetaForPost(p){
-  const L = loc(p);
-  const excerpt = (L.body.find(b=>b.t==='p')||{x:''}).x;
-  const short = excerpt.length>160 ? excerpt.slice(0,157)+'…' : excerpt;
-  const shareUrl = new URL(location.href);
-  shareUrl.searchParams.set('post', p.id);
-  shareUrl.hash = '';
-  setMeta(L.title + ' — Multiverse PM', short, p.image || 'hero.jpg', shareUrl.href);
-}
-function restoreMeta(){
-  const u = ui();
-  const clean = new URL(location.href);
-  clean.search = ''; clean.hash = '';
-  setMeta(u.docTitle, u.tagline, DEFAULT_META.image, clean.href);
-}
 /* ---------- toasts ---------- */
 function toast(msg, kind, actionLabel, actionFn, sticky){
   const box = document.getElementById('toasts');
@@ -713,24 +670,6 @@ function blockHTML(b){
   return '<p class="post-p">'+escHTML(b.x)+'</p>';
 }
 function filtered(){return state.tag ? POSTS.filter(p=>tagsOf(p).indexOf(state.tag)!==-1) : POSTS.slice();}
-/* ---------- channel signature (auto-appended at end of each article in modal) ---------- */
-function channelSignatureHTML(){
-  const isRu = state.lang === 'ru';
-  if(isRu){
-    return '<div class="channel-signature">'
-      + '📱 <a href="'+CHANNEL+'" target="_blank" rel="noopener noreferrer">Multiverse PM in Fintech</a><br>'
-      + '📱 <a href="'+CHANNEL_EN+'" target="_blank" rel="noopener noreferrer">Eng version</a><br>'
-      + '📱 <a href="'+LINKEDIN_URL+'" target="_blank" rel="noopener noreferrer">Я в LinkedIn</a><br>'
-      + '📱 <a href="'+SITE_URL+'" target="_blank" rel="noopener noreferrer">Multiverse PM in Fintech</a>'
-      + '</div>';
-  }
-  return '<div class="channel-signature">'
-    + '📱 <a href="'+CHANNEL_EN+'" target="_blank" rel="noopener noreferrer">Multiverse PM in Fintech</a><br>'
-    + '📱 <a href="'+CHANNEL+'" target="_blank" rel="noopener noreferrer">RU version</a><br>'
-    + '📱 <a href="'+LINKEDIN_URL+'" target="_blank" rel="noopener noreferrer">I in LinkedIn</a><br>'
-    + '📱 <a href="'+SITE_URL+'" target="_blank" rel="noopener noreferrer">Multiverse PM in Fintech</a>'
-    + '</div>';
-}
 /* ---------- render ---------- */
 function heroHTML(){
   const u = ui();
@@ -749,8 +688,8 @@ function heroHTML(){
     +'<a class="contact" href="'+CV_URL+'" target="_blank" rel="noopener noreferrer">'+I.cv+'<span>'+escHTML(u.cv)+'</span></a>'
     +'<a class="contact" href="https://www.linkedin.com/in/andrew-teterin-tpm" target="_blank" rel="noopener noreferrer">'+I.linkedin+'<span>in/andrew-teterin-tpm</span></a>'
     +'</div></div>'
-    +'<figure class="hero-art"><div class="hero-art-bar"><i></i><i></i><i></i><span>~/multiverse_pm/hero.jpg</span></div>'
-    +'<img src="hero.jpg" alt="Multiverse PM — cartoon character with a portal gun, coffee and a PROD robot" onerror="this.outerHTML=window.__heroFallback()">'
+    +'<figure class="hero-art"><div class="hero-art-bar"><i></i><i></i><i></i><span>~/multiverse_pm/hero.png</span></div>'
+    +'<img src="hero.png" alt="Multiverse PM — cartoon character with a portal gun, coffee and a PROD robot" onerror="this.outerHTML=window.__heroFallback()">'
     +'</figure>'
     +'</div></section>';
 }
@@ -873,6 +812,8 @@ function subscribeHTML(){
 function render(){
   const u = ui();
   document.documentElement.lang = state.lang;
+  document.title = u.docTitle;
+  metaDesc.content = u.tagline;
   app.innerHTML = heroHTML()
     + secHTML('posts','01',u.secPosts,postsSectionBody())
     + secHTML('about','02',u.secAbout,aboutHTML())
@@ -887,10 +828,9 @@ function render(){
     +'<button type="button" class="btn" id="topBtn">'+I.up+'<span>'+escHTML(u.top)+'</span></button>'
     +'</div></div>';
   applyChrome();
-  restoreMeta();                 /* после смены языка — дефолтные мета на текущем языке */
   initReveal();
   onScroll();
-  if(state.modalId){const p = POSTS.find(x=>x.id===state.modalId); if(p){renderModal(p);updateMetaForPost(p);}}
+  if(state.modalId){const p = POSTS.find(x=>x.id===state.modalId); if(p) renderModal(p);}
 }
 function applyChrome(){
   const u = ui();
@@ -979,12 +919,34 @@ async function loadPosts(){
     if(state.tag && !POSTS.some(p=>tagsOf(p).indexOf(state.tag)!==-1)) state.tag='';
     renderTagFilter(); renderPosts(); renderAbout();
     onScroll();
-    syncUrl();
+    syncHash();
   }catch(e){
     state.postsStatus='error';
     state.errMsg = e && e.message ? e.message : String(e);
     renderPosts();
   }
+}
+/* ---------- channel signature (end of article) ---------- */
+function channelSignatureHTML(){
+  const u = ui();
+  const lang = state.lang;
+  const items = lang==='ru' ? [
+    {icon: I.send,     text: u.sig.ruTgName, url: CHANNEL},
+    {icon: I.send,     text: u.sig.enTgName, url: CHANNEL_EN},
+    {icon: I.linkedin, text: u.sig.liName,   url: LINKEDIN_URL},
+    {icon: I.blog,     text: u.sig.siteName, url: SITE_URL}
+  ] : [
+    {icon: I.send,     text: u.sig.enTgName, url: CHANNEL_EN},
+    {icon: I.send,     text: u.sig.ruTgName, url: CHANNEL},
+    {icon: I.linkedin, text: u.sig.liName,   url: LINKEDIN_URL},
+    {icon: I.blog,     text: u.sig.siteName, url: SITE_URL}
+  ];
+  return '<div class="channel-sig"><div class="channel-sig-list">'
+    + items.map(it =>
+        '<a class="channel-sig-item" href="'+escAttr(it.url)+'" target="_blank" rel="noopener noreferrer">'
+        +it.icon+'<span>'+escHTML(it.text)+'</span></a>'
+      ).join('')
+    +'</div></div>';
 }
 /* ---------- modal ---------- */
 function renderModal(p){
@@ -1004,15 +966,14 @@ function renderModal(p){
     +'<button type="button" class="btn copy" data-copy-link="'+escAttr(p.id)+'" title="'+escAttr(u.copyLink)+'" aria-label="'+escAttr(u.copyLink)+'">'+I.copy+'<span>'+escHTML(u.copyLink)+'</span></button>'
     +'</div>'
     +'<div class="modal-nav">'
-    +(prev?'<a class="btn" href="#post-'+escAttr(prev.id)+'" data-nav-post="'+escAttr(prev.id)+'" title="'+escAttr(loc(prev).title)+'">'+I.left+'<span>'+escHTML(u.prev)+'</span></a>':'<span></span>')
-    +(next?'<a class="btn" href="#post-'+escAttr(next.id)+'" data-nav-post="'+escAttr(next.id)+'" title="'+escAttr(loc(next).title)+'"><span>'+escHTML(u.next)+'</span>'+I.right+'</a>':'<span></span>')
+    +(prev?'<a class="btn" href="#post-'+escAttr(prev.id)+'" title="'+escAttr(loc(prev).title)+'">'+I.left+'<span>'+escHTML(u.prev)+'</span></a>':'<span></span>')
+    +(next?'<a class="btn" href="#post-'+escAttr(next.id)+'" title="'+escAttr(loc(next).title)+'"><span>'+escHTML(u.next)+'</span>'+I.right+'</a>':'<span></span>')
     +'</div>';
   modalBox.scrollTop = 0;
 }
-function openModal(id, opts){
+function openModal(id){
   const p = POSTS.find(x=>x.id===id);
   if(!p) return;
-  opts = opts || {};
   if(state.modalId!==id) lastFocus = document.activeElement;
   state.modalId = id;
   renderModal(p);
@@ -1020,40 +981,22 @@ function openModal(id, opts){
   modal.setAttribute('aria-hidden','false');
   document.documentElement.classList.add('lock');
   modalClose.focus();
-  if(!opts.skipUrl){
-    const newUrl = new URL(location.href);
-    newUrl.searchParams.set('post', id);
-    newUrl.hash = '';
-    history.pushState({postId:id}, '', newUrl);
-  }
-  updateMetaForPost(p);
 }
-function closeModal(opts){
+function closeModal(){
   if(!state.modalId) return;
   state.modalId = null;
   modal.classList.remove('open');
   modal.setAttribute('aria-hidden','true');
   document.documentElement.classList.remove('lock');
-  if(!(opts && opts.skipUrl)){
-    const newUrl = new URL(location.href);
-    newUrl.searchParams.delete('post');
-    newUrl.hash = '';
-    history.pushState(null, '', newUrl);
-  }
-  restoreMeta();
+  if(location.hash.startsWith('#post-')) history.replaceState(null,'',location.pathname+location.search);
   if(lastFocus && lastFocus.focus) lastFocus.focus();
 }
-function syncUrl(){
-  /* query-param ?post=slug — приоритет над hash */
-  const params = new URLSearchParams(location.search);
-  const q = params.get('post');
-  if(q && POSTS.some(p=>p.id===q)){ openModal(q,{skipUrl:true}); return; }
+function syncHash(){
   const m = location.hash.match(/^#post-(.+)$/);
-  if(m && POSTS.some(p=>p.id===m[1])){ openModal(m[1]); return; }
-  if(state.modalId) closeModal();
+  if(m && POSTS.some(p=>p.id===m[1])) openModal(m[1]);
+  else closeModal();
 }
-window.addEventListener('popstate',()=>{ syncUrl(); });
-window.addEventListener('hashchange',syncUrl);
+window.addEventListener('hashchange',syncHash);
 modalClose.addEventListener('click',closeModal);
 modal.addEventListener('click',e=>{if(e.target===modal) closeModal();});
 document.addEventListener('keydown',e=>{
@@ -1069,13 +1012,6 @@ document.addEventListener('keydown',e=>{
 });
 /* ---------- delegated clicks ---------- */
 document.addEventListener('click',async e=>{
-  /* prev/next в модалке — одна запись в истории, без промежуточного hash */
-  const nav = e.target.closest('[data-nav-post]');
-  if(nav && nav.closest('#modalBox')){
-    e.preventDefault();
-    openModal(nav.dataset.navPost);
-    return;
-  }
   const tog = e.target.closest('[data-tags-toggle]');
   if(tog){
     const block = tog.dataset.tagsToggle;
@@ -1111,7 +1047,7 @@ document.addEventListener('click',async e=>{
   if(e.target.closest('[data-retry]')){loadPosts();return;}
   const cp = e.target.closest('[data-copy-link]');
   if(cp){
-    const url = location.href.split('#')[0].split('?')[0]+'?post='+cp.dataset.copyLink;
+    const url = location.href.split('#')[0]+'#post-'+cp.dataset.copyLink;
     let ok=false;
     try{await navigator.clipboard.writeText(url);ok=true;}
     catch(_){try{const ta=document.createElement('textarea');ta.value=url;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove();}catch(__){}}
@@ -1173,6 +1109,11 @@ function setLang(l){
   state.lang=l;
   store.set('cv-lang',l);
   render();
+  /* если открыт модал статьи — перерисовать с новой подписью канала */
+  if(state.modalId){
+    const p = POSTS.find(x=>x.id===state.modalId);
+    if(p) renderModal(p);
+  }
 }
 themeBtns.forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.setTheme)));
 langBtns.forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.setLang)));
