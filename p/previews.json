@@ -1,0 +1,504 @@
+{
+  "generator": "make_previews.py",
+  "base_url": "https://ateterinwork.github.io/blog/",
+  "default_lang": "ru",
+  "count": 18,
+  "posts": [
+    {
+      "id": "metodologiya-pod-zadachu",
+      "slug": "metodologiya-pod-zadachu",
+      "file": "metodologiya-pod-zadachu.json",
+      "date": "2026-12-29",
+      "image": "https://ateterinwork.github.io/blog/posts/img/1798563790713.png",
+      "tags": [
+        "DeliveryManagement",
+        "ProjectManagement",
+        "Fintech",
+        "AgileDelivery",
+        "Leadership"
+      ],
+      "image_width": 2752,
+      "image_height": 1536,
+      "ru": {
+        "title": "Методология под задачу, а не под моду",
+        "preview_url": "https://ateterinwork.github.io/blog/p/metodologiya-pod-zadachu/",
+        "target_url": "https://ateterinwork.github.io/blog/#metodologiya-pod-zadachu?lang=ru"
+      },
+      "en": {
+        "title": "Methodology for the task, not for the framework",
+        "preview_url": "https://ateterinwork.github.io/blog/p/metodologiya-pod-zadachu/en/",
+        "target_url": "https://ateterinwork.github.io/blog/#metodologiya-pod-zadachu?lang=eng"
+      }
+    },
+    {
+      "id": "techdebt",
+      "slug": "techdebt",
+      "file": "techdebt.json",
+      "date": "2026-12-24",
+      "image": "https://ateterinwork.github.io/blog/posts/img/IMG_9445.PNG",
+      "tags": [
+        "techdebt",
+        "fintech",
+        "deliverymanagement",
+        "agile",
+        "pm",
+        "devops"
+      ],
+      "image_width": 2752,
+      "image_height": 1536,
+      "ru": {
+        "title": "Техдолг как плечо: когда занимать у кода оправданно",
+        "preview_url": "https://ateterinwork.github.io/blog/p/techdebt/",
+        "target_url": "https://ateterinwork.github.io/blog/#techdebt?lang=ru"
+      },
+      "en": {
+        "title": "Technical Debt as Leverage: When Borrowing from Code Makes Sense",
+        "preview_url": "https://ateterinwork.github.io/blog/p/techdebt/en/",
+        "target_url": "https://ateterinwork.github.io/blog/#techdebt?lang=eng"
+      }
+    },
+    {
+      "id": "escalation",
+      "slug": "escalation",
+      "file": "escalation.json",
+      "date": "2026-12-18",
+      "image": "https://ateterinwork.github.io/blog/posts/img/1797675791875.jpg",
+      "tags": [
+        "TPM",
+        "Escalation",
+        "Process",
+        "Leadership",
+        "FinTech"
+      ],
+      "image_width": 1280,
+      "image_height": 714,
+      "ru": {
+        "title": "Эскалация это не жалоба. Это датчик зрелости компании",
+        "preview_url": "https://ateterinwork.github.io/blog/p/escalation/",
+        "target_url": "https://ateterinwork.github.io/blog/#escalation?lang=ru"
+      },
+      "en": {
+        "title": "Escalation Isn't a Complaint. It's a Maturity Sensor of the Company",
+        "preview_url": "https://ateterinwork.github.io/blog/p/escalation/en/",
+        "target_url": "https://ateterinwork.github.io/blog/#escalation?lang=eng"
+      }
+    },
+    {
+      "id": "survivorship",
+      "slug": "survivorship",
+      "file": "survivorship.json",
+      "date": "2026-12-16",
+      "image": "https://ateterinwork.github.io/blog/posts/img/1797409780206.jpg",
+      "tags": [
+        "TPM",
+        "Flow Metrics",
+        "Jira",
+        "ML",
+        "FinTech"
+      ],
+      "image_width": 1280,
+      "image_height": 714,
+      "ru": {
+        "title": "Ошибка выжившего в Jira: почему ваш cycle time врёт",
+        "preview_url": "https://ateterinwork.github.io/blog/p/survivorship/",
+        "target_url": "https://ateterinwork.github.io/blog/#survivorship?lang=ru"
+      },
+      "en": {
+        "title": "Survivorship Bias in Jira: Why Your Cycle Time Lies",
+        "preview_url": "https://ateterinwork.github.io/blog/p/survivorship/en/",
+        "target_url": "https://ateterinwork.github.io/blog/#survivorship?lang=eng"
+      }
+    },
+    {
+      "id": "evaluation",
+      "slug": "evaluation",
+      "file": "evaluation.json",
+      "date": "2026-12-14",
+      "image": "https://ateterinwork.github.io/blog/posts/img/1797229386733.jpg",
+      "tags": [
+        "TPM",
+        "DeliveryManagement",
+        "ProjectManagement",
+        "FinTech",
+        "stakeholders",
+        "estimation",
+        "agile"
+      ],
+      "image_width": 1280,
+      "image_height": 714,
+      "ru": {
+        "title": "Оценка — это не обязательство: как говорить с заказчиком о неопределённости и не терять доверие",
+        "preview_url": "https://ateterinwork.github.io/blog/p/evaluation/",
+        "target_url": "https://ateterinwork.github.io/blog/#evaluation?lang=ru"
+      },
+      "en": {
+        "title": "An estimate is not a commitment: how to talk to the client about uncertainty without losing trust",
+        "preview_url": "https://ateterinwork.github.io/blog/p/evaluation/en/",
+        "target_url": "https://ateterinwork.github.io/blog/#evaluation?lang=eng"
+      }
+    },
+    {
+      "id": "status",
+      "slug": "status",
+      "file": "status.json",
+      "date": "2026-12-24",
+      "image": "https://ateterinwork.github.io/blog/posts/img/1796886015387.jpg",
+      "tags": [
+        "TPM",
+        "DeliveryManagement",
+        "ProjectManagement",
+        "FinTech",
+        "stakeholders",
+        "reporting",
+        "leadership"
+      ],
+      "image_width": 1280,
+      "image_height": 711,
+      "ru": {
+        "title": "Статус, который дочитывают: отчётность для C-level как продукт",
+        "preview_url": "https://ateterinwork.github.io/blog/p/status/",
+        "target_url": "https://ateterinwork.github.io/blog/#status?lang=ru"
+      },
+      "en": {
+        "title": "A status that gets read to the end: C-level reporting as a product",
+        "preview_url": "https://ateterinwork.github.io/blog/p/status/en/",
+        "target_url": "https://ateterinwork.github.io/blog/#status?lang=eng"
+      }
+    },
+    {
+      "id": "decembersprint",
+      "slug": "decembersprint",
+      "file": "decembersprint.json",
+      "date": "2027-01-08",
+      "image": "https://ateterinwork.github.io/blog/posts/img/1797229386733.jpg",
+      "tags": [
+        "TPM",
+        "DeliveryManagement",
+        "MLOps",
+        "ProjectManagement",
+        "FinTech",
+        "MachineLearning",
+        "ML",
+        "python",
+        "jira"
+      ],
+      "image_width": 1280,
+      "image_height": 714,
+      "ru": {
+        "title": "Декабрьский спринт врёт: сезонность delivery, которую не видно на ретро 📉",
+        "preview_url": "https://ateterinwork.github.io/blog/p/decembersprint/",
+        "target_url": "https://ateterinwork.github.io/blog/#decembersprint?lang=ru"
+      },
+      "en": {
+        "title": "The December sprint lies: delivery seasonality you cannot see at the retro 📉",
+        "preview_url": "https://ateterinwork.github.io/blog/p/decembersprint/en/",
+        "target_url": "https://ateterinwork.github.io/blog/#decembersprint?lang=eng"
+      }
+    },
+    {
+      "id": "jobinterview",
+      "slug": "jobinterview",
+      "file": "jobinterview.json",
+      "date": "2027-01-05",
+      "image": "https://ateterinwork.github.io/blog/posts/img/1796479706010.jpg",
+      "tags": [
+        "TPM",
+        "DeliveryManagement",
+        "ProjectManagement",
+        "career",
+        "leadership",
+        "engineering",
+        "FinTech"
+      ],
+      "image_width": 1280,
+      "image_height": 714,
+      "ru": {
+        "title": "Собеседование — битва Годзиллы и Кинг-Конга. Работа — полка плюшевых игрушек",
+        "preview_url": "https://ateterinwork.github.io/blog/p/jobinterview/",
+        "target_url": "https://ateterinwork.github.io/blog/#jobinterview?lang=ru"
+      },
+      "en": {
+        "title": "Interviews are a Godzilla vs King Kong battle. Work is a shelf of plush toys.",
+        "preview_url": "https://ateterinwork.github.io/blog/p/jobinterview/en/",
+        "target_url": "https://ateterinwork.github.io/blog/#jobinterview?lang=eng"
+      }
+    },
+    {
+      "id": "reversehiring",
+      "slug": "reversehiring",
+      "file": "reversehiring.json",
+      "date": "2027-01-04",
+      "image": "https://ateterinwork.github.io/blog/posts/img/1796365124403.jpg",
+      "tags": [
+        "TPM",
+        "DeliveryManagement",
+        "ProjectManagement",
+        "FinTech",
+        "AI",
+        "ML",
+        "MLOps",
+        "hiring"
+      ],
+      "image_width": 1280,
+      "image_height": 714,
+      "ru": {
+        "title": "Обратный найм: кого банки будут искать вместо «человека со статусами»",
+        "preview_url": "https://ateterinwork.github.io/blog/p/reversehiring/",
+        "target_url": "https://ateterinwork.github.io/blog/#reversehiring?lang=ru"
+      },
+      "en": {
+        "title": "Reverse hiring: who banks will look for instead of the “status person”",
+        "preview_url": "https://ateterinwork.github.io/blog/p/reversehiring/en/",
+        "target_url": "https://ateterinwork.github.io/blog/#reversehiring?lang=eng"
+      }
+    },
+    {
+      "id": "aistatus",
+      "slug": "aistatus",
+      "file": "aistatus.json",
+      "date": "2027-01-02",
+      "image": "https://ateterinwork.github.io/blog/posts/img/IMG_9437.JPG",
+      "tags": [
+        "TPM",
+        "DeliveryManagement",
+        "ProjectManagement",
+        "FinTech",
+        "AI",
+        "ML",
+        "MLOps",
+        "automation"
+      ],
+      "image_width": 1280,
+      "image_height": 714,
+      "ru": {
+        "title": "Я отдал ИИ протоколы и статусы: что реально автоматизировалось, а что вернулось бумерангом 🔄",
+        "preview_url": "https://ateterinwork.github.io/blog/p/aistatus/",
+        "target_url": "https://ateterinwork.github.io/blog/#aistatus?lang=ru"
+      },
+      "en": {
+        "title": "I gave AI my meeting minutes and status reports: what really got automated, and what came back like a boomerang 🔄",
+        "preview_url": "https://ateterinwork.github.io/blog/p/aistatus/en/",
+        "target_url": "https://ateterinwork.github.io/blog/#aistatus?lang=eng"
+      }
+    },
+    {
+      "id": "managementbyexception",
+      "slug": "managementbyexception",
+      "file": "managementbyexception.json",
+      "date": "2026-12-01",
+      "image": "https://ateterinwork.github.io/blog/posts/img/1796101980828.jpg",
+      "tags": [
+        "TPM",
+        "DeliveryManagement",
+        "MLOps",
+        "ProjectManagement",
+        "FinTech",
+        "MachineLearning",
+        "ML",
+        "python",
+        "jira",
+        "PMO"
+      ],
+      "image_width": 1280,
+      "image_height": 711,
+      "ru": {
+        "title": "Управление по исключениям: я перестал обходить 200 задач руками — и вот что сломалось первым",
+        "preview_url": "https://ateterinwork.github.io/blog/p/managementbyexception/",
+        "target_url": "https://ateterinwork.github.io/blog/#managementbyexception?lang=ru"
+      },
+      "en": {
+        "title": "Management by exception: I stopped checking 200 tasks by hand, and here is what broke first",
+        "preview_url": "https://ateterinwork.github.io/blog/p/managementbyexception/en/",
+        "target_url": "https://ateterinwork.github.io/blog/#managementbyexception?lang=eng"
+      }
+    },
+    {
+      "id": "jira-ml-6",
+      "slug": "jira-ml-6",
+      "file": "jira-ml-6.json",
+      "date": "2026-11-27",
+      "image": "https://ateterinwork.github.io/blog/posts/img/1795798450531.jpg",
+      "tags": [
+        "TPM",
+        "DeliveryManagement",
+        "MLOps",
+        "ProjectManagement",
+        "FinTech",
+        "MachineLearning",
+        "ML",
+        "python",
+        "jira",
+        "airflow",
+        "mlflow"
+      ],
+      "image_width": 1280,
+      "image_height": 714,
+      "ru": {
+        "title": "MLOps для проектного офиса: как поддерживать модель предсказания сроков без DS-команды",
+        "preview_url": "https://ateterinwork.github.io/blog/p/jira-ml-6/",
+        "target_url": "https://ateterinwork.github.io/blog/#jira-ml-6?lang=ru"
+      },
+      "en": {
+        "title": "MLOps for the project office: how to keep a deadline prediction model alive without a data science team",
+        "preview_url": "https://ateterinwork.github.io/blog/p/jira-ml-6/en/",
+        "target_url": "https://ateterinwork.github.io/blog/#jira-ml-6?lang=eng"
+      }
+    },
+    {
+      "id": "jira-ml-5",
+      "slug": "jira-ml-5",
+      "file": "jira-ml-5.json",
+      "date": "2026-11-25",
+      "image": "https://ateterinwork.github.io/blog/posts/img/1795623520815.jpg",
+      "tags": [
+        "TPM",
+        "MLOps",
+        "Jira",
+        "ML",
+        "FinTech"
+      ],
+      "image_width": 1280,
+      "image_height": 714,
+      "ru": {
+        "title": "Закон Гудхарта в спринте: что будет, если сделать прогноз модели KPI команды",
+        "preview_url": "https://ateterinwork.github.io/blog/p/jira-ml-5/",
+        "target_url": "https://ateterinwork.github.io/blog/#jira-ml-5?lang=ru"
+      },
+      "en": {
+        "title": "Goodhart's Law in a Sprint: What Happens If You Make the Model's Forecast a Team KPI",
+        "preview_url": "https://ateterinwork.github.io/blog/p/jira-ml-5/en/",
+        "target_url": "https://ateterinwork.github.io/blog/#jira-ml-5?lang=eng"
+      }
+    },
+    {
+      "id": "jira-ml-4",
+      "slug": "jira-ml-4",
+      "file": "jira-ml-4.json",
+      "date": "2026-11-24",
+      "image": "https://ateterinwork.github.io/blog/posts/img/1795536431113.jpg",
+      "tags": [
+        "TPM",
+        "MLOps",
+        "Jira",
+        "ML",
+        "FinTech"
+      ],
+      "image_width": 1280,
+      "image_height": 714,
+      "ru": {
+        "title": "Бейзлайн, который я чуть не похоронил: почему медиана по типу задачи — ваш первый ML-инженер",
+        "preview_url": "https://ateterinwork.github.io/blog/p/jira-ml-4/",
+        "target_url": "https://ateterinwork.github.io/blog/#jira-ml-4?lang=ru"
+      },
+      "en": {
+        "title": "The Baseline I Almost Buried: Why the Median by Task Type Is Your First ML Engineer",
+        "preview_url": "https://ateterinwork.github.io/blog/p/jira-ml-4/en/",
+        "target_url": "https://ateterinwork.github.io/blog/#jira-ml-4?lang=eng"
+      }
+    },
+    {
+      "id": "jira-ml-3",
+      "slug": "jira-ml-3",
+      "file": "jira-ml-3.json",
+      "date": "2026-11-23",
+      "image": "https://ateterinwork.github.io/blog/posts/img/1795443284116.jpg",
+      "tags": [
+        "TPM",
+        "MLOps",
+        "Jira",
+        "ML",
+        "FinTech"
+      ],
+      "image_width": 1280,
+      "image_height": 714,
+      "ru": {
+        "title": "Не размер, а паттерны: какие сигналы в Jira реально предсказывают срыв",
+        "preview_url": "https://ateterinwork.github.io/blog/p/jira-ml-3/",
+        "target_url": "https://ateterinwork.github.io/blog/#jira-ml-3?lang=ru"
+      },
+      "en": {
+        "title": "Not Size but Patterns: Which Jira Signals Actually Predict a Slip",
+        "preview_url": "https://ateterinwork.github.io/blog/p/jira-ml-3/en/",
+        "target_url": "https://ateterinwork.github.io/blog/#jira-ml-3?lang=eng"
+      }
+    },
+    {
+      "id": "jira-ml-2",
+      "slug": "jira-ml-2",
+      "file": "jira-ml-2.json",
+      "date": "2026-11-22",
+      "image": "https://ateterinwork.github.io/blog/posts/img/1795352324875.jpg",
+      "tags": [
+        "TPM",
+        "MLOps",
+        "Jira",
+        "ML",
+        "FinTech"
+      ],
+      "image_width": 1280,
+      "image_height": 714,
+      "ru": {
+        "title": "Грязная история Jira: как я готовил выгрузку, чтобы модель не училась на мусоре",
+        "preview_url": "https://ateterinwork.github.io/blog/p/jira-ml-2/",
+        "target_url": "https://ateterinwork.github.io/blog/#jira-ml-2?lang=ru"
+      },
+      "en": {
+        "title": "Jira's Dirty History: How I Prepared the Export So the Model Wouldn't Learn on Garbage",
+        "preview_url": "https://ateterinwork.github.io/blog/p/jira-ml-2/en/",
+        "target_url": "https://ateterinwork.github.io/blog/#jira-ml-2?lang=eng"
+      }
+    },
+    {
+      "id": "jira-ml-1",
+      "slug": "jira-ml-1",
+      "file": "jira-ml-1.json",
+      "date": "2026-11-21",
+      "image": "https://ateterinwork.github.io/blog/posts/img/1795272719715.jpg",
+      "tags": [
+        "TPM",
+        "MLOps",
+        "Jira",
+        "ML",
+        "FinTech"
+      ],
+      "image_width": 1280,
+      "image_height": 714,
+      "ru": {
+        "title": "Вместо стакана — бэклог: как торговая логика предсказывает срывы в Jira",
+        "preview_url": "https://ateterinwork.github.io/blog/p/jira-ml-1/",
+        "target_url": "https://ateterinwork.github.io/blog/#jira-ml-1?lang=ru"
+      },
+      "en": {
+        "title": "Instead of an Order Book — a Backlog: How Trading Logic Predicts Deadline Slips in Jira",
+        "preview_url": "https://ateterinwork.github.io/blog/p/jira-ml-1/en/",
+        "target_url": "https://ateterinwork.github.io/blog/#jira-ml-1?lang=eng"
+      }
+    },
+    {
+      "id": "ai-pms",
+      "slug": "ai-pms",
+      "file": "ai-pms.json",
+      "date": "2026-11-20",
+      "image": "https://ateterinwork.github.io/blog/posts/img/1795180064216.jpg",
+      "tags": [
+        "TPM",
+        "Delivery",
+        "AI",
+        "ML",
+        "FinTech"
+      ],
+      "image_width": 1280,
+      "image_height": 714,
+      "ru": {
+        "title": "ИИ заменит проектных менеджеров",
+        "preview_url": "https://ateterinwork.github.io/blog/p/ai-pms/",
+        "target_url": "https://ateterinwork.github.io/blog/#ai-pms?lang=ru"
+      },
+      "en": {
+        "title": "AI Will Replace Project Managers",
+        "preview_url": "https://ateterinwork.github.io/blog/p/ai-pms/en/",
+        "target_url": "https://ateterinwork.github.io/blog/#ai-pms?lang=eng"
+      }
+    }
+  ]
+}

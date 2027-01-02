@@ -1,0 +1,134 @@
+<!doctype html>
+<!-- generated-by: make_previews.py; do not edit -->
+<html lang="en" data-theme="terminal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technical Debt as Leverage: When Borrowing from Code Makes Sense — Multiverse PM in Fintech</title>
+<meta name="description" content="In fintech, technical debt is not just a metric. It&#x27;s leverage — it can lift a project or sink it if not managed.">
+<meta name="author" content="Andrew Teterin">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0a0f0c">
+<link rel="canonical" href="https://ateterinwork.github.io/blog/p/techdebt/en/">
+<link rel="alternate" hreflang="en" href="https://ateterinwork.github.io/blog/p/techdebt/en/">
+<link rel="alternate" hreflang="ru" href="https://ateterinwork.github.io/blog/p/techdebt/">
+<link rel="alternate" hreflang="x-default" href="https://ateterinwork.github.io/blog/p/techdebt/">
+<link rel="icon" href="https://ateterinwork.github.io/blog/icons/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Multiverse PM in Fintech">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:title" content="Technical Debt as Leverage: When Borrowing from Code Makes Sense">
+<meta property="og:description" content="In fintech, technical debt is not just a metric. It&#x27;s leverage — it can lift a project or sink it if not managed.">
+<meta property="og:url" content="https://ateterinwork.github.io/blog/p/techdebt/en/">
+<meta property="og:image" content="https://ateterinwork.github.io/blog/posts/img/IMG_9445.PNG">
+<meta property="og:image:secure_url" content="https://ateterinwork.github.io/blog/posts/img/IMG_9445.PNG">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="2752">
+<meta property="og:image:height" content="1536">
+<meta property="og:image:alt" content="Technical Debt as Leverage: When Borrowing from Code Makes Sense">
+<meta property="article:published_time" content="2026-12-24T00:00:00+03:00">
+<meta property="article:author" content="Andrew Teterin">
+<meta property="article:tag" content="techdebt">
+<meta property="article:tag" content="fintech">
+<meta property="article:tag" content="deliverymanagement">
+<meta property="article:tag" content="agile">
+<meta property="article:tag" content="pm">
+<meta property="article:tag" content="devops">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Technical Debt as Leverage: When Borrowing from Code Makes Sense">
+<meta name="twitter:description" content="In fintech, technical debt is not just a metric. It&#x27;s leverage — it can lift a project or sink it if not managed.">
+<meta name="twitter:image" content="https://ateterinwork.github.io/blog/posts/img/IMG_9445.PNG">
+<meta name="twitter:image:alt" content="Technical Debt as Leverage: When Borrowing from Code Makes Sense">
+<style>
+:root{--bg:#0a0f0c;--bg-elev:#0f1512;--bg-inset:#0c110e;--text:#d9e4dc;--muted:#8ba295;--faint:#5f7368;--accent:#41e08b;--accent-2:#ffb454;--accent-3:#59c2ff;--border:#1c2b22;--border-strong:#2c4434;--font-body:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--card-r:8px;--btn-r:7px;--accent-soft:rgba(65,224,139,.12);--accent-2-soft:rgba(255,180,84,.12);--ok:#41e08b;--danger:#ff5f56;--header-bg:rgba(10,15,12,.85);--header-shadow:0 8px 28px rgba(0,0,0,.45);--font-head:var(--font-body);--font-mono:var(--font-body);--fs:14px;--h1:clamp(1.45rem,4.2vw,2.1rem);--pill-r:5px;--li:"›";--bg-fx:radial-gradient(900px 480px at 85% -10%,rgba(65,224,139,.08),transparent 60%),radial-gradient(700px 420px at -10% 30%,rgba(89,194,255,.05),transparent 60%);--grain:.05;--sel-bg:#41e08b;--sel-fg:#06130b;--lift:0 0 16px rgba(65,224,139,.18);--scroll-thumb:#24382c;--scroll-hover:#41e08b;}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:15px;line-height:1.65;
+     -webkit-font-smoothing:antialiased;padding:0 18px 56px}
+a{color:var(--accent);text-decoration:none}
+code{font-family:var(--font-body);color:var(--accent-3)}
+.wrap{max-width:760px;margin:0 auto}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--border);margin-bottom:26px}
+.mark{width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--border-strong);
+      border-radius:var(--btn-r);background:var(--bg-elev);color:var(--accent);font-weight:700;font-size:13px}
+.brand{font-weight:600;font-size:14px;color:var(--text)}
+.bar .sp{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--border-strong);background:var(--bg-elev);
+     color:var(--text);padding:7px 12px;border-radius:var(--btn-r);font:600 12.5px var(--font-body);cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:700}
+.btn-primary:hover{color:var(--bg);filter:brightness(1.08)}
+.cover{width:100%;height:auto;display:block;border:1px solid var(--border);border-radius:var(--card-r);
+       margin-bottom:20px;background:var(--bg-inset)}
+.meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--faint);margin-bottom:10px}
+.chip{border:1px solid var(--border);background:var(--bg-inset);color:var(--accent-2);padding:2px 9px;
+      border-radius:999px;font-size:11px;font-weight:600}
+h1{font-size:clamp(1.4rem,4.4vw,2rem);line-height:1.25;margin:0 0 14px;color:var(--text)}
+h2{font-size:1.05rem;margin:24px 0 8px;color:var(--accent-2)}
+p{margin:12px 0}
+ul{margin:12px 0;padding-left:22px}
+li{margin:5px 0}
+li::marker{color:var(--accent)}
+blockquote{margin:16px 0;padding:12px 16px;border-left:3px solid var(--accent);background:var(--bg-elev);
+           border-radius:4px;font-style:italic}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:20px 0 0}
+.tag{font-size:11px;font-weight:600;color:var(--accent-3);border:1px solid var(--border);
+     background:var(--bg-inset);padding:3px 9px;border-radius:999px}
+.sign{margin-top:24px;padding-top:14px;border-top:1px solid var(--border);display:flex;flex-direction:column}
+.sign a{display:flex;align-items:center;gap:8px;padding:1px 0;font-size:12.5px;font-weight:600;color:var(--muted)}
+.sign a:hover{color:var(--accent)}
+.sign svg{width:14px;height:14px;flex:none;color:var(--accent-3)}
+.foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--faint)}
+.hub-list{display:grid;gap:12px;margin-top:18px}
+.hub-item{border:1px solid var(--border);border-radius:var(--card-r);background:var(--bg-elev);padding:14px 16px;display:grid;gap:8px}
+.hub-item h3{font-size:15px;line-height:1.35;margin:0}
+.hub-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.url{font-size:11.5px;color:var(--muted);word-break:break-all;flex:1;min-width:220px}
+.note{font-size:12.5px;color:var(--muted);margin-top:14px}
+
+</style>
+<script>(function(){var t="https://ateterinwork.github.io/blog/#techdebt?lang=eng";try{location.replace(t);}catch(e){location.href=t;}})();</script>
+<noscript><meta http-equiv="refresh" content="0;url=https://ateterinwork.github.io/blog/#techdebt?lang=eng"></noscript>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <span class="mark">&gt;_</span>
+    <span class="brand">Multiverse PM in Fintech</span>
+    <span class="sp">
+      <a class="btn" href="https://ateterinwork.github.io/blog/p/techdebt/">Русская версия</a>
+      <a class="btn btn-primary" href="https://ateterinwork.github.io/blog/#techdebt?lang=eng">Read in the blog</a>
+    </span>
+  </div>
+  <article>
+    <img class="cover" src="https://ateterinwork.github.io/blog/posts/img/IMG_9445.PNG" alt="Technical Debt as Leverage: When Borrowing from Code Makes Sense" width="2752" height="1536">
+    <div class="meta"><span>Dec 24, 2026</span><span>2 min read</span></div>
+    <h1>Technical Debt as Leverage: When Borrowing from Code Makes Sense</h1>
+    <p>In fintech, technical debt is not just a metric. It&#x27;s leverage — it can lift a project or sink it if not managed.</p>
+    <p>In banking environments, where every incident costs money and delays in releases are business risks, technical debt isn&#x27;t just accumulated debt. It&#x27;s a real threat. I&#x27;ve seen temporary solutions on databases or missing tests turn into disasters.</p>
+    <p>At Alfa-Bank, we managed a portfolio of six IT teams. Quarterly commitments were predictable — 85–90%. But that was only possible with strict technical debt control.</p>
+    <h2>The Problem: Technical Debt as an Unpredictable Factor</h2>
+    <p>In one project, we had a case where the database was temporarily implemented on MongoDB instead of PostgreSQL. It was done for speed. But it led to data separation between environments. Incidents started happening more often, and refactoring time grew.</p>
+    <p>Also, automated tests were not written at project closure. This caused delays in releases and increased testing load. On average, 80–160 hours a month went into writing tests. For database migration — up to 200 hours. The enterprise nature of the work meant these fixes took longer due to bureaucracy.</p>
+    <h2>Solution: Steps for Managing Technical Debt</h2>
+    <ul><li>Allocated 20% of team time to technical debt.</li><li>Created dashboards in Jira to track incidents and delays.</li><li>Used incremental fixes to avoid halting current work.</li><li>Implemented limits on technical debt at the architecture level.</li></ul>
+    <p>We started by dedicating 20% of team time to technical debt. It wasn&#x27;t just a formality — it was an agreed-upon level. If deferred tests or wrong decisions appeared, they became part of the plan.</p>
+    <p>Dashboards helped us see where debt grew. We tracked incidents, release delays, and refactoring frequency. This gave visibility and control.</p>
+    <p>Database migration was done gradually without service downtime. It allowed us to avoid slowing down development while improving quality.</p>
+    <h2>Results</h2>
+    <ul><li>Incident rate dropped by 30%.</li><li>Average refactoring time decreased by 25%.</li><li>Deferred tests — 0.</li><li>Business satisfaction with releases improved.</li></ul>
+    <h2>Mistakes and Lessons</h2>
+    <ul><li>First mistake: not setting limits early. This led to debt accumulation.</li><li>Second: rushing refactoring for speed. It increased risks.</li><li>Third: not all teams understood that technical debt is not just &#x27;do it later&#x27; — it&#x27;s a risk.</li></ul>
+    <blockquote>Technical debt isn&#x27;t just a liability. It&#x27;s leverage that can lift or sink a project.</blockquote>
+    <h2>Takeaway</h2>
+    <p>If you manage technical debt, you manage risks. If not controlled, it can trigger a margin call — an incident that stops everything.</p>
+    <p>How do you handle technical debt in your projects? What tools help you track its growth? Share in the comments or DM me — I&#x27;ll tell you how we did it at Alfa-Bank.</p>
+    <div class="tags"><span class="tag">#techdebt</span><span class="tag">#fintech</span><span class="tag">#deliverymanagement</span><span class="tag">#agile</span><span class="tag">#pm</span><span class="tag">#devops</span></div>
+    <div class="sign"><a href="https://t.me/multiverse_pm_eng" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg><span>Multiverse PM in Fintech</span></a><a href="https://t.me/multiverse_pm" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg><span>Multiverse PM in Fintech RU version</span></a><a href="https://www.linkedin.com/in/andrew-teterin-tpm" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4V9h4v1.5A6 6 0 0 1 16 8z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><span>I in LinkedIn</span></a><a href="https://ateterinwork.github.io/blog/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><span>Multiverse PM in Fintech</span></a></div>
+  </article>
+  <p class="foot">Social preview page. Full version lives in the blog.</p>
+</div>
+</body>
+</html>

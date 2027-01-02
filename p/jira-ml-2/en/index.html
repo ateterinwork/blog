@@ -1,0 +1,123 @@
+<!doctype html>
+<!-- generated-by: make_previews.py; do not edit -->
+<html lang="en" data-theme="terminal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jira&#x27;s Dirty History: How I Prepared the Export So the Model Wouldn&#x27;t Learn on Garbage — Multiverse PM in Fintech</title>
+<meta name="description" content="Part 2 of the &#x27;Jira + ML&#x27; series 🤖">
+<meta name="author" content="Andrew Teterin">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0a0f0c">
+<link rel="canonical" href="https://ateterinwork.github.io/blog/p/jira-ml-2/en/">
+<link rel="alternate" hreflang="en" href="https://ateterinwork.github.io/blog/p/jira-ml-2/en/">
+<link rel="alternate" hreflang="ru" href="https://ateterinwork.github.io/blog/p/jira-ml-2/">
+<link rel="alternate" hreflang="x-default" href="https://ateterinwork.github.io/blog/p/jira-ml-2/">
+<link rel="icon" href="https://ateterinwork.github.io/blog/icons/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Multiverse PM in Fintech">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:title" content="Jira&#x27;s Dirty History: How I Prepared the Export So the Model Wouldn&#x27;t Learn on Garbage">
+<meta property="og:description" content="Part 2 of the &#x27;Jira + ML&#x27; series 🤖">
+<meta property="og:url" content="https://ateterinwork.github.io/blog/p/jira-ml-2/en/">
+<meta property="og:image" content="https://ateterinwork.github.io/blog/posts/img/1795352324875.jpg">
+<meta property="og:image:secure_url" content="https://ateterinwork.github.io/blog/posts/img/1795352324875.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="714">
+<meta property="og:image:alt" content="Jira&#x27;s Dirty History: How I Prepared the Export So the Model Wouldn&#x27;t Learn on Garbage">
+<meta property="article:published_time" content="2026-11-22T00:00:00+03:00">
+<meta property="article:author" content="Andrew Teterin">
+<meta property="article:tag" content="TPM">
+<meta property="article:tag" content="MLOps">
+<meta property="article:tag" content="Jira">
+<meta property="article:tag" content="ML">
+<meta property="article:tag" content="FinTech">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jira&#x27;s Dirty History: How I Prepared the Export So the Model Wouldn&#x27;t Learn on Garbage">
+<meta name="twitter:description" content="Part 2 of the &#x27;Jira + ML&#x27; series 🤖">
+<meta name="twitter:image" content="https://ateterinwork.github.io/blog/posts/img/1795352324875.jpg">
+<meta name="twitter:image:alt" content="Jira&#x27;s Dirty History: How I Prepared the Export So the Model Wouldn&#x27;t Learn on Garbage">
+<style>
+:root{--bg:#0a0f0c;--bg-elev:#0f1512;--bg-inset:#0c110e;--text:#d9e4dc;--muted:#8ba295;--faint:#5f7368;--accent:#41e08b;--accent-2:#ffb454;--accent-3:#59c2ff;--border:#1c2b22;--border-strong:#2c4434;--font-body:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--card-r:8px;--btn-r:7px;--accent-soft:rgba(65,224,139,.12);--accent-2-soft:rgba(255,180,84,.12);--ok:#41e08b;--danger:#ff5f56;--header-bg:rgba(10,15,12,.85);--header-shadow:0 8px 28px rgba(0,0,0,.45);--font-head:var(--font-body);--font-mono:var(--font-body);--fs:14px;--h1:clamp(1.45rem,4.2vw,2.1rem);--pill-r:5px;--li:"›";--bg-fx:radial-gradient(900px 480px at 85% -10%,rgba(65,224,139,.08),transparent 60%),radial-gradient(700px 420px at -10% 30%,rgba(89,194,255,.05),transparent 60%);--grain:.05;--sel-bg:#41e08b;--sel-fg:#06130b;--lift:0 0 16px rgba(65,224,139,.18);--scroll-thumb:#24382c;--scroll-hover:#41e08b;}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:15px;line-height:1.65;
+     -webkit-font-smoothing:antialiased;padding:0 18px 56px}
+a{color:var(--accent);text-decoration:none}
+code{font-family:var(--font-body);color:var(--accent-3)}
+.wrap{max-width:760px;margin:0 auto}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--border);margin-bottom:26px}
+.mark{width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--border-strong);
+      border-radius:var(--btn-r);background:var(--bg-elev);color:var(--accent);font-weight:700;font-size:13px}
+.brand{font-weight:600;font-size:14px;color:var(--text)}
+.bar .sp{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--border-strong);background:var(--bg-elev);
+     color:var(--text);padding:7px 12px;border-radius:var(--btn-r);font:600 12.5px var(--font-body);cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:700}
+.btn-primary:hover{color:var(--bg);filter:brightness(1.08)}
+.cover{width:100%;height:auto;display:block;border:1px solid var(--border);border-radius:var(--card-r);
+       margin-bottom:20px;background:var(--bg-inset)}
+.meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--faint);margin-bottom:10px}
+.chip{border:1px solid var(--border);background:var(--bg-inset);color:var(--accent-2);padding:2px 9px;
+      border-radius:999px;font-size:11px;font-weight:600}
+h1{font-size:clamp(1.4rem,4.4vw,2rem);line-height:1.25;margin:0 0 14px;color:var(--text)}
+h2{font-size:1.05rem;margin:24px 0 8px;color:var(--accent-2)}
+p{margin:12px 0}
+ul{margin:12px 0;padding-left:22px}
+li{margin:5px 0}
+li::marker{color:var(--accent)}
+blockquote{margin:16px 0;padding:12px 16px;border-left:3px solid var(--accent);background:var(--bg-elev);
+           border-radius:4px;font-style:italic}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:20px 0 0}
+.tag{font-size:11px;font-weight:600;color:var(--accent-3);border:1px solid var(--border);
+     background:var(--bg-inset);padding:3px 9px;border-radius:999px}
+.sign{margin-top:24px;padding-top:14px;border-top:1px solid var(--border);display:flex;flex-direction:column}
+.sign a{display:flex;align-items:center;gap:8px;padding:1px 0;font-size:12.5px;font-weight:600;color:var(--muted)}
+.sign a:hover{color:var(--accent)}
+.sign svg{width:14px;height:14px;flex:none;color:var(--accent-3)}
+.foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--faint)}
+.hub-list{display:grid;gap:12px;margin-top:18px}
+.hub-item{border:1px solid var(--border);border-radius:var(--card-r);background:var(--bg-elev);padding:14px 16px;display:grid;gap:8px}
+.hub-item h3{font-size:15px;line-height:1.35;margin:0}
+.hub-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.url{font-size:11.5px;color:var(--muted);word-break:break-all;flex:1;min-width:220px}
+.note{font-size:12.5px;color:var(--muted);margin-top:14px}
+
+</style>
+<script>(function(){var t="https://ateterinwork.github.io/blog/#jira-ml-2?lang=eng";try{location.replace(t);}catch(e){location.href=t;}})();</script>
+<noscript><meta http-equiv="refresh" content="0;url=https://ateterinwork.github.io/blog/#jira-ml-2?lang=eng"></noscript>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <span class="mark">&gt;_</span>
+    <span class="brand">Multiverse PM in Fintech</span>
+    <span class="sp">
+      <a class="btn" href="https://ateterinwork.github.io/blog/p/jira-ml-2/">Русская версия</a>
+      <a class="btn btn-primary" href="https://ateterinwork.github.io/blog/#jira-ml-2?lang=eng">Read in the blog</a>
+    </span>
+  </div>
+  <article>
+    <img class="cover" src="https://ateterinwork.github.io/blog/posts/img/1795352324875.jpg" alt="Jira&#x27;s Dirty History: How I Prepared the Export So the Model Wouldn&#x27;t Learn on Garbage" width="1280" height="714">
+    <div class="meta"><span>Nov 22, 2026</span><span>2 min read</span><span class="chip">Jira + ML · part 2</span></div>
+    <h1>Jira&#x27;s Dirty History: How I Prepared the Export So the Model Wouldn&#x27;t Learn on Garbage</h1>
+    <p>Part 2 of the &#x27;Jira + ML&#x27; series 🤖</p>
+    <p>Last time I ran Jira through trading-bot logic: classification — &#x27;is the task at risk&#x27;, regression — &#x27;how long will it really take&#x27;. Continuing. But between &#x27;exported the history&#x27; and &#x27;trained the model&#x27; lies the part nobody writes about: data preparation. Honestly — it took ~80% of the whole experiment. ⏳</p>
+    <p>What surfaced when I dug into the export:</p>
+    <ul><li>📥 A snapshot instead of history. A regular export is the current state: final status, latest estimate. A task&#x27;s life is in the transitions. I had to pull the changelog and rebuild: entry, time in each status, returns.</li><li>🕰️ Retro dates. The &#x27;Done&#x27; date is not when the work finished — it&#x27;s when someone clicked the button on Friday evening. Estimates get quietly re-saved mid-sprint. The history lies about the past — accept it as noise or cut it out.</li><li>👯 Duplicates. A task was cloned, the old one abandoned. The export sees two, the team knows one. The model doesn&#x27;t understand that.</li><li>👻 Ghost tasks. Created &#x27;just in case&#x27;, templates, permanent backlog residents without a single transition. Noise for classification, a crooked target for regression.</li><li>🪦 Deleted tasks. They&#x27;re simply absent from the export. The model learns on survivors — I&#x27;ll write about that bias separately.</li></ul>
+    <p>What I did about it:</p>
+    <ul><li>🧹 dropped tasks without transitions — they have no history;</li><li>✂️ capped stalls at anomalous values: holidays and forgotten statuses shouldn&#x27;t look like work;</li><li>🔗 merged duplicates by clone links and identical summaries;</li><li>🚩 didn&#x27;t silently delete suspicious records — flagged them &#x27;dirty&#x27;, otherwise you can&#x27;t tell later what the model trained on.</li></ul>
+    <p>The main takeaway is the same as in the trading bot: a model only learns what you feed it. The only difference is the price of a mistake. In the market, garbage data is a losing trade. Here it&#x27;s a management decision about a team made on a crooked signal. That&#x27;s why cleaning matters more than a pretty metric. 📉</p>
+    <p>Next — the signals themselves: which features actually move the forecast and why task size isn&#x27;t among them. And that survivorship bias you can&#x27;t see in the export. 🔮</p>
+    <p>Do you trust a Jira export as is — or verify by hand? What did you clean out? 💬</p>
+    <div class="tags"><span class="tag">#TPM</span><span class="tag">#MLOps</span><span class="tag">#Jira</span><span class="tag">#ML</span><span class="tag">#FinTech</span></div>
+    <div class="sign"><a href="https://t.me/multiverse_pm_eng" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg><span>Multiverse PM in Fintech</span></a><a href="https://t.me/multiverse_pm" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg><span>Multiverse PM in Fintech RU version</span></a><a href="https://www.linkedin.com/in/andrew-teterin-tpm" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4V9h4v1.5A6 6 0 0 1 16 8z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><span>I in LinkedIn</span></a><a href="https://ateterinwork.github.io/blog/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><span>Multiverse PM in Fintech</span></a></div>
+  </article>
+  <p class="foot">Social preview page. Full version lives in the blog.</p>
+</div>
+</body>
+</html>

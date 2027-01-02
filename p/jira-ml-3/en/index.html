@@ -1,0 +1,126 @@
+<!doctype html>
+<!-- generated-by: make_previews.py; do not edit -->
+<html lang="en" data-theme="terminal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Not Size but Patterns: Which Jira Signals Actually Predict a Slip — Multiverse PM in Fintech</title>
+<meta name="description" content="Part 3 of the &#x27;Jira + ML&#x27; series 🤖">
+<meta name="author" content="Andrew Teterin">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0a0f0c">
+<link rel="canonical" href="https://ateterinwork.github.io/blog/p/jira-ml-3/en/">
+<link rel="alternate" hreflang="en" href="https://ateterinwork.github.io/blog/p/jira-ml-3/en/">
+<link rel="alternate" hreflang="ru" href="https://ateterinwork.github.io/blog/p/jira-ml-3/">
+<link rel="alternate" hreflang="x-default" href="https://ateterinwork.github.io/blog/p/jira-ml-3/">
+<link rel="icon" href="https://ateterinwork.github.io/blog/icons/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Multiverse PM in Fintech">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:title" content="Not Size but Patterns: Which Jira Signals Actually Predict a Slip">
+<meta property="og:description" content="Part 3 of the &#x27;Jira + ML&#x27; series 🤖">
+<meta property="og:url" content="https://ateterinwork.github.io/blog/p/jira-ml-3/en/">
+<meta property="og:image" content="https://ateterinwork.github.io/blog/posts/img/1795443284116.jpg">
+<meta property="og:image:secure_url" content="https://ateterinwork.github.io/blog/posts/img/1795443284116.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="714">
+<meta property="og:image:alt" content="Not Size but Patterns: Which Jira Signals Actually Predict a Slip">
+<meta property="article:published_time" content="2026-11-23T00:00:00+03:00">
+<meta property="article:author" content="Andrew Teterin">
+<meta property="article:tag" content="TPM">
+<meta property="article:tag" content="MLOps">
+<meta property="article:tag" content="Jira">
+<meta property="article:tag" content="ML">
+<meta property="article:tag" content="FinTech">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Not Size but Patterns: Which Jira Signals Actually Predict a Slip">
+<meta name="twitter:description" content="Part 3 of the &#x27;Jira + ML&#x27; series 🤖">
+<meta name="twitter:image" content="https://ateterinwork.github.io/blog/posts/img/1795443284116.jpg">
+<meta name="twitter:image:alt" content="Not Size but Patterns: Which Jira Signals Actually Predict a Slip">
+<style>
+:root{--bg:#0a0f0c;--bg-elev:#0f1512;--bg-inset:#0c110e;--text:#d9e4dc;--muted:#8ba295;--faint:#5f7368;--accent:#41e08b;--accent-2:#ffb454;--accent-3:#59c2ff;--border:#1c2b22;--border-strong:#2c4434;--font-body:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--card-r:8px;--btn-r:7px;--accent-soft:rgba(65,224,139,.12);--accent-2-soft:rgba(255,180,84,.12);--ok:#41e08b;--danger:#ff5f56;--header-bg:rgba(10,15,12,.85);--header-shadow:0 8px 28px rgba(0,0,0,.45);--font-head:var(--font-body);--font-mono:var(--font-body);--fs:14px;--h1:clamp(1.45rem,4.2vw,2.1rem);--pill-r:5px;--li:"›";--bg-fx:radial-gradient(900px 480px at 85% -10%,rgba(65,224,139,.08),transparent 60%),radial-gradient(700px 420px at -10% 30%,rgba(89,194,255,.05),transparent 60%);--grain:.05;--sel-bg:#41e08b;--sel-fg:#06130b;--lift:0 0 16px rgba(65,224,139,.18);--scroll-thumb:#24382c;--scroll-hover:#41e08b;}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:15px;line-height:1.65;
+     -webkit-font-smoothing:antialiased;padding:0 18px 56px}
+a{color:var(--accent);text-decoration:none}
+code{font-family:var(--font-body);color:var(--accent-3)}
+.wrap{max-width:760px;margin:0 auto}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--border);margin-bottom:26px}
+.mark{width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--border-strong);
+      border-radius:var(--btn-r);background:var(--bg-elev);color:var(--accent);font-weight:700;font-size:13px}
+.brand{font-weight:600;font-size:14px;color:var(--text)}
+.bar .sp{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--border-strong);background:var(--bg-elev);
+     color:var(--text);padding:7px 12px;border-radius:var(--btn-r);font:600 12.5px var(--font-body);cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:700}
+.btn-primary:hover{color:var(--bg);filter:brightness(1.08)}
+.cover{width:100%;height:auto;display:block;border:1px solid var(--border);border-radius:var(--card-r);
+       margin-bottom:20px;background:var(--bg-inset)}
+.meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--faint);margin-bottom:10px}
+.chip{border:1px solid var(--border);background:var(--bg-inset);color:var(--accent-2);padding:2px 9px;
+      border-radius:999px;font-size:11px;font-weight:600}
+h1{font-size:clamp(1.4rem,4.4vw,2rem);line-height:1.25;margin:0 0 14px;color:var(--text)}
+h2{font-size:1.05rem;margin:24px 0 8px;color:var(--accent-2)}
+p{margin:12px 0}
+ul{margin:12px 0;padding-left:22px}
+li{margin:5px 0}
+li::marker{color:var(--accent)}
+blockquote{margin:16px 0;padding:12px 16px;border-left:3px solid var(--accent);background:var(--bg-elev);
+           border-radius:4px;font-style:italic}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:20px 0 0}
+.tag{font-size:11px;font-weight:600;color:var(--accent-3);border:1px solid var(--border);
+     background:var(--bg-inset);padding:3px 9px;border-radius:999px}
+.sign{margin-top:24px;padding-top:14px;border-top:1px solid var(--border);display:flex;flex-direction:column}
+.sign a{display:flex;align-items:center;gap:8px;padding:1px 0;font-size:12.5px;font-weight:600;color:var(--muted)}
+.sign a:hover{color:var(--accent)}
+.sign svg{width:14px;height:14px;flex:none;color:var(--accent-3)}
+.foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--faint)}
+.hub-list{display:grid;gap:12px;margin-top:18px}
+.hub-item{border:1px solid var(--border);border-radius:var(--card-r);background:var(--bg-elev);padding:14px 16px;display:grid;gap:8px}
+.hub-item h3{font-size:15px;line-height:1.35;margin:0}
+.hub-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.url{font-size:11.5px;color:var(--muted);word-break:break-all;flex:1;min-width:220px}
+.note{font-size:12.5px;color:var(--muted);margin-top:14px}
+
+</style>
+<script>(function(){var t="https://ateterinwork.github.io/blog/#jira-ml-3?lang=eng";try{location.replace(t);}catch(e){location.href=t;}})();</script>
+<noscript><meta http-equiv="refresh" content="0;url=https://ateterinwork.github.io/blog/#jira-ml-3?lang=eng"></noscript>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <span class="mark">&gt;_</span>
+    <span class="brand">Multiverse PM in Fintech</span>
+    <span class="sp">
+      <a class="btn" href="https://ateterinwork.github.io/blog/p/jira-ml-3/">Русская версия</a>
+      <a class="btn btn-primary" href="https://ateterinwork.github.io/blog/#jira-ml-3?lang=eng">Read in the blog</a>
+    </span>
+  </div>
+  <article>
+    <img class="cover" src="https://ateterinwork.github.io/blog/posts/img/1795443284116.jpg" alt="Not Size but Patterns: Which Jira Signals Actually Predict a Slip" width="1280" height="714">
+    <div class="meta"><span>Nov 23, 2026</span><span>2 min read</span><span class="chip">Jira + ML · part 3</span></div>
+    <h1>Not Size but Patterns: Which Jira Signals Actually Predict a Slip</h1>
+    <p>Part 3 of the &#x27;Jira + ML&#x27; series 🤖</p>
+    <p>Part 1 — the experiment, part 2 — cleaning the export. Now the main thing: what the model actually listens to. Spoiler: story points are far from the top feature.</p>
+    <p>🔁 Returns and stalls. A task that came back from testing is already a different risk. Time in status says more than size: &#x27;sitting in review for 4 days&#x27; is a stronger signal than &#x27;8 SP&#x27;. Blockers matter not just as a fact but by how long the task stayed blocked.</p>
+    <p>📏 Estimate vs actual. Not &#x27;what was estimated&#x27; but &#x27;how this team usually errs on such tasks&#x27;. The team&#x27;s error history is one of the strongest features.</p>
+    <p>⏱ leadTime and cycleTime. Lead — from request to production, cycle — from work start to done. I pull both as features and as regression targets. The gap between them is a separate signal: the task is &#x27;done&#x27; but sits in the release queue.</p>
+    <p>👥 The team is context. The same task in different teams is a different experience: some are strong in backend, others drown in integrations. The model learns not &#x27;a task in general&#x27; but &#x27;a task in this team&#x27;s hands&#x27;.</p>
+    <p>🧩 An epic ≠ the sum of its subtasks. I measure both the whole epic and the subtasks inside: analyst → backend → frontend → QA, and the tester returns at every junction. Each specialist has their own cycle and stalls. An epic can be green on subtasks and red on the seams between them.</p>
+    <p>🤖 ML changes the route. If an epic contains ML development, the path is different: data, training, validation, deployment, extra specialists. You can&#x27;t compare such an epic with a regular one — it&#x27;s a different class of tasks with its own lifecycle.</p>
+    <p>📝 Requirements drift. The business changes requirements on the fly — that&#x27;s reality, not a violation. I record scope changes as a separate feature: a task re-negotiated mid-sprint is no longer the task from planning. Otherwise the model will &#x27;slip&#x27; what simply changed.</p>
+    <p>Task size is what you see at planning. Life patterns are what only the history shows. The model listens to the latter. And yes — the baseline from part 1 is still strong: some of these signals are caught by simple rules. ML is needed where signals combine.</p>
+    <p>Next — the baseline: why the median by task type turned out stronger than I wanted.</p>
+    <p>Which slip signals do you notice before the status meeting?</p>
+    <div class="tags"><span class="tag">#TPM</span><span class="tag">#MLOps</span><span class="tag">#Jira</span><span class="tag">#ML</span><span class="tag">#FinTech</span></div>
+    <div class="sign"><a href="https://t.me/multiverse_pm_eng" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg><span>Multiverse PM in Fintech</span></a><a href="https://t.me/multiverse_pm" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg><span>Multiverse PM in Fintech RU version</span></a><a href="https://www.linkedin.com/in/andrew-teterin-tpm" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4V9h4v1.5A6 6 0 0 1 16 8z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><span>I in LinkedIn</span></a><a href="https://ateterinwork.github.io/blog/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><span>Multiverse PM in Fintech</span></a></div>
+  </article>
+  <p class="foot">Social preview page. Full version lives in the blog.</p>
+</div>
+</body>
+</html>
